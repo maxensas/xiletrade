@@ -234,6 +234,11 @@ internal sealed class JsonDataTwoFactory : JsonDataFactoryBase<JsonDataTwo>
             misc.Filters.GemSockets = new() { Min = xItem.GemSockets.Min, Max = xItem.GemSockets.Max };
         }
 
+        if (xItem.GemLevel.Enable)
+        {
+            misc.Filters.GemLevel = new() { Min = xItem.GemLevel.Min, Max = xItem.GemLevel.Max };
+        }
+
         if (xItem.AreaLevel.Enable)
         {
             misc.Filters.AreaLevel = new() { Min = xItem.AreaLevel.Min, Max = xItem.AreaLevel.Max };
@@ -244,7 +249,7 @@ internal sealed class JsonDataTwoFactory : JsonDataFactoryBase<JsonDataTwo>
             || misc.Filters.Fractured is not null || misc.Filters.Mirrored is not null
             || misc.Filters.Crafted is not null || misc.Filters.Mutated is not null
             || misc.Filters.Desecrated is not null || misc.Filters.Sanctified is not null
-            || xItem.GemSockets.Enable || xItem.AreaLevel.Enable;
+            || xItem.GemSockets.Enable || xItem.GemLevel.Enable || xItem.AreaLevel.Enable;
 
         return enable ? misc : null;
     }

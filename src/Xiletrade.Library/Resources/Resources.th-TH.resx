@@ -2675,6 +2675,9 @@
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>เปิดสด</value>
   </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>เลเวลเจม</value>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>ยินดีต้อนรับสู่ Xiletrade</value>
   </data>

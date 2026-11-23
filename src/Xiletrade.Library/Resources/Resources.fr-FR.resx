@@ -2665,6 +2665,9 @@ Aucune vente ne sera ignorée.</value>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>Ouvrir live</value>
   </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>Niveau de gemme</value>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Bienvenue sur Xiletrade</value>
   </data>

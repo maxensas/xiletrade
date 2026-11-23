@@ -7927,6 +7927,15 @@ namespace Xiletrade.Library.Resources {
         }
 
         /// <summary>
+        ///   Localized string similar to => Gem Level.
+        /// </summary>
+        public static string Main322_GemLevel {
+            get {
+                return ResourceManager.GetString("Main322_GemLevel", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Localized string similar to => Welcome to Xiletrade.
         /// </summary>
         public static string Start001_lblWelcome {

@@ -2804,6 +2804,9 @@
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>打开实时</value>
   </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>宝石等级</value>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>欢迎来到Xiletrade</value>
   </data>

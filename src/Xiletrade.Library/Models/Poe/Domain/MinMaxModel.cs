@@ -27,6 +27,7 @@ public sealed class MinMaxModel(string text)
         return new ()
         {
             { StatPanel.CommonItemLevel, new(Resources.Resources.General032_ItemLv) },
+            { StatPanel.CommonGemLevel, new(Resources.Resources.Main322_GemLevel) }, // custom search only
             { StatPanel.CommonQuality, new(Resources.Resources.Main066_tbQuality) },
             { StatPanel.CommonSocket, new(Resources.Resources.General036_Socket) },
             { StatPanel.CommonLink, new(Resources.Resources.General154_Links) },

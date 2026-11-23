@@ -36,6 +36,7 @@ internal record class XiletradeItem
     internal XiletradeOption Link { get; } = new();
     internal XiletradeOption Quality { get; } = new();
     internal XiletradeOption Lvl { get; } = new();
+    internal XiletradeOption GemLevel { get; } = new();
     internal XiletradeOption DpsTotal { get; } = new();
     internal XiletradeOption WeaponDamage { get; } = new();
     internal XiletradeOption AttacksPerSecond { get; } = new();
@@ -223,6 +224,7 @@ internal record class XiletradeItem
         var stats = new[]
         {
             (StatPanel.CommonItemLevel, Lvl),
+            (StatPanel.CommonGemLevel, GemLevel),
             (StatPanel.CommonQuality, Quality),
             (StatPanel.CommonSocket, Socket),
             (StatPanel.CommonLink, Link),

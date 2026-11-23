@@ -2666,6 +2666,9 @@ POE 게임 창이 활성화된 경우에만 작동합니다.</value>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>실시간 열기</value>
   </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>젬 레벨</value>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Xiletrade 에 오신 것을 환영합니다</value>
   </data>

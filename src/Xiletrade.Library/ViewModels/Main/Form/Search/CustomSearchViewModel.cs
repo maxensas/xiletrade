@@ -970,7 +970,8 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
                 new(Resources.Resources.Main283_Requirements, Get(StatPanel.CommonRequiresLevel)),
                 new(Resources.Resources.Main285_EndgameFilters, Get(StatPanel.MapTier, StatPanel.WaystonePackSize,
                     StatPanel.WaystoneMonsterEffectiveness, StatPanel.WaystoneRarity, StatPanel.WaystoneMonsterRarity)),
-                new(Resources.Resources.Main286_Miscellaneous, Get(StatPanel.AreaLevel, StatPanel.CommonSocketGem), showOptions: true),
+                new(Resources.Resources.Main286_Miscellaneous, Get(StatPanel.AreaLevel, StatPanel.CommonGemLevel,
+                    StatPanel.CommonSocketGem), showOptions: true),
                 new(Resources.Resources.Main311_TradeFilters, [], price: price)
             ];
         }
@@ -985,8 +986,16 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
             new(Resources.Resources.Main283_Requirements, Get(StatPanel.CommonRequiresLevel)),
             new(Resources.Resources.Main284_MapFilters, Get(StatPanel.MapTier, StatPanel.MapPackSize,
                 StatPanel.MapQuantity, StatPanel.MapAtlasDrops, StatPanel.MapRarity, StatPanel.AreaLevel)),
+            new(Resources.Resources.Main218_Heist, Get(StatPanel.HeistRevealedWings, StatPanel.HeistTotalWings,
+                StatPanel.HeistRevealedEscapeRoutes, StatPanel.HeistTotalEscapeRoutes,
+                StatPanel.HeistRevealedRewardRooms, StatPanel.HeistTotalRewardRooms,
+                StatPanel.HeistLockpicking, StatPanel.HeistDemolition, StatPanel.HeistCounterThaumaturgy,
+                StatPanel.HeistTrapDisarmament, StatPanel.HeistAgility, StatPanel.HeistEngineering,
+                StatPanel.HeistBruteForce, StatPanel.HeistPerception, StatPanel.HeistDeception)),
+            new(Resources.Resources.General111_Sanctum, Get(StatPanel.SanctumResolve, StatPanel.SanctumMaxResolve,
+                StatPanel.SanctumInspiration, StatPanel.SanctumAureus)),
             new(Resources.Resources.Main286_Miscellaneous, Get(StatPanel.CommonQuality, StatPanel.CommonItemLevel,
-                StatPanel.CommonIntangibility), showOptions: true),
+                StatPanel.CommonGemLevel, StatPanel.CommonMemoryStrand, StatPanel.CommonIntangibility), showOptions: true),
             new(Resources.Resources.Main311_TradeFilters, [], price: price)
         ];
     }

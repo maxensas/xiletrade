@@ -5,6 +5,7 @@ public enum StatPanel
     NoStat,
 
     CommonItemLevel,
+    CommonGemLevel,
     CommonQuality,
     CommonSocket,
     CommonLink,

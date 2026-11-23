@@ -3537,6 +3537,10 @@ No sale is ignored.</comment>
     <value>Open live</value>
     <comment>Open live (button : starts a live search)</comment>
   </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>Gem Level</value>
+    <comment>Gem Level (custom search : misc filter gem_level)</comment>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Welcome to Xiletrade</value>
     <comment>Welcome to Xiletrade</comment>

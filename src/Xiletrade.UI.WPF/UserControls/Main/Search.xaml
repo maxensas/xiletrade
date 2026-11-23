@@ -603,7 +603,7 @@ VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.Virtualizati
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Corruption}" SelectedIndex="{Binding CorruptedIndex}"/>
                                                 <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization Main080_lbCorrupted}"/>
                                             </DockPanel>
-                                            <DockPanel Style="{StaticResource FilterRow}" Visibility="{Binding IsPoeTwo, Converter={StaticResource bool2VisibilityConverter}}">
+                                            <DockPanel Style="{StaticResource FilterRow}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding DoubleCorruption}" SelectedIndex="{Binding DoubleCorruptedIndex}"/>
                                                 <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization Main254_twiceCorrupted}"/>
                                             </DockPanel>
