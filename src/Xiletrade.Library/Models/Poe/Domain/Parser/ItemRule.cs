@@ -32,6 +32,6 @@ internal sealed record ItemRule
             || flag.Tag.CapturedBeast || flag.Tag.Unidentified
             || flag.Slot.Flask || flag.Slot.Tincture || flag.Slot.Charm
             || flag.Currency || flag.Waystones || flag.Divcard
-            || flag.Invitation || flag.Tablet || flag.Graft;
+            || flag.Invitation || flag.Tablet || flag.Graft || flag.Viscera;
     }
 }
