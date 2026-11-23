@@ -305,7 +305,7 @@ public sealed partial class ModLineViewModel : ViewModelBase
             else if (!flag.Invitation && !flag.Map.IsMap && !flag.Map.Chart && !flag.Waystones
                 && !isPoe1Crafted && !condLife && !condEs && !condRes && !condAttr)
             {
-                bool isChronicleRare = flag.Area.Chronicle && IsChronicleRoom(firstAffix.ID);
+                bool isChronicleRare = flag.Area.Chronicle && IsChronicleRareRoom(firstAffix.ID);
                 bool isTabletRare = flag.Area.MirroredTablet && IsTabletRoom(firstAffix.ID);
                 bool unselectPoe2Mod = item.IsPoe2 && ShouldUnselectPoe2Mods(dm, flag, firstAffix.ID);
 
@@ -361,11 +361,12 @@ public sealed partial class ModLineViewModel : ViewModelBase
             || id.Contain(Strings.StatPoe1.Generic.LogbookTwice);
     }
 
-    private static bool IsChronicleRoom(ReadOnlySpan<char> id) =>
+    private static bool IsChronicleRareRoom(ReadOnlySpan<char> id) =>
         id.Contain(Strings.StatPoe1.Temple.Room01) // Apex of Atzoatl
         || id.Contain(Strings.StatPoe1.Temple.Room11) // Doryani's Institute
         || id.Contain(Strings.StatPoe1.Temple.Room15) // Apex of Ascension
-        || id.Contain(Strings.StatPoe1.Temple.Room17); // Locus of Corruption
+        || id.Contain(Strings.StatPoe1.Temple.Room17) // Locus of Corruption
+        || id.Contain(Strings.StatPoe1.Temple.Room18); // Cradle of Creation
 
     private static bool IsTabletRoom(ReadOnlySpan<char> id) =>
         id.Contain(Strings.StatPoe1.Lake.Tablet01) // Paradise

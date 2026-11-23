@@ -23,6 +23,7 @@ public static partial class Strings
             internal const string Room11 = "pseudo_temple_gem_room_3"; // Doryani's Institute
             internal const string Room15 = "pseudo_temple_sacrifice_room_3"; // Apex of Ascension
             internal const string Room17 = "pseudo_temple_corruption_room_3"; // Locus of Corruption
+            internal const string Room18 = "pseudo_temple_queens_chambers_3"; // Cradle of Creation
         }
 
         internal static class Lake
