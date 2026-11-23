@@ -253,7 +253,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
 
     private static Map GetMapFilters(XiletradeItem xItem, ItemData item)
     {
-        var enable = item.Flag.Map.IsMap || item.Flag.Map.Chart || item.Flag.Area.SanctumResearch || item.Flag.Area.Logbook;
+        var enable = item.Flag.Map.IsMap || item.Flag.Map.Chart || item.Flag.Area.IsArea;
         if (!enable)
         {
             return null;
@@ -261,16 +261,14 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
 
         Map map = new();
 
-        if (xItem.Lvl.Enable)
+        if (xItem.Lvl.Enable && item.Flag.Map.IsMap)
         {
-            if (item.Flag.Map.IsMap)
-            {
-                map.Filters.Tier = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
-            }
-            if (item.Flag.Area.SanctumResearch || item.Flag.Area.Logbook || item.Flag.Map.Chart)
-            {
-                map.Filters.Area = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
-            }
+            map.Filters.Tier = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
+        }
+        // all the areas : chronicle, logbook, sanctum research, mirrored tablet, ultimatum...
+        if (xItem.AreaLevel.Enable && (item.Flag.Area.IsArea || item.Flag.Map.Chart))
+        {
+            map.Filters.Area = new() { Min = xItem.AreaLevel.Min, Max = xItem.AreaLevel.Max };
         }
 
         if (item.Flag.Map.IsMap || item.Flag.Map.Chart)
@@ -433,9 +431,9 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
             }
         }
 
-        if (xItem.Lvl.Enable && item.Flag.Gem.IsGem)
+        if (xItem.GemLevel.Enable && item.Flag.Gem.IsGem)
         {
-            misc.Filters.Gem_level = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
+            misc.Filters.Gem_level = new() { Min = xItem.GemLevel.Min, Max = xItem.GemLevel.Max };
         }
 
         if (xItem.Corrupted is DefaultOption.True)
@@ -484,7 +482,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
             || misc.Filters.Mutated is not null || misc.Filters.Split is not null;
 
         var enable = (activeFilter || xItem.FacetorExp.Enable || xItem.Quality.Enable 
-            || xItem.MemoryStrand.Enable || xItem.Intangibility.Enable || !item.Flag.Map.IsMap && 
+            || xItem.MemoryStrand.Enable || xItem.Intangibility.Enable || xItem.GemLevel.Enable || !item.Flag.Map.IsMap && 
             (xItem.Lvl.Enable || xItem.IsInfluenced 
             || xItem.SynthesisBlight || xItem.BlightRavaged)
         );

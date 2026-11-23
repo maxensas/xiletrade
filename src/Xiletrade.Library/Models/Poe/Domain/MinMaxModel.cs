@@ -27,7 +27,7 @@ public sealed class MinMaxModel(string text)
         return new ()
         {
             { StatPanel.CommonItemLevel, new(Resources.Resources.General032_ItemLv) },
-            { StatPanel.CommonGemLevel, new(Resources.Resources.Main322_GemLevel) }, // custom search only
+            { StatPanel.CommonGemLevel, new(Resources.Resources.Main322_GemLevel) },
             { StatPanel.CommonQuality, new(Resources.Resources.Main066_tbQuality) },
             { StatPanel.CommonSocket, new(Resources.Resources.General036_Socket) },
             { StatPanel.CommonLink, new(Resources.Resources.General154_Links) },
@@ -278,7 +278,14 @@ public sealed class MinMaxModel(string text)
 
         if (!item.State.ExchangeCurrency)
         {
-            level.Min = flag.Gem.IsGem ? item.Options.Level : item.Options.ItemLevel;
+            if (flag.Gem.IsGem)
+            {
+                minMax[StatPanel.CommonGemLevel].Min = item.Options.Level; // gem_level, not ilvl
+            }
+            else
+            {
+                level.Min = item.Options.ItemLevel;
+            }
             qual.Min = item.Options.Quality;
 
             if (flag.Armour.IsArmour || flag.Weapon.IsWeapon || flag.Jewellery.IsJewellery || flag.Slot.Flask || flag.Slot.Charm)
@@ -344,10 +351,11 @@ public sealed class MinMaxModel(string text)
             }
             if (flag.Map.Chart)
             {
-                level.Text = Resources.Resources.General067_AreaLevel;
+                var areaLevel = minMax[StatPanel.AreaLevel];
                 var area = item.Options.AreaLevel;
-                level.Min = area.Length > 0 ? area : item.Options.AreaLevelBis;
-                level.Selected = true;
+                areaLevel.Min = area.Length > 0 ? area : item.Options.AreaLevelBis;
+                areaLevel.Selected = true;
+                level.Min = string.Empty; // area level only, in its own filter
 
                 var mapQuant = minMax[StatPanel.MapQuantity];
                 mapQuant.Min = item.Options.ItemQuantity;
@@ -411,7 +419,7 @@ public sealed class MinMaxModel(string text)
             }
             else if (flag.Gem.IsGem)
             {
-                level.Selected = true;
+                minMax[StatPanel.CommonGemLevel].Selected = true;
                 minMax[StatPanel.CommonQuality].Selected = item.Options.Quality.Length > 0
                     && int.Parse(item.Options.Quality, CultureInfo.InvariantCulture) > 12;
             }
@@ -432,19 +440,22 @@ public sealed class MinMaxModel(string text)
             }
         }
 
-        if (flag.Area.Logbook || flag.Corpses || flag.Area.SanctumResearch
-            || flag.Area.Chronicle || flag.Area.MirroredTablet
-            || flag.Area.TrialCoins || (flag.Area.Ultimatum && item.IsPoe2)
-            || (flag.Slot.Flask || flag.Slot.Tincture) && !flag.Rarity.Unique)
+        if (flag.Corpses || (flag.Slot.Flask || flag.Slot.Tincture) && !flag.Rarity.Unique)
         {
             level.Selected = true;
         }
 
+        // area level in its own filter : the item level is not used for these items
         if (flag.Area.IsArea)
         {
-            level.Text = Resources.Resources.General067_AreaLevel;
+            var areaLevel = minMax[StatPanel.AreaLevel];
             var area = item.Options.AreaLevel;
-            level.Min = area.Length > 0 ? area : item.Options.AreaLevelBis;
+            areaLevel.Min = area.Length > 0 ? area : item.Options.AreaLevelBis;
+            areaLevel.Selected = flag.Area.Logbook || flag.Area.SanctumResearch
+                || flag.Area.Chronicle || flag.Area.MirroredTablet
+                || flag.Area.TrialCoins || (flag.Area.Ultimatum && item.IsPoe2);
+            level.Min = string.Empty;
+            level.Selected = false;
         }
 
         if (level.Text.Length is 0)

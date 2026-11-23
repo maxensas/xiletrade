@@ -256,8 +256,8 @@ internal sealed class JsonDataTwoFactory : JsonDataFactoryBase<JsonDataTwo>
 
     private static MiscTwo GetMiscFilters(XiletradeItem xItem, ItemData item)
     {
-        var checkCond = xItem.Lvl.Enable && (item.Flag.Gem.IsGem || item.Flag.Area.IsArea)
-            || xItem.GemSockets.Enable && item.Flag.Gem.IsGem;
+        var checkCond = xItem.AreaLevel.Enable && item.Flag.Area.IsArea
+            || (xItem.GemLevel.Enable || xItem.GemSockets.Enable) && item.Flag.Gem.IsGem;
         var checkForm = xItem.Corrupted is not DefaultOption.Any
             || xItem.TwiceCorrupted is not DefaultOption.Any
             || xItem.Identified is not DefaultOption.Any
@@ -277,18 +277,18 @@ internal sealed class JsonDataTwoFactory : JsonDataFactoryBase<JsonDataTwo>
         MiscTwo misc = new();
         if (item.Flag.Gem.IsGem)
         {
-            if (xItem.Lvl.Enable)
+            if (xItem.GemLevel.Enable)
             {
-                misc.Filters.GemLevel = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
+                misc.Filters.GemLevel = new() { Min = xItem.GemLevel.Min, Max = xItem.GemLevel.Max };
             }
             if (xItem.GemSockets.Enable)
             {
                 misc.Filters.GemSockets = new() { Min = xItem.GemSockets.Min, Max = xItem.GemSockets.Max };
             }
         }
-        if (item.Flag.Area.IsArea && xItem.Lvl.Enable)
+        if (item.Flag.Area.IsArea && xItem.AreaLevel.Enable)
         {
-            misc.Filters.AreaLevel = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
+            misc.Filters.AreaLevel = new() { Min = xItem.AreaLevel.Min, Max = xItem.AreaLevel.Max };
         }
 
         if (checkForm)

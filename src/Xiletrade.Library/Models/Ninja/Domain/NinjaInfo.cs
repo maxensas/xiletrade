@@ -30,7 +30,7 @@ internal sealed record NinjaInfo : NinjaInfoBase
         var item = _vm.Item;
         var xItem = new XiletradeItem(_dm, _vm.Form);
 
-        _lvlMin = xItem.Lvl.Min.ToStr();
+        _lvlMin = (item.Flag.Gem.IsGem ? xItem.GemLevel : xItem.Lvl).Min.ToStr();
         _qualMin = xItem.Quality.Min.ToStr();
 
         League = _vm.Form.League[_vm.Form.LeagueIndex];
