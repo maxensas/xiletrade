@@ -79,7 +79,8 @@ internal sealed record ItemModifier
         double tierValMax = ModFilter.EMPTYFIELD;
 
         // warrant does not have advanced item info and use () for modifiers
-        if (item.Flag.MercenaryWarrant) 
+        // chronicle : the room tier "(Tier #)" is needed, several tiers of a room can have the same name (Cradle of Creation)
+        if (item.Flag.MercenaryWarrant || item.Flag.Area.Chronicle) 
         {
             parsedMod = data.ToString();
             return (tierValMin, tierValMax);
