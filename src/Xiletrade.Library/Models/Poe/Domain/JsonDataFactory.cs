@@ -121,7 +121,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
         bool errorsFilters = false;
         json.Query.Stats = item.Flag.MercenaryWarrant 
             ? GetMercenaryFilters(_dm.Filter, xItem, item, ref errorsFilters)
-            : GetStatsFilters(_dm.Filter, xItem, item, json.Query.Filters.Misc, ref errorsFilters);
+            : GetStatsFilters(_dm.Filter, xItem, item, json.Query.Filters, ref errorsFilters);
 
         if (errorsFilters)
             ThrowItemFilterErrors(xItem);
@@ -748,7 +748,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
         return heist;
     }
 
-    private static Stats[] GetStatsFilters(FilterData filterData, XiletradeItem xItem, ItemData item, Misc miscFilter, ref bool errorsFilters)
+    private static Stats[] GetStatsFilters(FilterData filterData, XiletradeItem xItem, ItemData item, Filters filters, ref bool errorsFilters)
     {
         if (xItem.ItemFilters is null || xItem.ItemFilters.Count is 0)
         {
@@ -764,8 +764,8 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
                 isTimeLessJewel = true;
                 var value = listFilters.Min;
                 xItem.ItemFilters.Clear();
-                var filters = filterData.GetEntryStartsWith(Strings.StatPoe1.TimelessJewel);
-                foreach (var filter in filters)
+                var timelessFilters = filterData.GetEntryStartsWith(Strings.StatPoe1.TimelessJewel);
+                foreach (var filter in timelessFilters)
                 {
                     var itemFilter = new ItemFilter(filterData, filter.ID, value, value);
                     xItem.ItemFilters.Add(itemFilter);
@@ -857,20 +857,20 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
                 }
             }
         }
-        if (highValueBase)
+        if (highValueBase && !(item.Flag.Tag.Mirrored && item.Flag.Tag.Split))
         {
+            // misc filters can be null when no misc option is enabled
+            var misc = filters.Misc ??= new();
+            misc.Disabled = false;
             if (!item.Flag.Tag.Mirrored)
             {
-                miscFilter.Disabled = false;
-                miscFilter.Filters.Mirrored = GetOptionFalse();
+                misc.Filters.Mirrored = GetOptionFalse();
             }
             if (!item.Flag.Tag.Split)
             {
-                miscFilter.Disabled = false;
-                miscFilter.Filters.Split = GetOptionFalse();
+                misc.Filters.Split = GetOptionFalse();
             }
         }
-
         return stats;
     }
 
