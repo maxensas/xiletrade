@@ -332,6 +332,11 @@ public sealed partial class ModLineViewModel : ViewModelBase
         {
             selected = false;
         }
+        // logbook : the expedition boss (implicit) is always selected
+        if (flag.Area.Logbook && modLine.ItemFilter.Id.Contain(Strings.StatPoe1.Generic.LogbookBoss))
+        {
+            selected = true;
+        }
 
         return selected;
     }
