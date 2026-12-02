@@ -151,6 +151,10 @@ public sealed partial class TabViewModel : ViewModelBase
             quickSelected = !selectDetail;
             if (flag.Rarity.Rare && !flag.Map.IsMap && !flag.Tag.CapturedBeast) poePriceEnable = true;
         }
+
+        // tabs that can not be used are not displayed
+        bulkVisible = bulkEnable;
+        shopVisible = shopEnable;
     }
 
     // tab of each live search listening, the custom search selected when the one selected ends

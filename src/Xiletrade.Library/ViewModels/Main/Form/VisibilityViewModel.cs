@@ -149,7 +149,9 @@ public sealed partial class VisibilityViewModel : ViewModelBase
 
         wiki = true;
         btnPoeDb = true;
-        poeprices = iSpoe1English && !item.State.ExchangeCurrency;
+        // tab displayed only if usable : same condition as TabViewModel.PoePriceEnable
+        poeprices = iSpoe1English && !item.State.ExchangeCurrency
+            && flag.Rarity.Rare && !flag.Map.IsMap && !flag.Tag.CapturedBeast;
         btnDust = useDust;
         if (flag.Area.SanctumResearch)
         {
