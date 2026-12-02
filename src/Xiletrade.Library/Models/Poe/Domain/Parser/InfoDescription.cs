@@ -44,7 +44,7 @@ public sealed record InfoDescription
     }
 
     /// <summary>
-    /// Normalize CR/LF line endings, remove "()", ParseBracketMod [..|..]
+    /// Normalize CR/LF line endings, remove "()" and zero width characters, ParseBracketMod [..|..]
     /// </summary>
     /// <param name="input"></param>
     /// <returns>String array : splited string by 'Strings.ItemInfoDelimiter'</returns>
@@ -56,10 +56,17 @@ public sealed record InfoDescription
         Span<char> buffer = capacity <= 2048 ? stackalloc char[capacity] : (rented = ArrayPool<char>.Shared.Rent(capacity));
         int len = 0;
 
-        // 1. Normalize + remove "()" + CRLF line endings
+        // 1. Normalize + remove "()" and zero width characters + CRLF line endings
         for (int i = 0; i < input.Length; i++)
         {
             char c = input[i];
+
+            // remove zero width characters : invisible, they make the mods differ from the filters
+            // (U+200B before the support name of imbued gems : "Supported by Level 1 \u200BDecay")
+            if (c.IsZeroWidth())
+            {
+                continue;
+            }
 
             // remove "()"
             if (c is '(' && i + 1 < input.Length && input[i + 1] is ')')

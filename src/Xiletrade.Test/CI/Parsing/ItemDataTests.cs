@@ -155,6 +155,70 @@ public class ItemDataTests : LibServiceConfiguration
     }
 
     [Fact]
+    public void _03_PoE1_Imbued_Gem_Parsing_Should_Fetch_Built_In_Support()
+    {
+        // Arrange
+        var descImbuedGem =
+            "Item Class: Skill Gems\r\n" +
+            "Rarity: Gem\r\n" +
+            "Reap\r\n" +
+            "--------\r\n" +
+            "Spell, AoE, Physical, Duration\r\n" +
+            "Level: 20 (Max)\r\n" +
+            "Cost: 33 Mana\r\n" +
+            "Cooldown Time: 1.00 sec\r\n" +
+            "Can Store 1 Use\r\n" +
+            "Cast Time: 1.00 sec\r\n" +
+            "Critical Strike Chance: 5.00%\r\n" +
+            "Effectiveness of Added Damage: 380%\r\n" +
+            "--------\r\n" +
+            "Requirements:\r\n" +
+            "Level: 70\r\n" +
+            "Str: 98\r\n" +
+            "Int: 68\r\n" +
+            "--------\r\n" +
+            "Creates a bloody scythe that slashes enemies in a large area.\r\n" +
+            "--------\r\n" +
+            "Deals 1018 to 1527 Physical Damage\r\n" +
+            "Base duration is 4.00 seconds\r\n" +
+            "--------\r\n" +
+            "Experience: 1/1\r\n" +
+            "--------\r\n" +
+            "Supported by Level 1 \u200BDecay\r\n" + // zero width space copied from the game
+            "--------\r\n" +
+            "Place into an item socket of the right colour to gain this skill. Right click to remove from a socket.\r\n" +
+            "--------\r\n" +
+            "Corrupted\r\n" +
+            "--------\r\n" +
+            "Imbued";
+
+        var infoDesc = new InfoDescription(descImbuedGem);
+        ItemData itemData = null;
+        string failure = string.Empty;
+
+        // Act
+        try
+        {
+            if (infoDesc.IsPoeItem)
+            {
+                itemData = new(_poe1Dm, infoDesc);
+            }
+        }
+        catch (Exception ex)
+        {
+            failure = $"{Environment.NewLine}{ex.GetBaseException()}";
+        }
+
+        // Assert
+        failure.Should().BeEmpty();
+        itemData.Should().NotBeNull();
+        itemData.Flag.Gem.IsGem.Should().BeTrue();
+        itemData.Flag.Tag.Imbued.Should().BeTrue();
+        itemData.ModList.Should().Contain(item =>
+            item.ItemFilter.Id == "imbued.pseudo_built_in_support|4149556221" && item.ItemFilter.Text == "Supported by Level 1 Decay");
+    }
+
+    [Fact]
     public void _02_PoE2_Item_Parsing_With_Aldur_League_InfoDescription()
     {
         // Arrange

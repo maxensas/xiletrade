@@ -181,18 +181,13 @@ internal static class FilterDataExtensions
     }
 
     /// <summary>
-    /// Replace Filter Text containing [..|..] strings.
+    /// Replace Filter Text containing [..|..] strings (PoE2), remove zero width characters (as in the item text, see InfoDescription).
     /// </summary>
     /// <param name="filter"></param>
-    /// /// <param name="gameVersion"></param>
+    /// <param name="gameVersion"></param>
     /// <returns></returns>
     internal static FilterData ArrangeFilter(this FilterData filter, int gameVersion)
     {
-        if (gameVersion is 0)
-        {
-            return filter;
-        }
-
         var results = filter.Result;
 
         for (int i = 0; i < results.Length; i++)
@@ -201,7 +196,8 @@ internal static class FilterDataExtensions
             for (int j = 0; j < entries.Length; j++)
             {
                 var entry = entries[j];
-                entry.Text = entry.Text.ParseBracketMod();
+                var text = gameVersion is 0 ? entry.Text : entry.Text.ParseBracketMod();
+                entry.Text = text.RemoveZeroWidth(); // no allocation without zero width character
             }
         }
 
