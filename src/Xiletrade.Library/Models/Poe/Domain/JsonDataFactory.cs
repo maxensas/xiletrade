@@ -946,7 +946,9 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
         {
             if (!isVaal && findGem.Type != findGem.Name) // transfigured normal gem
             {
-                type = findGem.Type;
+                // base type given by the trade website (exact name : "Vaal Detonate Dead (Detonate Dead of Chain Reaction)" also contains it),
+                // the type of the game data is wrong for some gems ("Wave Of Conviction", "Vaal Caustic Arrow", english types in other languages)
+                type = _dm.Items.FindEntryByText(findGem.Name, sequenceEquality: true)?.Type ?? findGem.Type;
                 alt = findGem.Disc;
             }
             if (isVaal && findGem.Type == findGem.Name)

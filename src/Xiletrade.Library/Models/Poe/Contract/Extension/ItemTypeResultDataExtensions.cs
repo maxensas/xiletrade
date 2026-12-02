@@ -25,7 +25,7 @@ internal static class ItemTypeResultDataExtensions
     }
 
     internal static ItemTypeEntrie FindEntryByText(this ItemTypeResultData[] itemDatas,
-        ReadOnlySpan<char> text)
+        ReadOnlySpan<char> text, bool sequenceEquality = false)
     {
         foreach (var itemData in itemDatas)
         {
@@ -34,7 +34,8 @@ internal static class ItemTypeResultDataExtensions
 
             foreach (var entry in itemData.Entries)
             {
-                if (entry.Text.AsSpan().Contain(text))
+                if (sequenceEquality ? entry.Text.AsSpan().SequenceEqual(text)
+                    : entry.Text.AsSpan().Contain(text))
                 {
                     return entry;
                 }
