@@ -42,14 +42,6 @@ public class NetService : INetService
         Timeout = TimeSpan.FromSeconds(20)
     };
 
-    private readonly HttpClient _poePrice = new(new SocketsHttpHandler
-    {
-        PooledConnectionIdleTimeout = TimeSpan.FromMilliseconds(50)
-    })
-    {
-        Timeout = TimeSpan.FromSeconds(10)
-    };
-
     private readonly HttpClient _ninja = new(new SocketsHttpHandler
     {
         PooledConnectionIdleTimeout = TimeSpan.FromMinutes(1),
@@ -86,7 +78,6 @@ public class NetService : INetService
         _update.DefaultRequestHeaders.Add(USERAGENT, Strings.Net.UserAgent);
         // same as the trade client: no connection kept idle, so no background read to abort when it is closed
         _update.DefaultRequestHeaders.ConnectionClose = true;
-        _poePrice.DefaultRequestHeaders.Add(USERAGENT, Strings.Net.UserAgent);
         _ninja.DefaultRequestHeaders.Add(USERAGENT, Strings.Net.UserAgent);
         _gitHub.DefaultRequestHeaders.Add(USERAGENT, Strings.Net.UserAgent);
 
@@ -308,7 +299,6 @@ public class NetService : INetService
             Client.Trade => Trade,
             Client.Xiletrade => Trade,
             Client.Update => _update,
-            Client.PoePrice => _poePrice,
             Client.Ninja => _ninja,
             Client.GitHub => _gitHub,
             _ => _default,

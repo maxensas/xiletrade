@@ -10,7 +10,6 @@ using Xiletrade.Library.Models.Poe.Contract;
 using Xiletrade.Library.Models.Poe.Contract.One;
 using Xiletrade.Library.Models.Poe.Contract.Two;
 using Xiletrade.Library.Models.Poe.Domain;
-using Xiletrade.Library.Models.Prices.Contract;
 
 namespace Xiletrade.Library.Models.Serialization.SourceGeneration;
 
@@ -89,7 +88,6 @@ namespace Xiletrade.Library.Models.Serialization.SourceGeneration;
 [JsonSerializable(typeof(OnlineStatus))]
 [JsonSerializable(typeof(OptionTxt))]
 [JsonSerializable(typeof(ParserData))]
-[JsonSerializable(typeof(PoePrices))]
 [JsonSerializable(typeof(PriceData))]
 [JsonSerializable(typeof(Query))]
 [JsonSerializable(typeof(ResultData))]

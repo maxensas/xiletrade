@@ -5,7 +5,6 @@ public static partial class Strings
     internal static class Api
     {
         internal const string League = "https://api.pathofexile.com/league?realm=pc?type=main";
-        internal const string PoePrice = "https://www.poeprices.info/api?l=";
 
         internal static string NinjaLeague { get => IsPoe2 ? _ninjaLeague2 : _ninjaLeague1; }
         internal static string NinjaItem { get => IsPoe2 ? _ninjaItem2 : _ninjaItem1; }

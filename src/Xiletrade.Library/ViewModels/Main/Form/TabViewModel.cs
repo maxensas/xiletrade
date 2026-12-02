@@ -43,12 +43,6 @@ public sealed partial class TabViewModel : ViewModelBase
     private bool shopSelected;
 
     [ObservableProperty]
-    private bool poePriceEnable;
-
-    [ObservableProperty]
-    private bool poePriceSelected;
-
-    [ObservableProperty]
     private bool customSearchEnable;
 
     [ObservableProperty]
@@ -149,7 +143,6 @@ public sealed partial class TabViewModel : ViewModelBase
                 || item.State.ExchangeCurrency);
             detailSelected = selectDetail;
             quickSelected = !selectDetail;
-            if (flag.Rarity.Rare && !flag.Map.IsMap && !flag.Tag.CapturedBeast) poePriceEnable = true;
         }
 
         // tabs that can not be used are not displayed

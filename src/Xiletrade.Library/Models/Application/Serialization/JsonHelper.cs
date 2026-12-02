@@ -60,7 +60,6 @@ public sealed class JsonHelper
         // following are needed for unit tests
         optionsNoCache.Converters.Add(new ValueTupleListConverter());
         optionsNoCache.Converters.Add(new IntegerJsonConverter());
-        optionsNoCache.Converters.Add(new DoubleJsonConverter());
 
         _defaultContext = new(optionsNoCache);
         _fullContext = new(CreateFullOptions());
@@ -96,7 +95,6 @@ public sealed class JsonHelper
         options.Converters.Add(new HashMapConverter());
         options.Converters.Add(new IntegerJsonConverter());
         options.Converters.Add(new FlexibleNullableDecimalConverter());
-        options.Converters.Add(new DoubleJsonConverter());
         options.Converters.Add(new StatusConverter(_defaultContext));
         return options;
     }
