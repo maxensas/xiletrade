@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -57,34 +56,30 @@ internal record ModInfo
             Match = _emptyMatch;
             return;
         }
-        if (match.Count > 1)
+        // each variant checked as soon as it is built : nothing computed after the one found
+        if (match.Count > 1 && AreUniqueValues(match))
         {
-            var lMods = new List<Tuple<string, MatchCollection>>();
-            bool uniqueMatchs = AreUniqueValues(match);
-            if (uniqueMatchs)
+            string modKind = RegexUtil.DecimalNoPlusPattern().Replace(mod, "#");
+            if (_dm.Filter.ContainModifier(modKind))
             {
-                string modKind = RegexUtil.DecimalNoPlusPattern().Replace(mod, "#");
-                lMods.Add(new(modKind, match));
-                for (int i = 0; i < match.Count; i++)
-                {
-                    var current = match[i];
-                    var tempMod = RegexUtil.DecimalNoPlusPattern()
-                        .Replace(mod, m => !m.ValueSpan.SequenceEqual(current.ValueSpan) ? "#" : m.Value);
-                    var reverseMod = RegexUtil.DecimalNoPlusPattern()
-                        .Replace(mod, m => m.ValueSpan.SequenceEqual(current.ValueSpan) ? "#" : m.Value);
-                    var tempMatch = RegexUtil.DecimalNoPlusPattern().Matches(tempMod);
-                    lMods.Add(new(reverseMod, tempMatch));
-                }
+                ModKind = modKind;
+                Match = match;
+                return;
             }
-
-            foreach (var md in lMods)
+            for (int i = 0; i < match.Count; i++)
             {
-                if (_dm.Filter.ContainModifier(md.Item1))
+                var current = match[i];
+                var reverseMod = RegexUtil.DecimalNoPlusPattern()
+                    .Replace(mod, m => m.ValueSpan.SequenceEqual(current.ValueSpan) ? "#" : m.Value);
+                if (!_dm.Filter.ContainModifier(reverseMod))
                 {
-                    ModKind = md.Item1;
-                    Match = md.Item2;
-                    return;
+                    continue;
                 }
+                var tempMod = RegexUtil.DecimalNoPlusPattern()
+                    .Replace(mod, m => !m.ValueSpan.SequenceEqual(current.ValueSpan) ? "#" : m.Value);
+                ModKind = reverseMod;
+                Match = RegexUtil.DecimalNoPlusPattern().Matches(tempMod);
+                return;
             }
         }
         // previous regex : DecimalPattern

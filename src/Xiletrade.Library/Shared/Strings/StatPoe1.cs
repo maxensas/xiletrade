@@ -95,6 +95,17 @@ public static partial class Strings
             internal const string IncColdFlat = "stat_1037193709"; // Adds # to # Cold Damage (Local)
             internal const string IncFireFlat = "stat_709508406"; // Adds # to # Fire Damage (Local)
             internal const string IncChaosFlat = "stat_2223678961"; // Adds # to # Chaos Damage (Local)
+
+            // local stats of weapons and armours, after BlockStaffWeapon (staves) and Block (shields) : order kept, first found is used
+            internal static readonly string[] WeaponLocalStats =
+            [
+                LifeLeech, AddAccuracyLocal, AttackSpeed, ManaLeech, PoisonHit,
+                IncPhysFlat, IncLightFlat, IncColdFlat, IncFireFlat, IncChaosFlat
+            ];
+            internal static readonly string[] ArmourLocalStats =
+            [
+                IncEs, IncEva, IncArmour, IncAe, IncAes, IncEes, IncArEes, AddArmorFlat, AddEsFlat, AddEvaFlat
+            ];
         }
 
         internal static class Option

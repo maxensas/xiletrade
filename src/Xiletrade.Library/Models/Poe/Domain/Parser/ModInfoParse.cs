@@ -148,8 +148,12 @@ internal sealed record ModInfoParse : ModInfo
             return false;
         }
 
-        var maxLength = Math.Max(ModKind.Length, ModKindWithMatch.Length) + 
-            Math.Max(nextMod.ModKind.Length, nextMod.ModKindWithMatch.Length) + 1;
+        // computed once (ReplaceHashes on each access)
+        var kindWithMatch = ModKindWithMatch;
+        var nextKindWithMatch = nextMod.ModKindWithMatch;
+
+        var maxLength = Math.Max(ModKind.Length, kindWithMatch.Length) + 
+            Math.Max(nextMod.ModKind.Length, nextKindWithMatch.Length) + 1;
 
         Span<char> buffer = stackalloc char[maxLength];
 
@@ -162,7 +166,7 @@ internal sealed record ModInfoParse : ModInfo
         }
 
         // with numeric value for current and next mod
-        length = MergeMods(buffer, ModKindWithMatch, nextMod.ModKindWithMatch);
+        length = MergeMods(buffer, kindWithMatch, nextKindWithMatch);
         if (_dm.Filter.ContainModifier(buffer[..length]))
         {
             multiLineMod = buffer[..length].ToString();
@@ -170,7 +174,7 @@ internal sealed record ModInfoParse : ModInfo
         }
 
         // current without numeric value and next mod with
-        length = MergeMods(buffer, ModKind, nextMod.ModKindWithMatch);
+        length = MergeMods(buffer, ModKind, nextKindWithMatch);
         if (_dm.Filter.ContainModifier(buffer[..length]))
         {
             multiLineMod = ReplaceHashes(Match, null, buffer[..length].ToString());
@@ -178,7 +182,7 @@ internal sealed record ModInfoParse : ModInfo
         }
 
         // current with numeric value and next mod without
-        length = MergeMods(buffer, ModKindWithMatch, nextMod.ModKind);
+        length = MergeMods(buffer, kindWithMatch, nextMod.ModKind);
         if (_dm.Filter.ContainModifier(buffer[..length]))
         {
             multiLineMod = ReplaceHashes(Match, nextMod.Match, buffer[..length].ToString(), multiLine: true);
@@ -200,22 +204,18 @@ internal sealed record ModInfoParse : ModInfo
     private string ParseWeaponAndShieldStats()
     {
         string delimiter = _item.Lang is not Lang.Korean ? " " : string.Empty;
-        var stats = GetWeaponShieldStats();
-        if (stats.Count is 0)
+        string kind = IsNegative ? ModKind.Replace("-", string.Empty) : ModKind;
+        string kindPositive = kind.Replace("#%", "+#%"); // fix (block on staff) to test longterm
+
+        // no local text in the filters for this mod : hash lookups instead of a scan of all the entries for each stat
+        if (!ContainsLocalText(kind, delimiter) && !ContainsLocalText(kindPositive, delimiter))
         {
             return ParsedMod;
         }
 
-        foreach (string stat in stats)
+        foreach (string stat in GetLocalStats())
         {
-            string modText = null;
-
-            var entry = _dm.Filter.GetFilterDataEntry(stat, sequenceEquality: false);
-            if (entry is not null)
-            {
-                modText = entry.Text;
-            }
-
+            var modText = _dm.Filter.GetFilterDataEntry(stat, sequenceEquality: false)?.Text;
             if (modText is null)
                 continue;
 
@@ -225,60 +225,73 @@ internal sealed record ModInfoParse : ModInfo
                 Strings.StatPoe1.Generic.BlockStaffWeapon => Resources.Resources.General025_Staves,
                 _ => Resources.Resources.General023_Local
             };
-            var fullMod = (IsNegative ? ModKind.Replace("-", string.Empty) : ModKind) + delimiter + suffix;
-            var fullModPositive = fullMod.Replace("#%", "+#%"); // fix (block on staff) to test longterm
-
-            if (modText == fullMod || modText == fullModPositive)
+            if (IsLocalText(modText, kind, delimiter, suffix) || IsLocalText(modText, kindPositive, delimiter, suffix))
             {
-                return $"{ParsedMod}{delimiter}{suffix}";
+                return string.Concat(ParsedMod, delimiter, suffix);
             }
         }
 
         return ParsedMod;
     }
 
-    private List<string> GetWeaponShieldStats()
+    // order kept : first found is used
+    private IEnumerable<string> GetLocalStats()
     {
-        List<string> stats = new();
         if (_item.Flag.Weapon.IsWeapon)
         {
             if (_item.Flag.Weapon.IsStave)
             {
-                stats.Add(Strings.StatPoe1.Generic.BlockStaffWeapon);
+                yield return Strings.StatPoe1.Generic.BlockStaffWeapon;
             }
-            var isBloodlust = _dm.Words.FindWordByNameEn(Strings.Unique.Hezmana)?.Name == _item.Name;
-            if (!isBloodlust)
+            var isBloodlust = _item.Flag.Rarity.Unique && _dm.Words.MatchNameEn(Strings.Unique.Hezmana, _item.Name);
+            foreach (var stat in Strings.StatPoe1.Generic.WeaponLocalStats)
             {
-                stats.Add(Strings.StatPoe1.Generic.LifeLeech);
+                if (!isBloodlust || stat is not Strings.StatPoe1.Generic.LifeLeech)
+                {
+                    yield return stat;
+                }
             }
-            stats.Add(Strings.StatPoe1.Generic.AddAccuracyLocal);
-            stats.Add(Strings.StatPoe1.Generic.AttackSpeed);
-            stats.Add(Strings.StatPoe1.Generic.ManaLeech);
-            stats.Add(Strings.StatPoe1.Generic.PoisonHit);
-            stats.Add(Strings.StatPoe1.Generic.IncPhysFlat);
-            stats.Add(Strings.StatPoe1.Generic.IncLightFlat);
-            stats.Add(Strings.StatPoe1.Generic.IncColdFlat);
-            stats.Add(Strings.StatPoe1.Generic.IncFireFlat);
-            stats.Add(Strings.StatPoe1.Generic.IncChaosFlat);
         }
         if (_item.Flag.Armour.IsArmour)
         {
             if (_item.Flag.Offhand.Shield)
             {
-                stats.Add(Strings.StatPoe1.Generic.Block);
+                yield return Strings.StatPoe1.Generic.Block;
             }
-            stats.Add(Strings.StatPoe1.Generic.IncEs);
-            stats.Add(Strings.StatPoe1.Generic.IncEva);
-            stats.Add(Strings.StatPoe1.Generic.IncArmour);
-            stats.Add(Strings.StatPoe1.Generic.IncAe);
-            stats.Add(Strings.StatPoe1.Generic.IncAes);
-            stats.Add(Strings.StatPoe1.Generic.IncEes);
-            stats.Add(Strings.StatPoe1.Generic.IncArEes);
-            stats.Add(Strings.StatPoe1.Generic.AddArmorFlat);
-            stats.Add(Strings.StatPoe1.Generic.AddEsFlat);
-            stats.Add(Strings.StatPoe1.Generic.AddEvaFlat);
+            foreach (var stat in Strings.StatPoe1.Generic.ArmourLocalStats)
+            {
+                yield return stat;
+            }
         }
-        return stats;
+    }
+
+    // text == kind + delimiter + suffix, without building the string
+    private static bool IsLocalText(ReadOnlySpan<char> text, ReadOnlySpan<char> kind, ReadOnlySpan<char> delimiter, ReadOnlySpan<char> suffix)
+        => text.Length == kind.Length + delimiter.Length + suffix.Length
+        && text.StartsWith(kind) && text[kind.Length..].StartsWith(delimiter) && text.EndsWith(suffix);
+
+    // kind + delimiter + one of the local suffixes (Local, Shields, Staves) in the filters, written on the stack
+    private bool ContainsLocalText(ReadOnlySpan<char> kind, ReadOnlySpan<char> delimiter)
+    {
+        ReadOnlySpan<string> suffixes = [Resources.Resources.General023_Local,
+            Resources.Resources.General024_Shields, Resources.Resources.General025_Staves];
+        Span<char> buffer = stackalloc char[256];
+        foreach (string suffix in suffixes)
+        {
+            int length = kind.Length + delimiter.Length + suffix.Length;
+            if (length > buffer.Length)
+            {
+                return true; // unusual length : no quick exit
+            }
+            kind.CopyTo(buffer);
+            delimiter.CopyTo(buffer[kind.Length..]);
+            suffix.AsSpan().CopyTo(buffer[(kind.Length + delimiter.Length)..]);
+            if (_dm.Filter.ContainModifier(buffer[..length]))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private bool TryResolveChronicleMod(out string result)
