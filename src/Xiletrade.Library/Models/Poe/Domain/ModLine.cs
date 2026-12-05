@@ -186,19 +186,18 @@ internal sealed record ModLine
 
         if (ItemFilter.Min.IsNotEmpty() && ItemFilter.Max.IsNotEmpty())
         {
-            var seek = modFilter.Entrie.Text.ToCharArray();
-            int dieze = 0;
-            for (int h = 0; h < seek.Length; h++)
+            var text = modFilter.Entrie.Text.AsSpan();
+            if (text.Count('#') is 2) // 2 '#'
             {
-                if (seek[h] is '#')
+                int first = text.IndexOf('#');
+                var between = text.Slice(first + 1, text[(first + 1)..].IndexOf('#'));
+                // range ("Adds # to # Fire Damage", "# à #", "# bis #", "#~#") : average of the 2 values
+                if (between.Length <= 6 && between.IndexOfAny('%', '\n') < 0)
                 {
-                    dieze++;
+                    ItemFilter.Min += ItemFilter.Max;
+                    ItemFilter.Min = Math.Truncate(ItemFilter.Min / 2 * 10 / 10);
                 }
-            }
-            if (dieze is 2) // 2 '#'
-            {
-                ItemFilter.Min += ItemFilter.Max;
-                ItemFilter.Min = Math.Truncate(ItemFilter.Min / 2 * 10 / 10);
+                // 2 distinct values ("#% chance to Trigger Socketed Spells when you Spend at least # Mana") : first value only
                 ItemFilter.Max = ModFilter.EMPTYFIELD;
             }
         }

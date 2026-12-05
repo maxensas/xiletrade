@@ -613,6 +613,13 @@
 									},
 									"when": [ "unique:Uul-Netol's Kiss" ],
 									"id": "explicit.stat_2213584313"
+								},
+								{
+									"match": {
+										"ids": [ "explicit.stat_1588094148" ]
+									},
+									"when": [ "unique:Taryn's Shiver" ],
+									"skip": true
 								}
 							]
 						},

@@ -39,41 +39,71 @@ internal sealed record ModInfoParse : ModInfo
             return;
         }
 
-        var increasedRanges = increasedVariants.Split('/');
-        foreach (Range reducedRange in reducedVariants.Split('/'))
+        // stat not in the filters, opposite stat found : negative value
+        // "10% reduced Cast Speed" => "-10% increased Cast Speed"
+        // "50% increased Effect of Curses on you" => "-50% reduced Effect of Curses on you"
+        // "Bleeding on you expires 75% slower while Moving" => "Bleeding on you expires -75% faster while Moving"
+        if (TryParseOpposite(reducedVariants, increasedVariants, out string parsedMod, out string modKind)
+            || TryParseOpposite(increasedVariants, reducedVariants, out parsedMod, out modKind))
         {
-            increasedRanges.MoveNext();
-            if (!ModKind.Contain(reducedVariants[reducedRange]))
+            IsNegative = true;
+            ParsedMod = parsedMod ?? ParsedMod;
+            ModKind = modKind;
+        }
+    }
+
+    /// <summary>
+    /// Mod not found in the filters with a word of <paramref name="fromVariants"/> but found with the opposite word of <paramref name="toVariants"/> :
+    /// values become negative.
+    /// </summary>
+    /// <param name="parsedMod">Mod with its negative values, null when the mod has no value.</param>
+    /// <param name="modKind">Opposite mod kind, '#' preceded by '-'.</param>
+    private bool TryParseOpposite(ReadOnlySpan<char> fromVariants, ReadOnlySpan<char> toVariants, out string parsedMod, out string modKind)
+    {
+        parsedMod = null;
+        modKind = null;
+
+        var toRanges = toVariants.Split('/');
+        foreach (Range fromRange in fromVariants.Split('/'))
+        {
+            toRanges.MoveNext();
+            if (!ModKind.Contain(fromVariants[fromRange]))
             {
                 continue;
             }
-            if (!IsKindFilter) // mod with reduced stat not found
+            if (IsKindFilter) // mod found as it is
             {
-                string reduced = reducedVariants[reducedRange].ToString();
-                string increased = increasedVariants[increasedRanges.Current].ToString();
-                string modIncreased = ModKind.Replace(reduced, increased);
-                if (_dm.Filter.ContainModifier(modIncreased)) // mod with increased stat found
+                return false;
+            }
+
+            string modOpposite = ModKind.Replace(fromVariants[fromRange].ToString(), toVariants[toRanges.Current].ToString());
+            if (!_dm.Filter.ContainModifier(modOpposite)) // opposite mod not found
+            {
+                continue;
+            }
+
+            if (Match.Count > 0)
+            {
+                StringBuilder sb = new(modOpposite.Length + Match.Count * 4);
+                int matchIndex = 0;
+                foreach (char c in modOpposite)
                 {
-                    IsNegative = true;
-                    if (Match.Count > 0)
+                    if (c is '#' && matchIndex < Match.Count)
                     {
-                        StringBuilder sbInc = new(modIncreased);
-                        sbInc.Replace(reduced, increased);
-                        for (int i = 0; i < Match.Count; i++)
-                        {
-                            int idx = sbInc.ToString().IndexOf('#', StringComparison.Ordinal);
-                            if (idx > -1)
-                            {
-                                sbInc.Replace("#", "-" + Match[i].Value, idx, 1);
-                                ParsedMod = sbInc.ToString();
-                            }
-                        }
+                        sb.Append('-').Append(Match[matchIndex++].ValueSpan);
+                        continue;
                     }
-                    ModKind = modIncreased.Replace("#", "-#");
-                    return;
+                    sb.Append(c);
+                }
+                if (matchIndex > 0)
+                {
+                    parsedMod = sb.ToString();
                 }
             }
+            modKind = modOpposite.Replace("#", "-#");
+            return true;
         }
+        return false;
     }
 
     internal string ParseBasedOnItemFlag()

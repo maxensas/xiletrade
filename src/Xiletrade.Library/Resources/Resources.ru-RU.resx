@@ -1050,10 +1050,10 @@
     <value>Разорённая Скверной</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>усиление/уменьшение/снижение/меньше</value>
+    <value>усиление/уменьшение/снижение/меньше/быстрее</value>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>ослабление/увеличение/повышение/больше</value>
+    <value>ослабление/увеличение/повышение/больше/медленнее</value>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
     <value>Преображённая</value>

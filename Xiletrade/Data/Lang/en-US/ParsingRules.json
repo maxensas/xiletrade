@@ -744,6 +744,7 @@
             "id": 124,
             "stat": "null",
             "replace": "equals",
+            "disabled": true,
             "old": "#% reduced Reservation Efficiency of Skills",
             "new": "-#% increased Reservation Efficiency of Skills"
         }, {
@@ -804,6 +805,7 @@
             "id": 134,
             "stat": "null",
             "replace": "equals",
+            "disabled": true,
             "old": "#% slower start of Energy Shield Recharge",
             "new": "-#% faster start of Energy Shield Recharge"
         }, {
@@ -823,6 +825,7 @@
             "id": 137,
             "stat": "null",
             "replace": "equals",
+            "disabled": true,
             "old": "Rerolling Favours at Ritual Altars in your Maps costs #% reduced Tribute",
             "new": "Rerolling Favours at Ritual Altars in Area costs -#% increased Tribute"
         }, {
@@ -1033,6 +1036,7 @@
             "id": 169,
             "stat": "null",
             "replace": "equals",
+            "disabled": true,
             "old": "#% increased Elemental and Chaos Resistances",
             "new": "-#% reduced Elemental and Chaos Resistances"
         }, {
@@ -1128,6 +1132,7 @@
             "id": 184,
             "stat": "null",
             "replace": "equals",
+            "disabled": true,
             "old": "#% increased Duration",
             "new": "#% increased Duration (Flask)"
         }, {
@@ -1140,12 +1145,14 @@
             "id": 186,
             "stat": "null",
             "replace": "equals",
+            "disabled": true,
             "old": "#% increased Mana Cost of Skills",
             "new": "-#% reduced Mana Cost of Skills"
         }, {
             "id": 187,
             "stat": "null",
             "replace": "equals",
+            "disabled": true,
             "old": "Debuffs on you expire #% slower",
             "new": "Debuffs on you expire -#% faster"
         }, {

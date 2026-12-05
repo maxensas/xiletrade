@@ -1049,11 +1049,11 @@ Pestaña General: marca «Dev» y luego Manager &gt; Authentication.</value>
     <value>devastado por la plaga</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>aumentad/más</value>
+    <value>aumentad/más/más rápido</value>
     <comment>aumentado</comment>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>reducid/menos</value>
+    <value>reducid/menos/más despacio</value>
     <comment>reducido</comment>
   </data>
   <data name="General103_Scourged" xml:space="preserve">

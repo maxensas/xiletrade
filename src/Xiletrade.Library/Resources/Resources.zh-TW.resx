@@ -1065,10 +1065,10 @@
     <value>凋落蔓延的</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>增加/更多</value>
+    <value>增加/更多/加速</value>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>減少/更少</value>
+    <value>減少/更少/減緩</value>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
     <value>Scourged</value>

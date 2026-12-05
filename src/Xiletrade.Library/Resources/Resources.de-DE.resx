@@ -1049,10 +1049,10 @@ Reiter Allgemein: „Dev“ ankreuzen, dann Manager &gt; Authentication.</value>
     <value>Extrem befallene</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>erhöhte/mehr/Erhaltet</value>
+    <value>erhöhte/mehr/Erhaltet/schneller</value>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>verringerte/weniger/Verliert</value>
+    <value>verringerte/weniger/Verliert/langsamer</value>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
     <value>Transformierte</value>
