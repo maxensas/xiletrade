@@ -42,8 +42,9 @@ internal static partial class RegexUtil
     [GeneratedRegex("# ")]
     internal static partial Regex DiezeSpacePattern();
 
-    [GeneratedRegex(@"\([a-zA-Z]+\)")]
-    internal static partial Regex LetterPattern();
+    // weapon damage range "min-max", ',' as thousands separator : "21-37 (fire), 4-164 (lightning)", "1,034-1,520"
+    [GeneratedRegex(@"[0-9]+(?:,[0-9]{3})*\s*-\s*[0-9]+(?:,[0-9]{3})*")]
+    internal static partial Regex DamageRangePattern();
 
     [GeneratedRegex(@"(timeless-)?([a-z]{3})[a-z\-]+\-([a-z]+)")]
     internal static partial Regex LetterTimelessPattern();

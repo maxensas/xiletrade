@@ -331,4 +331,86 @@ public class ItemDataTests : LibServiceConfiguration
         itemData.ModList.Should().Contain(item =>
             item.ItemFilter.Id.EndsWith("stat_3035140377") && item.ItemFilter.Text == "# to Level of all Attack Skills");
     }
+
+    [Fact]
+    public void _04_PoE1_Weapon_Elemental_Dps_With_Merged_Damage_Ranges()
+    {
+        // Arrange
+        var desc =
+            "Item Class: One Hand Swords\r\n" +
+            "Rarity: Rare\r\n" +
+            "Sorrow Hunger\r\n" +
+            "Midnight Blade\r\n" +
+            "--------\r\n" +
+            "One Handed Sword\r\n" +
+            "Physical Damage: 35-99\r\n" +
+            "Elemental Damage: 76-127 (augmented), 12-224 (augmented)\r\n" +
+            "Critical Strike Chance: 6.10% (augmented)\r\n" +
+            "Attacks per Second: 1.46 (augmented)\r\n" +
+            "Weapon Range: 1.1 metres\r\n" +
+            "--------\r\n" +
+            "Requirements:\r\n" +
+            "Level: 68\r\n" +
+            "Str: 113\r\n" +
+            "Dex: 113\r\n" +
+            "--------\r\n" +
+            "Sockets: W-W-W \r\n" +
+            "--------\r\n" +
+            "Item Level: 84\r\n" +
+            "--------\r\n" +
+            "{ Implicit Modifier — Attack }\r\n" +
+            "40% increased Global Accuracy Rating\r\n" +
+            "--------\r\n" +
+            "{ Prefix Modifier \"Blasting\" (Tier: 3) — Damage, Elemental, Fire, Attack }\r\n" +
+            "Adds 76(59-81) to 127(120-140) Fire Damage\r\n" +
+            "{ Prefix Modifier \"Discharging\" (Tier: 3) — Damage, Elemental, Lightning, Attack }\r\n" +
+            "Adds 12(10-14) to 224(197-229) Lightning Damage\r\n" +
+            "{ Suffix Modifier \"of Mastery\" (Tier: 6) — Attack, Speed }\r\n" +
+            "12(11-13)% increased Attack Speed";
+        var infoDesc = new InfoDescription(desc);
+
+        // Act
+        var itemData = new ItemData(_poe1Dm, infoDesc);
+
+        // Assert : (76 + 127 + 12 + 224) / 2 * 1.46 = 320.47
+        itemData.Options.ElementalDamage.Should().Contain("76-127").And.Contain("12-224");
+        itemData.Damage.ElementalMin.Should().Be("320");
+    }
+
+    [Fact]
+    public void _05_PoE2_Weapon_Elemental_Dps_With_Merged_Damage_Ranges()
+    {
+        // Arrange
+        var desc =
+            "Item Class: Spears\r\n" +
+            "Rarity: Rare\r\n" +
+            "Blight Edge\r\n" +
+            "Helix Spear\r\n" +
+            "--------\r\n" +
+            "Physical Damage: 37-68\r\n" +
+            "Elemental Damage: 21-37 (fire), 4-164 (lightning)\r\n" +
+            "Critical Hit Chance: 5.00%\r\n" +
+            "Attacks per Second: 1.86 (augmented)\r\n" +
+            "--------\r\n" +
+            "Requires: Level 65, 36 Str, 89 Dex\r\n" +
+            "--------\r\n" +
+            "Item Level: 79\r\n" +
+            "--------\r\n" +
+            "Grants Skill: Spear Throw\r\n" +
+            "--------\r\n" +
+            "{ Prefix Modifier \"Electrocuting\" (Tier: 2) — Damage, Elemental, Lightning, Attack }\r\n" +
+            "Adds 4(1-10) to 164(157-196) Lightning Damage\r\n" +
+            "{ Prefix Modifier \"Flaming\" (Tier: 6) — Damage, Elemental, Fire, Attack }\r\n" +
+            "Adds 21(20-24) to 37(32-37) Fire Damage\r\n" +
+            "{ Suffix Modifier \"of Renown\" (Tier: 5) — Attack, Speed }\r\n" +
+            "16(14-16)% increased Attack Speed";
+        var infoDesc = new InfoDescription(desc);
+
+        // Act
+        var itemData = new ItemData(_poe2Dm, infoDesc);
+
+        // Assert : (21 + 37 + 4 + 164) / 2 * 1.86 = 210.18
+        itemData.Options.ElementalDamage.Should().Be("21-37 (fire), 4-164 (lightning)");
+        itemData.Damage.ElementalMin.Should().Be("210");
+    }
 }

@@ -307,18 +307,19 @@ public sealed partial class ModLineViewModel : ViewModelBase
             {
                 bool isChronicleRare = flag.Area.Chronicle && IsChronicleRareRoom(firstAffix.ID);
                 bool isTabletRare = flag.Area.MirroredTablet && IsTabletRoom(firstAffix.ID);
-                bool unselectPoe2Mod = item.IsPoe2 && ShouldUnselectPoe2Mods(dm, flag, firstAffix.ID);
+                bool unselectMod = item.IsPoe2 ? ShouldUnselectPoe2Mods(dm, flag, firstAffix.ID)
+                    : ShouldUnselectPoe1DpsMods(dm, flag, firstAffix.ID);
 
                 if (!selAffix.IsImplicitRegular && !selAffix.IsImplicitCorruption
                     && !selAffix.IsImplicitEnch && !selAffix.IsImplicitScourge
-                    && !selAffix.IsImplicitAugment && !unselectPoe2Mod
+                    && !selAffix.IsImplicitAugment && !unselectMod
                     && (!flag.Area.Chronicle && !flag.Area.Ultimatum && !flag.Area.MirroredTablet
                     || isChronicleRare || isTabletRare))
                 {
                     selected = true;
                 }
                 // temp: Maligaro fix until GGG add filter for shock duration
-                if (unselectPoe2Mod || flag.Rarity.Unique && flag.Jewellery.Belts && firstAffix.ID is Strings.StatPoe1.StunOnYou)
+                if (unselectMod || flag.Rarity.Unique && flag.Jewellery.Belts && firstAffix.ID is Strings.StatPoe1.StunOnYou)
                 {
                     selected = false;
                 }
@@ -349,6 +350,23 @@ public sealed partial class ModLineViewModel : ViewModelBase
 
         return (opt.AutoSelectArEsEva && flag.Armour.IsArmour && Strings.StatPoe2.lDefenceMods.Contains(idSplit[1]))
             || (opt.AutoSelectDps && flag.Weapon.IsWeapon && Strings.StatPoe2.lWeaponMods.Contains(idSplit[1]));
+    }
+
+    // weapon : mods already counted in the dps unselected with the dps auto selection (same as PoE2)
+    private static bool ShouldUnselectPoe1DpsMods(DataManagerService dm, ItemFlag flag, string id)
+    {
+        if (!dm.Config.Options.AutoSelectDps || !flag.Weapon.IsWeapon || !id.TryGetStatId(out var stat))
+        {
+            return false;
+        }
+        foreach (var mod in Strings.StatPoe1.Generic.WeaponDpsMods)
+        {
+            if (stat.SequenceEqual(mod))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static bool IsInfluenced(ReadOnlySpan<char> filterId)

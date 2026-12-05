@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using System.Text;
 using Xiletrade.Library.Models.Poe.Domain.Parser;
 using Xiletrade.Library.Models.Poe.Domain.Parser.Flag;
@@ -80,33 +81,30 @@ internal sealed record ItemDamage
         Tip = sbToolTip.ToString();
     }
 
+    /// <summary>
+    /// Sum of min + max of each damage range : one range ("12-20 (cold)") or several merged ("21-37 (fire), 4-164 (lightning)").
+    /// </summary>
     private double DamageToDPS(string damage)
     {
-        double dps = 0;
-        try
+        if (_lang is Lang.Taiwanese)
         {
-            damage = damage.Replace(",", string.Empty);
-            if (_lang is Lang.Taiwanese)
-            {
-                damage = damage.Replace('到', '-').Replace(" ", string.Empty);
-            }
-            var stmps = RegexUtil.LetterPattern().Replace(damage, string.Empty).Split(',');
-            for (int t = 0; t < stmps.Length; t++)
-            {
-                var maidps = (stmps[t] ?? string.Empty).Trim().Split('-');
-                if (maidps.Length is 2)
-                {
-                    double min = double.Parse(maidps[0].Trim());
-                    double max = double.Parse(maidps[1].Trim());
-
-                    dps += min + max;
-                }
-            }
+            damage = damage.Replace('到', '-');
         }
-        catch (Exception ex)
+
+        double dps = 0;
+        foreach (var range in RegexUtil.DamageRangePattern().EnumerateMatches(damage))
         {
-            System.Diagnostics.Debug.WriteLine("Exception while calculating DPS : " + ex.Message);
+            var value = damage.AsSpan(range.Index, range.Length);
+            int dash = value.IndexOf('-');
+            if (double.TryParse(value[..dash], _rangeStyle, CultureInfo.InvariantCulture, out double min)
+                && double.TryParse(value[(dash + 1)..], _rangeStyle, CultureInfo.InvariantCulture, out double max))
+            {
+                dps += min + max;
+            }
         }
         return dps;
     }
+
+    // ',' thousands separator ("1,034"), spaces around '-'
+    private const NumberStyles _rangeStyle = NumberStyles.AllowThousands | NumberStyles.AllowLeadingWhite | NumberStyles.AllowTrailingWhite;
 }

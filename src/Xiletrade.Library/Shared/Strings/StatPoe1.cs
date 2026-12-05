@@ -106,6 +106,12 @@ public static partial class Strings
             [
                 IncEs, IncEva, IncArmour, IncAe, IncAes, IncEes, IncArEes, AddArmorFlat, AddEsFlat, AddEvaFlat
             ];
+
+            // weapon mods already counted in the dps : unselected with the dps auto selection (as StatPoe2.lWeaponMods)
+            internal static readonly string[] WeaponDpsMods =
+            [
+                IncPhys, IncPhysFlat, IncFireFlat, IncColdFlat, IncLightFlat
+            ];
         }
 
         internal static class Option
