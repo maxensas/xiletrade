@@ -36,6 +36,9 @@ public sealed partial class RegexManagerViewModel : ViewModelBase
     // members
     private ConfigData Config { get; set; }
 
+    // only the regex of the game are displayed
+    private bool IsPoe2 => _dm.Config.Options.GameVersion is 1;
+
     public RegexManagerViewModel(IServiceProvider sp, DataManagerService dm, 
         IMessageAdapterService message)
     {
@@ -50,6 +53,10 @@ public sealed partial class RegexManagerViewModel : ViewModelBase
 
         foreach (var regex in Config.RegularExpressions)
         {
+            if (regex.Poe2 != IsPoe2)
+            {
+                continue;
+            }
             RegexViewModel vm = GetNewRegex;
             vm.Id = regex.Id;
             vm.Name = regex.Name;
@@ -65,7 +72,7 @@ public sealed partial class RegexManagerViewModel : ViewModelBase
         if (RegexList.Count <= MAX_REGEX)
         {
             RegexViewModel vm = GetNewRegex;
-            vm.Id = RegexList.Count - 1;
+            vm.Id = RegexList.Count + 1; // never 0 : removable
             vm.Name = string.Empty;
             vm.Regex = string.Empty;
             RegexList.Add(vm);
@@ -77,10 +84,18 @@ public sealed partial class RegexManagerViewModel : ViewModelBase
     {
         if (commandParameter is IViewBase view)
         {
+            // regex of the other game kept
             List<ConfigRegex> listCfgReg = new();
+            foreach (var reg in Config.RegularExpressions)
+            {
+                if (reg.Poe2 != IsPoe2)
+                {
+                    listCfgReg.Add(reg);
+                }
+            }
             foreach (var reg in RegexList)
             {
-                ConfigRegex cfgReg = new() { Id = reg.Id, Name = reg.Name, Regex = reg.Regex };
+                ConfigRegex cfgReg = new() { Id = reg.Id, Name = reg.Name, Regex = reg.Regex, Poe2 = IsPoe2 };
                 listCfgReg.Add(cfgReg);
             }
             Config.RegularExpressions = [..listCfgReg];
