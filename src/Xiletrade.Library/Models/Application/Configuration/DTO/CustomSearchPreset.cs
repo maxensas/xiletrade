@@ -12,6 +12,14 @@ public sealed class CustomSearchPreset
     [JsonPropertyName("name")]
     public string Name { get; set; } = null;
 
+    /// <summary>
+    /// Image displayed in the preset list (path of the trade site cdn, e.g. "/gen/image/..."),
+    /// none : set with the image of the first result of the first search of the preset.
+    /// </summary>
+    [JsonPropertyName("image")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string Image { get; set; } = null;
+
     [JsonPropertyName("poe2")]
     public bool Poe2 { get; set; }
 

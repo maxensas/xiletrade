@@ -54,8 +54,12 @@ public abstract partial class SuggestionListViewModel : ViewModelBase
     /// <summary>List closed by a click outside it, without choosing a suggestion.</summary>
     protected virtual void OnClosedOutside() { }
 
+    /// <summary>Text of the field changed : typed or set by a selection.</summary>
+    protected virtual void OnQueryChanged(string value) { }
+
     partial void OnSearchQueryChanged(string value)
     {
+        OnQueryChanged(value);
         if (!_suppressUpdate)
         {
             UpdateSuggestionsAsync(value);

@@ -234,6 +234,10 @@
             <!-- import / export of the presets : filled in the gray of the reset icon, colored on hover, the geometry is the tag -->
             <SolidColorBrush x:Key="PresetFileIconBrush" Color="#FF9E9C9C"/>
             <StreamGeometry x:Key="PresetImportIcon">M5,0 L7,0 L7,4.5 L9.5,4.5 L6,8 L2.5,4.5 L5,4.5 Z M0,8 L1.6,8 L1.6,10.4 L10.4,10.4 L10.4,8 L12,8 L12,12 L0,12 Z</StreamGeometry>
+            <!-- reset of the custom search form : arrow going back (counterclockwise) -->
+            <StreamGeometry x:Key="ResetSearchIcon">M5.27,1.46 A5.27,5.27 0 1 1 0.18,5.37 L1.88,5.82 A3.51,3.51 0 1 0 5.27,3.22 Z M5.27,0 L2.15,2.34 L5.27,4.68 Z</StreamGeometry>
+            <!-- header of the preset list ("select preset") : list with bullets -->
+            <StreamGeometry x:Key="PresetListIcon">M0,0.5 L2.5,0.5 L2.5,3 L0,3 Z M4,1.1 L12,1.1 L12,2.4 L4,2.4 Z M0,4.75 L2.5,4.75 L2.5,7.25 L0,7.25 Z M4,5.35 L12,5.35 L12,6.65 L4,6.65 Z M0,9 L2.5,9 L2.5,11.5 L0,11.5 Z M4,9.6 L12,9.6 L12,10.9 L4,10.9 Z</StreamGeometry>
             <StreamGeometry x:Key="PresetExportIcon">M6,0 L9.5,3.5 L7,3.5 L7,8 L5,8 L5,3.5 L2.5,3.5 Z M0,8 L1.6,8 L1.6,10.4 L10.4,10.4 L10.4,8 L12,8 L12,12 L0,12 Z</StreamGeometry>
             <Style x:Key="PresetFileButton" TargetType="{x:Type Button}">
                 <Setter Property="Cursor" Value="Hand"/>
@@ -369,6 +373,7 @@
         <Grid Margin="0,32,0,0" VerticalAlignment="Top" Height="401"
               Visibility="{Binding Form.CustomSearch.ShowCriteria, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Visible}">
             <StackPanel DataContext="{Binding Form.CustomSearch}" Margin="6,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Height="30" Cursor="">
+                <!-- previous reset icon
                 <Image Height="16" Width="16">
                     <Image.Style>
                         <Style TargetType="{x:Type Image}" BasedOn="{StaticResource NothingImage}"/>
@@ -377,8 +382,21 @@
                         <MouseBinding Command="{Binding ResetCustomSearchCommand}" MouseAction="LeftClick"/>
                     </Image.InputBindings>
                 </Image>
+                -->
+                <Button Style="{StaticResource PresetFileButton}" Tag="{StaticResource ResetSearchIcon}" Height="16"
+                        ToolTip="{ext:Localization Main203_Reset}" Command="{Binding ResetCustomSearchCommand}"/>
                 <Grid Margin="8,0,0,0">
-                    <TextBox x:Name="SearchBox" Width="220" Height="30" Style="{StaticResource tbTag}" d:Text="" BorderThickness="1" TextAlignment="Left" VerticalContentAlignment="Center" FontFamily="{StaticResource FontinSmallCaps}" FontWeight="Normal" ToolTip="{ext:Localization Main248_CustomSearchTip}" IsEnabled="True" Tag="{ext:Localization Main250_SearchItem}" Text="{Binding Search.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                    <TextBox x:Name="SearchBox" Width="220" Height="30" d:Text="" BorderThickness="1" TextAlignment="Left" VerticalContentAlignment="Center" FontFamily="{StaticResource FontinSmallCaps}" FontWeight="Normal" ToolTip="{ext:Localization Main248_CustomSearchTip}" IsEnabled="True" Tag="{ext:Localization Main250_SearchItem}" Text="{Binding Search.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                        <!-- full name of a unique item : text in the unique color, as in the suggestions -->
+                        <TextBox.Style>
+                            <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource tbTag}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Search.IsUniqueQuery}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource UniqueWebBrush}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
                         <TextBox.InputBindings>
                             <KeyBinding Key="Return" Command="{Binding CustomSearchCommand}" CommandParameter="none" />
                         </TextBox.InputBindings>
@@ -389,12 +407,13 @@
                            StaysOpen="{Binding IsMouseOver, ElementName=SearchBox}" AllowsTransparency="True" PopupAnimation="Slide" VerticalOffset="2">
                         <ContentControl Focusable="False" Content="{Binding Search}" Tag="{StaticResource ItemSuggestionItem}" ContentTemplate="{StaticResource SuggestionList}"/>
                     </Popup>
-                    <Grid x:Name="scopeShop" Margin="195,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Panel.ZIndex="1" d:DataContext="{d:DesignInstance Type=t:MainViewModel}" Visibility="Visible">
+                    <Grid x:Name="scopeShop" Margin="195,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Panel.ZIndex="1" d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
+                        <!-- magnifier shown only while the search box is empty (a local Visibility would override the trigger) -->
                         <Grid.Style>
                             <Style TargetType="{x:Type Grid}">
                                 <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Search.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Value="">
+                                    <DataTrigger Binding="{Binding Text, ElementName=SearchBox}" Value="">
                                         <Setter Property="Visibility" Value="Visible"/>
                                     </DataTrigger>
                                 </Style.Triggers>
@@ -443,7 +462,11 @@ VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.Virtualizati
                 <ComboBox.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Orientation="Horizontal">
-                            <Image Margin="2,0,0,0" Height="16" Width="26" d:Source="{StaticResource ImgChaos}" Source="{Binding Image, Converter={StaticResource imageSourceConverter}}"/>
+                            <Grid Margin="2,0,0,0" Height="16" Width="26">
+                                <Image d:Source="{StaticResource ImgChaos}" Source="{Binding Image, Converter={StaticResource imageSourceConverter}}"/>
+                                <Path Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center" Data="{StaticResource PresetListIcon}"
+                                      Fill="{StaticResource PresetFileIconBrush}" Visibility="{Binding IsHeader, Converter={StaticResource bool2VisibilityConverter}}"/>
+                            </Grid>
                             <TextBlock Margin="3,0,0,0" Text="{Binding Name}" Cursor="" FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=ComboBox}}">
                                 <TextBlock.Foreground>
                                     <MultiBinding Converter="{StaticResource comboBoxForegroundConverter}">

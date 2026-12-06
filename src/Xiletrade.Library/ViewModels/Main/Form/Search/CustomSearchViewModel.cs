@@ -758,12 +758,12 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     {
         var list = new AsyncObservableCollection<SearchPresetItem>
         {
-            new() { Name = Resources.Resources.Main249_SelectPreset }
+            new() { Name = Resources.Resources.Main249_SelectPreset, IsHeader = true }
         };
 
         foreach (var preset in _dm.SearchPreset.CustomSearch?.Where(x => x.Poe2 == isPoe2) ?? [])
         {
-            list.Add(new() { Name = preset.Name, Preset = preset });
+            list.Add(new() { Name = preset.Name, Image = preset.Image, Preset = preset });
         }
 
         var separator = list.Count > 1;
@@ -1016,6 +1016,9 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
             _vm.Result.InitData();
             _vm.Result.DetailList.Clear();
 
+            // search preset selected (criteria unchanged) : its image is set with the first result if it has none
+            var preset = PresetIndex > 0 && PresetIndex < Presets.Count ? Presets[PresetIndex].Preset : null;
+
             var json = _vm.GetSerialized(_vm.Form.Market[_vm.Form.MarketIndex], customSearch: true);
             var maxFetch = (int)_dm.Config.Options.SearchFetchDetail;
 
@@ -1023,11 +1026,64 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
                 , _vm.Form.Market[_vm.Form.MarketIndex], maxFetch, _vm.Form.SameUser);
 
             var result = await _vm.Result.UpdateWithApi(priceInfo); // result bar not used in custom search
+            UpdatePresetImage(preset);
         }
         catch (Exception ex)
         {
             _message.Show(ex.GetFormated(), Resources.Resources.Error013_XCustomSearch, MessageStatus.Error);
         }
+    }
+
+    // image of the first result for a search preset without image : saved with the presets, shown in the list
+    private void UpdatePresetImage(CustomSearchPreset preset)
+    {
+        if (preset is null || preset.Image?.Length > 0)
+        {
+            return;
+        }
+
+        string icon = null;
+        foreach (var result in _vm.Result.DetailList)
+        {
+            if (result.Item?.Icon?.Length > 0)
+            {
+                icon = result.Item.Icon;
+                break;
+            }
+        }
+        if (icon is null)
+        {
+            return;
+        }
+
+        // path of the cdn, as the images of the unidentified uniques
+        preset.Image = icon.StartsWith(Strings.Cdn.Url, StringComparison.Ordinal) ? icon[Strings.Cdn.Url.Length..] : icon;
+        if (!_dm.SaveSearchPreset())
+        {
+            preset.Image = null;
+            return;
+        }
+
+        int index = -1;
+        for (int i = 1; i < Presets.Count; i++)
+        {
+            if (Presets[i].Preset == preset)
+            {
+                index = i;
+                break;
+            }
+        }
+        if (index < 0)
+        {
+            return;
+        }
+
+        // entry replaced to show the image : the selection is kept without being applied
+        var selectedIndex = PresetIndex;
+        _isReloading = true;
+        Presets[index] = new() { Name = preset.Name, Image = preset.Image, Preset = preset };
+        PresetIndex = selectedIndex;
+        _isReloading = false;
     }
 
     // a search needs a text, an unidentified unique, a category, a min / max or a stat filter

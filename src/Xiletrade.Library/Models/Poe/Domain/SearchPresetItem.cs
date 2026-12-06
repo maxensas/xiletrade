@@ -11,6 +11,9 @@ public sealed class SearchPresetItem
 
     public string Image { get; init; }
 
+    /// <summary>First entry of the list ("select preset") : its icon is shown instead of an image.</summary>
+    public bool IsHeader { get; init; }
+
     /// <summary>Line between the search presets and the unidentified uniques, not selectable.</summary>
     public bool IsSeparator { get; init; }
 
