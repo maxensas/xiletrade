@@ -253,7 +253,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
 
     private static Map GetMapFilters(XiletradeItem xItem, ItemData item)
     {
-        var enable = item.Flag.Map.IsMap || item.Flag.Map.Chart || item.Flag.Area.IsArea;
+        var enable = item.Flag.Map.IsMap || item.Flag.Map.Chart || item.Flag.Area.IsArea || item.Flag.Invitation;
         if (!enable)
         {
             return null;
@@ -312,6 +312,17 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
             if (xItem.DeadSulphur.Enable)
             {
                 map.Filters.ChartSulphur = new() { Min = xItem.DeadSulphur.Min, Max = xItem.DeadSulphur.Max };
+            }
+        }
+        if (item.Flag.Invitation) // eldritch invitations : atlas drops and item rarity, as the maps
+        {
+            if (xItem.MapAtlasDrops.Enable)
+            {
+                map.Filters.AtlasDrops = new() { Min = xItem.MapAtlasDrops.Min, Max = xItem.MapAtlasDrops.Max };
+            }
+            if (xItem.MapIir.Enable)
+            {
+                map.Filters.Iir = new() { Min = xItem.MapIir.Min, Max = xItem.MapIir.Max };
             }
         }
         if (xItem.RewardType is Strings.Reward.FoilUnique) // valdo box

@@ -349,6 +349,11 @@ public sealed class MinMaxModel(string text)
                     }
                 }
             }
+            if (flag.Invitation) // eldritch invitations (poe1) : atlas drops and item rarity, as the maps
+            {
+                minMax[StatPanel.MapAtlasDrops].Min = item.Options.AtlasDrops;
+                minMax[StatPanel.MapRarity].Min = item.Options.ItemRarity;
+            }
             if (flag.Map.Chart)
             {
                 var areaLevel = minMax[StatPanel.AreaLevel];
