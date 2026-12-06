@@ -27,6 +27,7 @@ internal static class CustomSearchPresetExtensions
                 && string.Equals(x.Name, preset.Name, StringComparison.OrdinalIgnoreCase));
             if (index >= 0)
             {
+                preset.Image ??= list[index].Image; // image of the replaced preset kept
                 list[index] = preset;
                 continue;
             }

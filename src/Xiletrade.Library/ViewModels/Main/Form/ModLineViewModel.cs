@@ -305,20 +305,21 @@ public sealed partial class ModLineViewModel : ViewModelBase
             else if (!flag.Invitation && !flag.Map.IsMap && !flag.Map.Chart && !flag.Waystones
                 && !isPoe1Crafted && !condLife && !condEs && !condRes && !condAttr)
             {
-                bool isChronicleRare = flag.Area.Chronicle && IsChronicleRoom(firstAffix.ID);
+                bool isChronicleRare = flag.Area.Chronicle && IsChronicleRareRoom(firstAffix.ID);
                 bool isTabletRare = flag.Area.MirroredTablet && IsTabletRoom(firstAffix.ID);
-                bool unselectPoe2Mod = item.IsPoe2 && ShouldUnselectPoe2Mods(dm, flag, firstAffix.ID);
+                bool unselectMod = item.IsPoe2 ? ShouldUnselectPoe2Mods(dm, flag, firstAffix.ID)
+                    : ShouldUnselectPoe1DpsMods(dm, flag, firstAffix.ID);
 
                 if (!selAffix.IsImplicitRegular && !selAffix.IsImplicitCorruption
                     && !selAffix.IsImplicitEnch && !selAffix.IsImplicitScourge
-                    && !selAffix.IsImplicitAugment && !unselectPoe2Mod
+                    && !selAffix.IsImplicitAugment && !unselectMod
                     && (!flag.Area.Chronicle && !flag.Area.Ultimatum && !flag.Area.MirroredTablet
                     || isChronicleRare || isTabletRare))
                 {
                     selected = true;
                 }
                 // temp: Maligaro fix until GGG add filter for shock duration
-                if (unselectPoe2Mod || flag.Rarity.Unique && flag.Jewellery.Belts && firstAffix.ID is Strings.StatPoe1.StunOnYou)
+                if (unselectMod || flag.Rarity.Unique && flag.Jewellery.Belts && firstAffix.ID is Strings.StatPoe1.StunOnYou)
                 {
                     selected = false;
                 }
@@ -332,6 +333,11 @@ public sealed partial class ModLineViewModel : ViewModelBase
         {
             selected = false;
         }
+        // logbook : the expedition boss (implicit) is always selected
+        if (flag.Area.Logbook && modLine.ItemFilter.Id.Contain(Strings.StatPoe1.Generic.LogbookBoss))
+        {
+            selected = true;
+        }
 
         return selected;
     }
@@ -344,6 +350,23 @@ public sealed partial class ModLineViewModel : ViewModelBase
 
         return (opt.AutoSelectArEsEva && flag.Armour.IsArmour && Strings.StatPoe2.lDefenceMods.Contains(idSplit[1]))
             || (opt.AutoSelectDps && flag.Weapon.IsWeapon && Strings.StatPoe2.lWeaponMods.Contains(idSplit[1]));
+    }
+
+    // weapon : mods already counted in the dps unselected with the dps auto selection (same as PoE2)
+    private static bool ShouldUnselectPoe1DpsMods(DataManagerService dm, ItemFlag flag, string id)
+    {
+        if (!dm.Config.Options.AutoSelectDps || !flag.Weapon.IsWeapon || !id.TryGetStatId(out var stat))
+        {
+            return false;
+        }
+        foreach (var mod in Strings.StatPoe1.Generic.WeaponDpsMods)
+        {
+            if (stat.SequenceEqual(mod))
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static bool IsInfluenced(ReadOnlySpan<char> filterId)
@@ -361,11 +384,12 @@ public sealed partial class ModLineViewModel : ViewModelBase
             || id.Contain(Strings.StatPoe1.Generic.LogbookTwice);
     }
 
-    private static bool IsChronicleRoom(ReadOnlySpan<char> id) =>
+    private static bool IsChronicleRareRoom(ReadOnlySpan<char> id) =>
         id.Contain(Strings.StatPoe1.Temple.Room01) // Apex of Atzoatl
         || id.Contain(Strings.StatPoe1.Temple.Room11) // Doryani's Institute
         || id.Contain(Strings.StatPoe1.Temple.Room15) // Apex of Ascension
-        || id.Contain(Strings.StatPoe1.Temple.Room17); // Locus of Corruption
+        || id.Contain(Strings.StatPoe1.Temple.Room17) // Locus of Corruption
+        || id.Contain(Strings.StatPoe1.Temple.Room18); // Cradle of Creation
 
     private static bool IsTabletRoom(ReadOnlySpan<char> id) =>
         id.Contain(Strings.StatPoe1.Lake.Tablet01) // Paradise

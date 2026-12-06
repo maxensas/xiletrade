@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Buffers;
 using System.Globalization;
 using System.Linq;
 using System.Resources;
@@ -303,6 +304,35 @@ public static class Extensions
             end--;
 
         return end - dot;
+    }
+
+    // zero width characters : invisible in the game, on the trade website and in the debugger
+    // (U+200B is put before the support name of imbued gems, U+200B ends some th-TH filters).
+    // Soft hyphen (U+00AD) is not one of them : it is part of some base names (de-DE "Ka\u00ADthar\u00ADsis").
+    private static readonly SearchValues<char> _zeroWidth = SearchValues.Create("\u200B\u200C\u200D\u200E\u200F\u2060\uFEFF");
+
+    internal static bool IsZeroWidth(this char c) => _zeroWidth.Contains(c);
+
+    /// <summary>Removes the zero width characters : same instance returned (no allocation) when there is none.</summary>
+    internal static string RemoveZeroWidth(this string text)
+    {
+        int idx = text.AsSpan().IndexOfAny(_zeroWidth);
+        if (idx < 0)
+        {
+            return text;
+        }
+
+        Span<char> buffer = text.Length <= 512 ? stackalloc char[text.Length] : new char[text.Length];
+        text.AsSpan(0, idx).CopyTo(buffer);
+        int length = idx;
+        for (int i = idx + 1; i < text.Length; i++)
+        {
+            if (!_zeroWidth.Contains(text[i]))
+            {
+                buffer[length++] = text[i];
+            }
+        }
+        return new string(buffer[..length]);
     }
 
     /// <summary>

@@ -23,6 +23,7 @@ public static partial class Strings
             internal const string Room11 = "pseudo_temple_gem_room_3"; // Doryani's Institute
             internal const string Room15 = "pseudo_temple_sacrifice_room_3"; // Apex of Ascension
             internal const string Room17 = "pseudo_temple_corruption_room_3"; // Locus of Corruption
+            internal const string Room18 = "pseudo_temple_queens_chambers_3"; // Cradle of Creation
         }
 
         internal static class Lake
@@ -94,6 +95,23 @@ public static partial class Strings
             internal const string IncColdFlat = "stat_1037193709"; // Adds # to # Cold Damage (Local)
             internal const string IncFireFlat = "stat_709508406"; // Adds # to # Fire Damage (Local)
             internal const string IncChaosFlat = "stat_2223678961"; // Adds # to # Chaos Damage (Local)
+
+            // local stats of weapons and armours, after BlockStaffWeapon (staves) and Block (shields) : order kept, first found is used
+            internal static readonly string[] WeaponLocalStats =
+            [
+                LifeLeech, AddAccuracyLocal, AttackSpeed, ManaLeech, PoisonHit,
+                IncPhysFlat, IncLightFlat, IncColdFlat, IncFireFlat, IncChaosFlat
+            ];
+            internal static readonly string[] ArmourLocalStats =
+            [
+                IncEs, IncEva, IncArmour, IncAe, IncAes, IncEes, IncArEes, AddArmorFlat, AddEsFlat, AddEvaFlat
+            ];
+
+            // weapon mods already counted in the dps : unselected with the dps auto selection (as StatPoe2.lWeaponMods)
+            internal static readonly string[] WeaponDpsMods =
+            [
+                IncPhys, IncPhysFlat, IncFireFlat, IncColdFlat, IncLightFlat
+            ];
         }
 
         internal static class Option

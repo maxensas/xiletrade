@@ -1336,11 +1336,11 @@ General tab: check "Dev", then Manager &gt; Authentication.</comment>
     <comment>Blight-ravaged</comment>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>増加する/上昇する</value>
+    <value>増加する/上昇する/速く</value>
     <comment>increased/more</comment>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>減少する/低下する</value>
+    <value>減少する/低下する/遅く</value>
     <comment>reduced/less</comment>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
@@ -3196,6 +3196,10 @@ A second click to load or unload all values.</comment>
   </data>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>ライブを開く</value>
+  </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>ジェムレベル</value>
+    <comment>Gem Level</comment>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Xiletradeへようこそ</value>

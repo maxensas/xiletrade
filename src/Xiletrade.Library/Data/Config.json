@@ -376,32 +376,43 @@
             "command": "kingsmarch"
         }
     ],
-	"regular_expressions": [{
-            "id": 0,
-            "name": "PoE1 valuable uniques",
-            "regex": "\"vy b|r be|a a|nt ro|ved g|ege a|ial sk|ial bo\""
-        }, {
-            "id": 1,
-            "name": "Good maps P40 Q100",
-            "regex": "\"!gen|s rec|ail\" \"m q.*\\d..%\" \"iz.*([4-9].|\\d..)%\""
-        }, {
-            "id": 2,
-            "name": "Nightmare P30 C40",
-            "regex": "\"!% ex|s rec|ilm|efe|o al|tab|wb|m el|reg|sks|rch$|get\" \"iz.*([3-9].|\\d..)%\" \"urr.*([4-9].|\\d..)%\""
-        }, {
-            "id": 3,
-            "name": "Nightmare P30 S60",
-            "regex": "\"!s rec|o al|ilm|tab|wb|reg|get\" \"m q.*([89].|\\d..)%\" \"iz.*([3-9].|\\d..)%\" \"sca.*([6-9].|\\d..)%\""
-        }, {
-            "id": 4,
-            "name": "Twin boss",
-            "regex": "\"!s rec|ilm|reg\" two \"m q.*([89].|\\d..)%\""
-        }
-    ],
+  "regular_expressions": [
+    {
+      "id": 0,
+      "name": "Valuable uniques",
+      "regex": "\"vy b|r be|a a|nt ro|ved g|ege a|ial sk|ial bo\"",
+      "poe2": false
+    },
+    {
+      "id": 1,
+      "name": "Good maps P35 R55",
+      "regex": "\"!te o|id e|m resistances$|er at|t reg\" \"as d.*(9.|\\d..)%\" \"r pa.*(3[5-9]|[4-9].|\\d..)%\" \"m rar.*(5[5-9]|[6-9].|\\d..)%\"",
+      "poe2": false
+    },
+    {
+      "id": 2,
+      "name": "Nightmare P30 C40",
+      "regex": "\"!% ex|s rec|ilm|efe|o al|tab|wb|m el|reg|sks|rch$|get\" \"iz.*([3-9].|\\d..)%\" \"urr.*([4-9].|\\d..)%\"",
+      "poe2": false
+    },
+    {
+      "id": 3,
+      "name": "Twin boss",
+      "regex": "\"!te o|t reg\" \"wo u\"",
+      "poe2": false
+    },
+    {
+      "id": 4,
+      "name": "Waystone NOT bad",
+      "regex": "\"!% ma|f l|pp\"",
+      "poe2": true
+    }
+  ],
     "search_presets": {
         "custom_search": [
             {
                 "name": "T16 with 8 modifiers",
+                "image": "/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9BdGxhczJNYXBzL05ldy9NYXBOdW1iZXJzMTYiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwibW4iOjI0LCJtdCI6MH1d/b4b8302406/MapNumbers16.png",
                 "poe2": false,
                 "auto_search": false,
                 "category": "map",
@@ -426,6 +437,7 @@
             },
             {
                 "name": "T15 with 8 modifiers",
+                "image": "/gen/image/WzI4LDE0LHsiZiI6IjJESXRlbXMvTWFwcy9FbmRnYW1lTWFwcy9FbmRnYW1lTWFwMTUiLCJ3IjoxLCJoIjoxLCJzY2FsZSI6MSwicmVhbG0iOiJwb2UyIn1d/17149586aa/EndgameMap15.png",
                 "poe2": true,
                 "auto_search": false,
                 "category": "map",

@@ -2802,7 +2802,7 @@ namespace Xiletrade.Library.Resources {
         }
         
         /// <summary>
-        ///   Localized string similar to => increased/more.
+        ///   Localized string similar to => increased/more/Gain/faster.
         /// </summary>
         public static string General101_increased {
             get {
@@ -2811,7 +2811,7 @@ namespace Xiletrade.Library.Resources {
         }
         
         /// <summary>
-        ///   Localized string similar to => reduced/less.
+        ///   Localized string similar to => reduced/less/Lose/slower.
         /// </summary>
         public static string General102_reduced {
             get {
@@ -7923,6 +7923,15 @@ namespace Xiletrade.Library.Resources {
         public static string Main321_OpenLive {
             get {
                 return ResourceManager.GetString("Main321_OpenLive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Gem Level.
+        /// </summary>
+        public static string Main322_GemLevel {
+            get {
+                return ResourceManager.GetString("Main322_GemLevel", resourceCulture);
             }
         }
 

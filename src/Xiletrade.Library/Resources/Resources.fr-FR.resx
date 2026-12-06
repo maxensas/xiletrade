@@ -1048,10 +1048,10 @@ Onglet Général : cochez « Dev », puis Manager &gt; Authentication.</value>
     <value>ravagée par l'Infestation</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>d'Augmentation/Davantage</value>
+    <value>d'Augmentation/Davantage/plus rapidement/plus rapide</value>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>de Réduction/de Perte</value>
+    <value>de Réduction/de Perte/plus lentement/plus lent</value>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
     <value>souillée</value>
@@ -2664,6 +2664,9 @@ Aucune vente ne sera ignorée.</value>
   </data>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>Ouvrir live</value>
+  </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>Niveau de gemme</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Bienvenue sur Xiletrade</value>

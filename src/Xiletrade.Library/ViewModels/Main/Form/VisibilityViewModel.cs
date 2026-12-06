@@ -117,9 +117,6 @@ public sealed partial class VisibilityViewModel : ViewModelBase
     private bool ward;
 
     [ObservableProperty]
-    private bool poeprices;
-
-    [ObservableProperty]
     private bool wiki;
 
     [ObservableProperty]
@@ -145,11 +142,9 @@ public sealed partial class VisibilityViewModel : ViewModelBase
     internal VisibilityViewModel(DataManagerService dm, ItemData item, bool useDust)
     {
         var flag = item.Flag;
-        var iSpoe1English = dm.Config.Options.Language is 0 && dm.Config.Options.GameVersion is 0;
 
         wiki = true;
         btnPoeDb = true;
-        poeprices = iSpoe1English && !item.State.ExchangeCurrency;
         btnDust = useDust;
         if (flag.Area.SanctumResearch)
         {

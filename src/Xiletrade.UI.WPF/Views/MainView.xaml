@@ -219,23 +219,6 @@
                         </TabItem.Style>
                         <uc:Shop/>
                     </TabItem>
-
-                    <!-- Poeprice Tab -->
-                    <TabItem Header="poeprices" IsSelected="{Binding Form.Tab.PoePriceSelected}" Visibility="{Binding Form.Visible.Poeprices, Converter={StaticResource bool2VisibilityConverter}}">
-                        <TabItem.Style>
-                            <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                                        <Setter Property="IsEnabled" Value="{Binding Form.Tab.PoePriceEnable}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TabItem.Style>
-                        <uc:PoePrices/>
-                    </TabItem>
                 </TabControl>
                 
                 <!-- Footer -->

@@ -54,6 +54,8 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
         json.Query.Filters.Armour = GetArmourFilters(xItem);
         json.Query.Filters.Weapon = GetWeaponFilters(xItem);
         json.Query.Filters.Map = GetMapFilters(xItem);
+        json.Query.Filters.Heist = GetHeistFilters(xItem);
+        json.Query.Filters.Sanctum = GetSanctumFilters(xItem);
         json.Query.Filters.Misc = GetMiscFilters(xItem);
         json.Query.Filters.Type = GetTypeFilters(xItem);
         json.Query.Filters.Trade = GetTradeFilters(xItem, _dm.Config.Options.SearchBeforeDay, useSaleType: true);
@@ -119,7 +121,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
         bool errorsFilters = false;
         json.Query.Stats = item.Flag.MercenaryWarrant 
             ? GetMercenaryFilters(_dm.Filter, xItem, item, ref errorsFilters)
-            : GetStatsFilters(_dm.Filter, xItem, item, json.Query.Filters.Misc, ref errorsFilters);
+            : GetStatsFilters(_dm.Filter, xItem, item, json.Query.Filters, ref errorsFilters);
 
         if (errorsFilters)
             ThrowItemFilterErrors(xItem);
@@ -251,7 +253,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
 
     private static Map GetMapFilters(XiletradeItem xItem, ItemData item)
     {
-        var enable = item.Flag.Map.IsMap || item.Flag.Map.Chart || item.Flag.Area.SanctumResearch || item.Flag.Area.Logbook;
+        var enable = item.Flag.Map.IsMap || item.Flag.Map.Chart || item.Flag.Area.IsArea || item.Flag.Invitation;
         if (!enable)
         {
             return null;
@@ -259,16 +261,14 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
 
         Map map = new();
 
-        if (xItem.Lvl.Enable)
+        if (xItem.Lvl.Enable && item.Flag.Map.IsMap)
         {
-            if (item.Flag.Map.IsMap)
-            {
-                map.Filters.Tier = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
-            }
-            if (item.Flag.Area.SanctumResearch || item.Flag.Area.Logbook || item.Flag.Map.Chart)
-            {
-                map.Filters.Area = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
-            }
+            map.Filters.Tier = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
+        }
+        // all the areas : chronicle, logbook, sanctum research, mirrored tablet, ultimatum...
+        if (xItem.AreaLevel.Enable && (item.Flag.Area.IsArea || item.Flag.Map.Chart))
+        {
+            map.Filters.Area = new() { Min = xItem.AreaLevel.Min, Max = xItem.AreaLevel.Max };
         }
 
         if (item.Flag.Map.IsMap || item.Flag.Map.Chart)
@@ -314,6 +314,17 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
                 map.Filters.ChartSulphur = new() { Min = xItem.DeadSulphur.Min, Max = xItem.DeadSulphur.Max };
             }
         }
+        if (item.Flag.Invitation) // eldritch invitations : atlas drops and item rarity, as the maps
+        {
+            if (xItem.MapAtlasDrops.Enable)
+            {
+                map.Filters.AtlasDrops = new() { Min = xItem.MapAtlasDrops.Min, Max = xItem.MapAtlasDrops.Max };
+            }
+            if (xItem.MapIir.Enable)
+            {
+                map.Filters.Iir = new() { Min = xItem.MapIir.Min, Max = xItem.MapIir.Max };
+            }
+        }
         if (xItem.RewardType is Strings.Reward.FoilUnique) // valdo box
         {
             map.Filters.MapReward = new(xItem.Reward);
@@ -330,6 +341,11 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
             misc.Filters.Corrupted = GetOptionTrue();
         if (xItem.Corrupted is DefaultOption.False)
             misc.Filters.Corrupted = GetOptionFalse();
+
+        if (xItem.TwiceCorrupted is DefaultOption.True)
+            misc.Filters.TwiceCorrupted = GetOptionTrue();
+        if (xItem.TwiceCorrupted is DefaultOption.False)
+            misc.Filters.TwiceCorrupted = GetOptionFalse();
 
         if (xItem.Identified is DefaultOption.True)
             misc.Filters.Identified = GetOptionTrue();
@@ -371,12 +387,28 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
             misc.Filters.Quality = new() { Min = xItem.Quality.Min, Max = xItem.Quality.Max };
         }
 
-        var activeFilter = misc.Filters.Identified is not null || misc.Filters.Corrupted is not null
-            || misc.Filters.Fractured is not null || misc.Filters.Mirrored is not null
-            || misc.Filters.Crafted is not null || misc.Filters.Mutated is not null
-            || misc.Filters.Split is not null;
+        if (xItem.GemLevel.Enable)
+        {
+            misc.Filters.Gem_level = new() { Min = xItem.GemLevel.Min, Max = xItem.GemLevel.Max };
+        }
 
-        var enable = activeFilter || xItem.Lvl.Enable || xItem.Quality.Enable;
+        if (xItem.MemoryStrand.Enable)
+        {
+            misc.Filters.MemoryStrand = new() { Min = xItem.MemoryStrand.Min, Max = xItem.MemoryStrand.Max };
+        }
+
+        if (xItem.Intangibility.Enable)
+        {
+            misc.Filters.Intangibility = new() { Min = xItem.Intangibility.Min, Max = xItem.Intangibility.Max };
+        }
+
+        var activeFilter = misc.Filters.Identified is not null || misc.Filters.Corrupted is not null
+            || misc.Filters.TwiceCorrupted is not null || misc.Filters.Fractured is not null
+            || misc.Filters.Mirrored is not null || misc.Filters.Crafted is not null
+            || misc.Filters.Mutated is not null || misc.Filters.Split is not null;
+
+        var enable = activeFilter || xItem.Lvl.Enable || xItem.Quality.Enable
+            || xItem.GemLevel.Enable || xItem.MemoryStrand.Enable || xItem.Intangibility.Enable;
         return enable ? misc : null;
     }
 
@@ -410,9 +442,9 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
             }
         }
 
-        if (xItem.Lvl.Enable && item.Flag.Gem.IsGem)
+        if (xItem.GemLevel.Enable && item.Flag.Gem.IsGem)
         {
-            misc.Filters.Gem_level = new() { Min = xItem.Lvl.Min, Max = xItem.Lvl.Max };
+            misc.Filters.Gem_level = new() { Min = xItem.GemLevel.Min, Max = xItem.GemLevel.Max };
         }
 
         if (xItem.Corrupted is DefaultOption.True)
@@ -461,7 +493,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
             || misc.Filters.Mutated is not null || misc.Filters.Split is not null;
 
         var enable = (activeFilter || xItem.FacetorExp.Enable || xItem.Quality.Enable 
-            || xItem.MemoryStrand.Enable || xItem.Intangibility.Enable || !item.Flag.Map.IsMap && 
+            || xItem.MemoryStrand.Enable || xItem.Intangibility.Enable || xItem.GemLevel.Enable || !item.Flag.Map.IsMap && 
             (xItem.Lvl.Enable || xItem.IsInfluenced 
             || xItem.SynthesisBlight || xItem.BlightRavaged)
         );
@@ -727,7 +759,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
         return heist;
     }
 
-    private static Stats[] GetStatsFilters(FilterData filterData, XiletradeItem xItem, ItemData item, Misc miscFilter, ref bool errorsFilters)
+    private static Stats[] GetStatsFilters(FilterData filterData, XiletradeItem xItem, ItemData item, Filters filters, ref bool errorsFilters)
     {
         if (xItem.ItemFilters is null || xItem.ItemFilters.Count is 0)
         {
@@ -743,8 +775,8 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
                 isTimeLessJewel = true;
                 var value = listFilters.Min;
                 xItem.ItemFilters.Clear();
-                var filters = filterData.GetEntryStartsWith(Strings.StatPoe1.TimelessJewel);
-                foreach (var filter in filters)
+                var timelessFilters = filterData.GetEntryStartsWith(Strings.StatPoe1.TimelessJewel);
+                foreach (var filter in timelessFilters)
                 {
                     var itemFilter = new ItemFilter(filterData, filter.ID, value, value);
                     xItem.ItemFilters.Add(itemFilter);
@@ -836,20 +868,20 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
                 }
             }
         }
-        if (highValueBase)
+        if (highValueBase && !(item.Flag.Tag.Mirrored && item.Flag.Tag.Split))
         {
+            // misc filters can be null when no misc option is enabled
+            var misc = filters.Misc ??= new();
+            misc.Disabled = false;
             if (!item.Flag.Tag.Mirrored)
             {
-                miscFilter.Disabled = false;
-                miscFilter.Filters.Mirrored = GetOptionFalse();
+                misc.Filters.Mirrored = GetOptionFalse();
             }
             if (!item.Flag.Tag.Split)
             {
-                miscFilter.Disabled = false;
-                miscFilter.Filters.Split = GetOptionFalse();
+                misc.Filters.Split = GetOptionFalse();
             }
         }
-
         return stats;
     }
 
@@ -925,7 +957,9 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
         {
             if (!isVaal && findGem.Type != findGem.Name) // transfigured normal gem
             {
-                type = findGem.Type;
+                // base type given by the trade website (exact name : "Vaal Detonate Dead (Detonate Dead of Chain Reaction)" also contains it),
+                // the type of the game data is wrong for some gems ("Wave Of Conviction", "Vaal Caustic Arrow", english types in other languages)
+                type = _dm.Items.FindEntryByText(findGem.Name, sequenceEquality: true)?.Type ?? findGem.Type;
                 alt = findGem.Disc;
             }
             if (isVaal && findGem.Type == findGem.Name)

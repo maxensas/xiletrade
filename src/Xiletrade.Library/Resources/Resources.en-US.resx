@@ -1048,10 +1048,10 @@ General tab: check "Dev", then Manager &gt; Authentication.</value>
     <value>Blight-ravaged</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>increased/more/Gain</value>
+    <value>increased/more/Gain/faster</value>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>reduced/less/Lose</value>
+    <value>reduced/less/Lose/slower</value>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
     <value>Scourged</value>
@@ -2663,6 +2663,9 @@ No sale is ignored.</value>
   </data>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>Open live</value>
+  </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>Gem Level</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Welcome to Xiletrade</value>

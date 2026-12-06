@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using CommunityToolkit.Mvvm.ComponentModel;
 using Raffinert.FuzzySharp;
 using Xiletrade.Library.Models.Poe.Domain;
 
@@ -21,10 +22,22 @@ public sealed partial class SuggestionSearchViewModel : SuggestionListViewModel
 
     private readonly IEnumerable<(string Text, bool IsUnique, string Category, int Group)> _sourceData;
 
+    // full names of the unique items (case ignored), looked up with the text of the field without allocation
+    private readonly HashSet<string>.AlternateLookup<ReadOnlySpan<char>> _uniqueNames;
+
+    /// <summary>The text of the field is the full name of a unique item : displayed in the unique color.</summary>
+    [ObservableProperty]
+    private bool isUniqueQuery;
+
     internal SuggestionSearchViewModel(IEnumerable<(string, bool, string, int)> sourceList)
     {
         _sourceData = sourceList;
+        _uniqueNames = new HashSet<string>(sourceList.Where(x => x.Item2).Select(x => x.Item1), StringComparer.OrdinalIgnoreCase)
+            .GetAlternateLookup<ReadOnlySpan<char>>();
     }
+
+    protected override void OnQueryChanged(string value)
+        => IsUniqueQuery = value?.Length > 0 && _uniqueNames.Contains(value.AsSpan().Trim());
 
     // the item chosen is put in the field : the search is launched by the user
     protected override void Select(SearchItem item) => SetQuery(item.Text);

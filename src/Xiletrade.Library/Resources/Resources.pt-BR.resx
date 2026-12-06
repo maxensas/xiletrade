@@ -1049,11 +1049,11 @@ Aba Gerais: marque "Dev" e depois Manager &gt; Authentication.</value>
     <value>Devastado</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>aumentad/mais</value>
+    <value>aumentad/mais/mais rápido</value>
     <comment>aumentados</comment>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>reduzid/menos</value>
+    <value>reduzid/menos/mais devagar</value>
     <comment>reduzidos</comment>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
@@ -2666,6 +2666,9 @@ Nenhuma venda será ignorada.</value>
   </data>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>Abrir ao vivo</value>
+  </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>Nível da gema</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Bem-vindo ao Xiletrade</value>

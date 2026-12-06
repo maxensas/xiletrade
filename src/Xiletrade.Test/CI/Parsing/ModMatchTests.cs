@@ -29,6 +29,7 @@ public class ModMatchTests
     [InlineData("5% increased Damage", "5% increased Attack Speed")]
     // regex special characters (literal text)
     [InlineData("Grants Level 20 Aura (Hatred)", "Grants Level # Aura (Hatred)")]
+    [InlineData("Supported by Level 1 Decay", "Supported by Level 1 Decay")]
     [InlineData("a.b", "axb")]
     // lines / end of text
     [InlineData("Adds 1 to 2 Fire Damage", "Adds # to # Fire Damage\n")]

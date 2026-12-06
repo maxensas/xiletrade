@@ -1049,11 +1049,11 @@ Pestaña General: marca «Dev» y luego Manager &gt; Authentication.</value>
     <value>devastado por la plaga</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>aumentad/más</value>
+    <value>aumentad/más/más rápido</value>
     <comment>aumentado</comment>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>reducid/menos</value>
+    <value>reducid/menos/más despacio</value>
     <comment>reducido</comment>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
@@ -2667,6 +2667,9 @@ No se ignorará ninguna oferta.</value>
   </data>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>Abrir en vivo</value>
+  </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>Nivel de gema</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Bienvenida en Xiletrade</value>

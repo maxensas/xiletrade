@@ -77,4 +77,21 @@ public class SpanExtensionsTests
         }
         return input;
     }
+
+    [Theory]
+    [InlineData("Supported by Level 1 \u200BDecay", "Supported by Level 1 Decay")]
+    [InlineData("\uFEFFa\u200Cb\u200Dc\u2060", "abc")]
+    [InlineData("Ka\u00ADthar\u00ADsis", "Ka\u00ADthar\u00ADsis")] // soft hyphen kept : part of base names
+    [InlineData("", "")]
+    public void _04_RemoveZeroWidth_Should_Remove_Invisible_Characters(string input, string expected)
+    {
+        input.RemoveZeroWidth().Should().Be(expected);
+    }
+
+    [Fact]
+    public void _05_RemoveZeroWidth_Should_Not_Allocate_Without_Zero_Width()
+    {
+        var input = "Supported by Level 1 Decay";
+        input.RemoveZeroWidth().Should().BeSameAs(input);
+    }
 }

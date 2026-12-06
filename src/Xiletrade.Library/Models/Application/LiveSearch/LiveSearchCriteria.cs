@@ -13,8 +13,11 @@ public sealed class LiveSearchCriteria
     /// <summary>Text of the search field.</summary>
     internal string Text { get; init; }
 
-    /// <summary>Search preset selected and not changed, null : none.</summary>
+    /// <summary>Search preset selected, null : none.</summary>
     internal CustomSearchPreset Preset { get; init; }
+
+    /// <summary>Criteria changed since the search preset was loaded : it can be updated with them.</summary>
+    internal bool IsChanged { get; init; }
 
     /// <summary>Unidentified unique selected, null : none.</summary>
     internal UniqueUnidentified Unid { get; init; }

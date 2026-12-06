@@ -1050,10 +1050,10 @@
     <value>Разорённая Скверной</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>усиление/уменьшение/снижение/меньше</value>
+    <value>усиление/уменьшение/снижение/меньше/быстрее</value>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>ослабление/увеличение/повышение/больше</value>
+    <value>ослабление/увеличение/повышение/больше/медленнее</value>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
     <value>Преображённая</value>
@@ -2665,6 +2665,9 @@
   </data>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>Открыть живой поиск</value>
+  </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>Уровень камня</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Добро пожаловать в Xiletrade</value>

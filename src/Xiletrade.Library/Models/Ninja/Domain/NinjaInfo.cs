@@ -30,7 +30,7 @@ internal sealed record NinjaInfo : NinjaInfoBase
         var item = _vm.Item;
         var xItem = new XiletradeItem(_dm, _vm.Form);
 
-        _lvlMin = xItem.Lvl.Min.ToStr();
+        _lvlMin = (item.Flag.Gem.IsGem ? xItem.GemLevel : xItem.Lvl).Min.ToStr();
         _qualMin = xItem.Quality.Min.ToStr();
 
         League = _vm.Form.League[_vm.Form.LeagueIndex];
@@ -512,10 +512,13 @@ internal sealed record NinjaInfo : NinjaInfoBase
             List<string> stats = new() { Strings.StatPoe1.Temple.Room17, Strings.StatPoe1.Temple.Room11 }; // dory, locus
 
             var seekStat = stats.FirstOrDefault(stat => xItem.ItemFilters.Any(x => x.Id.Contains(stat)));
+            // poe ninja is not accurate for now : area level 84 is not handled, cradle+apex combo either
             if (seekStat is not null)
             {
                 itemName = seekStat is Strings.StatPoe1.Temple.Room17 ? "locus-of-corruption-tier-3-temple"
                     : seekStat is Strings.StatPoe1.Temple.Room11 ? "doryanis-institute-tier-3-temple"
+                    : seekStat is Strings.StatPoe1.Temple.Room18 ? "cradle-of-creation-tier-3-temple" // need apex open room to be relevent
+                    : seekStat is Strings.StatPoe1.Temple.Room01 ? "apex-of-atzoatl-temple"
                     : string.Empty;
             }
             return itemName;

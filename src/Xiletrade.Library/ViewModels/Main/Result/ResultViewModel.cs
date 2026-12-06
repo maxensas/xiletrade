@@ -2,14 +2,11 @@
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Net.Http;
-using System.Text;
 using System.Threading.Tasks;
 using Xiletrade.Library.Models.Poe.Contract;
 using Xiletrade.Library.Models.Poe.Domain;
-using Xiletrade.Library.Models.Prices.Contract;
 using Xiletrade.Library.Services;
 using Xiletrade.Library.Services.Interface;
 using Xiletrade.Library.Shared;
@@ -49,9 +46,6 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
     private AsyncObservableCollection<Tuple<FetchDataListing, OfferInfo>> shopOffers = new();
 
     [ObservableProperty]
-    private AsyncObservableCollection<ResultListItemViewModel> poepricesList = new();
-
-    [ObservableProperty]
     private AsyncObservableCollection<ResultListItemViewModel> shopList = new();
 
     [ObservableProperty]
@@ -80,79 +74,6 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
 
     // model
     internal PricingData Data { get; private set; } = new();
-
-    [RelayCommand]
-    private async Task SearchPoeprices(object commandParameter)
-    {
-        string errorMsg = string.Empty;
-        List<Tuple<string, string>> lines = new();
-        try
-        {
-            PoepricesList.Clear();
-            PoepricesList.Add(new("Waiting response from poeprices.info ..."));
-
-            var result = await _net.SendHTTPBytes(Strings.Api.PoePrice + _dm.Config.Options.League
-                + "&i=" + Convert.ToBase64String(Encoding.UTF8.GetBytes(_vm.ClipboardText)), Client.PoePrice);
-            if (result is null || result.Length is 0)
-            {
-                errorMsg = "Http request error : www.poeprices.info cannot respond, please try again later.";
-                return;
-            }
-            var jsonData = _dm.Json.Deserialize<PoePrices>(result);
-            if (jsonData is null)
-            {
-                errorMsg = "Json deserialize error : difference between Xiletrade and poeprices json format.";
-                return;
-            }
-            if (jsonData.Error is not 0)
-            {
-                errorMsg = "Issue with Poeprices.info, error received: " + jsonData.ErrorMsg;
-                return;
-            }
-
-            lines.Add(new("Result from poeprices.info website :", string.Empty));
-
-            var score = jsonData.PredConfidenceScore.Score;
-            lines.Add(new("Confidence score : " + string.Format("{0:0.00}", score) + "%", score >= 90 ? Strings.Color.LimeGreen : Strings.Color.Red));
-
-            if (jsonData.Min is not 0.0)
-                lines.Add(new("Min price : " + string.Format("{0:0.0}", jsonData.Min) + " " + jsonData.Currency, Strings.Color.LimeGreen));
-            if (jsonData.Max is not 0.0)
-                lines.Add(new("Max price : " + string.Format("{0:0.0}", jsonData.Max) + " " + jsonData.Currency, Strings.Color.LimeGreen));
-
-            if (jsonData.PredExplantion is not null && jsonData.PredExplantion.Length > 0)
-            {
-                lines.Add(new("Weight:   Mod: ", Strings.Color.LightGray));
-                foreach (Array items in jsonData.PredExplantion)
-                {
-                    double.TryParse(items.GetValue(1).ToString(), NumberStyles.Float, CultureInfo.InvariantCulture, out double weight);
-                    lines.Add(new(string.Format("{0:0.00}", weight) + "     " + items.GetValue(0), Strings.Color.LightGray));
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            if (ex.InnerException is HttpRequestException exception)
-            {
-                _message.Show(ex.GetFormated(), "Poeprices error code : " + exception.StatusCode, MessageStatus.Information);
-                return;
-            }
-            _message.Show(ex.GetFormated(), Resources.Resources.Error017_XSerialization, MessageStatus.Error);
-        }
-        finally
-        {
-            if (errorMsg.Length > 0)
-            {
-                lines.Add(new(errorMsg, Strings.Color.Red));
-            }
-
-            PoepricesList.Clear();
-            foreach (var line in lines)
-            {
-                PoepricesList.Add(new(line.Item1, line.Item2));
-            }
-        }
-    }
 
     [RelayCommand]
     private async Task TravelToHideout(object commandParameter)
@@ -211,7 +132,6 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
         BulkList.Clear();
         BulkOffers.Clear();
         ShopOffers.Clear();
-        PoepricesList.Clear();
         ShopList.Clear();
     }
 

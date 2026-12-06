@@ -1071,10 +1071,10 @@
     <comment>TODO : now Tencent trade require login for access</comment>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>提高/延长/增加</value>
+    <value>提高/延长/增加/加快</value>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>降低/缩短/减少</value>
+    <value>降低/缩短/减少/减慢</value>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
     <value>Scourged</value>
@@ -2803,6 +2803,9 @@
   </data>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>打开实时</value>
+  </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>宝石等级</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>欢迎来到Xiletrade</value>

@@ -1058,10 +1058,10 @@
     <value>Blight-ravaged</value>
   </data>
   <data name="General101_increased" xml:space="preserve">
-    <value>เพิ่ม/increased</value>
+    <value>เพิ่ม/increased/เร็วขึ้น</value>
   </data>
   <data name="General102_reduced" xml:space="preserve">
-    <value>ลด/reduced</value>
+    <value>ลด/reduced/ช้าลง</value>
   </data>
   <data name="General103_Scourged" xml:space="preserve">
     <value>Scourged</value>
@@ -2674,6 +2674,9 @@
   </data>
   <data name="Main321_OpenLive" xml:space="preserve">
     <value>เปิดสด</value>
+  </data>
+  <data name="Main322_GemLevel" xml:space="preserve">
+    <value>เลเวลเจม</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>ยินดีต้อนรับสู่ Xiletrade</value>
