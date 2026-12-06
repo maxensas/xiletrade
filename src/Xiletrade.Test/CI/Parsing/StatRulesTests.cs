@@ -568,6 +568,12 @@ public class StatRulesTests
                 {
                     entrie.ID = "explicit.stat_2213584313" /* Strings.StatPoe1.CurseVulnerabilityChance */;
                 }
+                // same text as explicit.stat_849085925 (the value of Taryn's Shiver) : only the second one is kept
+                bool isTarynShiver = item.IsUniqueName("Taryn's Shiver");
+                if (entrie.ID is "explicit.stat_1588094148" && isTarynShiver)
+                {
+                    continueLoop = true;
+                }
             }
             else if (item.SanctumRelic)
             {
