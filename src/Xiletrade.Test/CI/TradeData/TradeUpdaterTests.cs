@@ -9,6 +9,11 @@ using Xiletrade.Library.Models.Poe.Contract;
 
 namespace Xiletrade.Test.CI.TradeData;
 
+/// <summary>
+/// Trade data update with a mocked http client (<see cref="MockHttpHandler"/>) : no request is sent to the trade website,
+/// the urls written in the console are only the ones the updater would call. Some tests answer with errors on purpose
+/// (refused server, empty answer...) : the failures they write in the console are expected.
+/// </summary>
 public class TradeUpdaterTests
 {
     private const string Leagues = "{\"result\":[{\"id\":\"Standard\",\"text\":\"Standard\"},{\"id\":\"Standard\",\"text\":\"Standard\"},{\"id\":\"Hardcore\",\"text\":\"Hardcore\"}]}";
@@ -19,9 +24,10 @@ public class TradeUpdaterTests
     [Fact]
     public async Task _01_Every_Language_Should_Be_Written_With_The_Application_Fixes()
     {
+        Mock(nameof(_01_Every_Language_Should_Be_Written_With_The_Application_Fixes), "valid answers for every language, no failure expected");
         // Arrange
         var output = Directory.CreateTempSubdirectory().FullName;
-        using var http = new HttpClient(new FakeHandler(Answer));
+        using var http = new HttpClient(new MockHttpHandler(Answer));
         var changes = new JsonChanges(null);
         var updater = new TradeUpdater(http, output, changes);
 
@@ -57,12 +63,13 @@ public class TradeUpdaterTests
     [Fact]
     public async Task _02_Refused_Server_Should_Keep_Its_Previous_Files()
     {
+        Mock(nameof(_02_Refused_Server_Should_Keep_Its_Previous_Files), "403 for poe.game.qq.com, the 4 zh-CN failures below are expected");
         // Arrange: the chinese server answers with an html page.
         var output = Directory.CreateTempSubdirectory().FullName;
         var previous = Path.Combine(output, "zh-CN", "Leagues.json");
         Directory.CreateDirectory(Path.GetDirectoryName(previous)!);
         File.WriteAllText(previous, "previous");
-        using var http = new HttpClient(new FakeHandler(request => request.RequestUri!.Host is "poe.game.qq.com"
+        using var http = new HttpClient(new MockHttpHandler(request => request.RequestUri!.Host is "poe.game.qq.com"
             ? new HttpResponseMessage(HttpStatusCode.Forbidden) { Content = new StringContent("<html>denied</html>") }
             : Answer(request)));
         var updater = new TradeUpdater(http, output, new JsonChanges(null));
@@ -87,9 +94,10 @@ public class TradeUpdaterTests
     [Fact]
     public async Task _03_Empty_Answer_Should_Not_Replace_A_File()
     {
+        Mock(nameof(_03_Empty_Answer_Should_Not_Replace_A_File), "empty leagues, the 11 'no data in the answer' failures below are expected");
         // Arrange: no league at all (maintenance, api change...).
         var output = Directory.CreateTempSubdirectory().FullName;
-        using var http = new HttpClient(new FakeHandler(request => request.RequestUri!.AbsolutePath.EndsWith("/leagues")
+        using var http = new HttpClient(new MockHttpHandler(request => request.RequestUri!.AbsolutePath.EndsWith("/leagues")
             ? Json("{\"result\":[]}")
             : Answer(request)));
         var updater = new TradeUpdater(http, output, new JsonChanges(null));
@@ -113,10 +121,11 @@ public class TradeUpdaterTests
     [Fact]
     public async Task _04_Too_Many_Requests_Should_Be_Tried_Again()
     {
+        Mock(nameof(_04_Too_Many_Requests_Should_Be_Tried_Again), "429 then valid answers, no failure expected");
         // Arrange: the first request of each url is refused, the server asks to wait 0 second.
         var output = Directory.CreateTempSubdirectory().FullName;
         HashSet<string> refused = [];
-        using var http = new HttpClient(new FakeHandler(request =>
+        using var http = new HttpClient(new MockHttpHandler(request =>
         {
             if (refused.Add(request.RequestUri!.AbsoluteUri))
             {
@@ -146,10 +155,11 @@ public class TradeUpdaterTests
     [Fact]
     public async Task _05_Second_Run_Should_Show_Only_The_Changed_Entries()
     {
+        Mock(nameof(_05_Second_Run_Should_Show_Only_The_Changed_Entries), "two runs with a new league between them, no failure expected");
         // Arrange: a new league between two runs.
         var output = Directory.CreateTempSubdirectory().FullName;
         var leagues = Leagues;
-        using var http = new HttpClient(new FakeHandler(request => request.RequestUri!.AbsolutePath.EndsWith("/leagues")
+        using var http = new HttpClient(new MockHttpHandler(request => request.RequestUri!.AbsolutePath.EndsWith("/leagues")
             ? Json(leagues)
             : Answer(request)));
 
@@ -179,6 +189,10 @@ public class TradeUpdaterTests
         }
     }
 
+    // written before the console output of the updater : its urls and failures come from the mock
+    private static void Mock(string test, string answers)
+        => Console.WriteLine($"[MOCK] {nameof(TradeUpdaterTests)}.{test} : no request sent, {answers}");
+
     private static HttpResponseMessage Answer(HttpRequestMessage request)
     {
         var path = request.RequestUri!.AbsolutePath;
@@ -191,7 +205,7 @@ public class TradeUpdaterTests
     private static HttpResponseMessage Json(string json)
         => new(HttpStatusCode.OK) { Content = new StringContent(json, Encoding.UTF8, "application/json") };
 
-    private sealed class FakeHandler(Func<HttpRequestMessage, HttpResponseMessage> answer) : HttpMessageHandler
+    private sealed class MockHttpHandler(Func<HttpRequestMessage, HttpResponseMessage> answer) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
             => Task.FromResult(answer(request));
