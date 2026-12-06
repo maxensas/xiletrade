@@ -141,6 +141,34 @@
                     </Trigger>
                 </ControlTemplate.Triggers>
             </ControlTemplate>
+            <!-- action with an icon (geometry in the tag) filled with the foreground, as the toggle button :
+                 reset of the form, pause / resume and stop of all the live searches -->
+            <Style x:Key="IconActionButton" TargetType="{x:Type Button}">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="Bd" Width="26" Height="26" Background="{StaticResource DarkBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="1" CornerRadius="2">
+                                <Path x:Name="Icon" Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                      Fill="{TemplateBinding Foreground}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource ThemeSecondForegroundBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="Icon" Property="Fill" Value="{DynamicResource ThemeSecondForegroundBrush}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Icon" Property="Opacity" Value="0.5"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
             <!-- main actions, in the colors of the trade site (background and border of the button) : search (blue), new live search (brown) -->
             <SolidColorBrush x:Key="TradeSearchBrush" Color="#FF0F304D"/>
             <SolidColorBrush x:Key="TradeSearchBorderBrush" Color="#FF4C4C7D"/>
@@ -231,7 +259,7 @@
                     </DataTrigger>
                 </Style.Triggers>
             </Style>
-            <!-- import / export of the presets : filled in the gray of the reset icon, colored on hover, the geometry is the tag -->
+            <!-- actions of the presets next to their list (add, update, menu) and items of the menu (import, export, delete) -->
             <SolidColorBrush x:Key="PresetFileIconBrush" Color="#FF9E9C9C"/>
             <StreamGeometry x:Key="PresetImportIcon">M5,0 L7,0 L7,4.5 L9.5,4.5 L6,8 L2.5,4.5 L5,4.5 Z M0,8 L1.6,8 L1.6,10.4 L10.4,10.4 L10.4,8 L12,8 L12,12 L0,12 Z</StreamGeometry>
             <!-- reset of the custom search form : arrow going back (counterclockwise) -->
@@ -239,22 +267,29 @@
             <!-- header of the preset list ("select preset") : list with bullets -->
             <StreamGeometry x:Key="PresetListIcon">M0,0.5 L2.5,0.5 L2.5,3 L0,3 Z M4,1.1 L12,1.1 L12,2.4 L4,2.4 Z M0,4.75 L2.5,4.75 L2.5,7.25 L0,7.25 Z M4,5.35 L12,5.35 L12,6.65 L4,6.65 Z M0,9 L2.5,9 L2.5,11.5 L0,11.5 Z M4,9.6 L12,9.6 L12,10.9 L4,10.9 Z</StreamGeometry>
             <StreamGeometry x:Key="PresetExportIcon">M6,0 L9.5,3.5 L7,3.5 L7,8 L5,8 L5,3.5 L2.5,3.5 Z M0,8 L1.6,8 L1.6,10.4 L10.4,10.4 L10.4,8 L12,8 L12,12 L0,12 Z</StreamGeometry>
-            <Style x:Key="PresetFileButton" TargetType="{x:Type Button}">
+            <!-- add preset : plus -->
+            <StreamGeometry x:Key="PresetAddIcon">M5,0 L7,0 L7,5 L12,5 L12,7 L7,7 L7,12 L5,12 L5,7 L0,7 L0,5 L5,5 Z</StreamGeometry>
+            <!-- update preset : floppy disk -->
+            <StreamGeometry x:Key="PresetUpdateIcon">F0 M0,0 L9.5,0 L12,2.5 L12,12 L0,12 Z M2.2,1.6 L2.2,4.4 L8.2,4.4 L8.2,1.6 Z M2.6,6.6 L2.6,10.6 L9.4,10.6 L9.4,6.6 Z</StreamGeometry>
+            <!-- delete preset : bin -->
+            <StreamGeometry x:Key="PresetDeleteIcon">F0 M4,0 L8,0 L8,1.2 L12,1.2 L12,2.8 L0,2.8 L0,1.2 L4,1.2 Z M1.2,3.8 L10.8,3.8 L10,12 L2,12 Z M3.8,5.2 L5,5.2 L5,10.6 L3.8,10.6 Z M7,5.2 L8.2,5.2 L8.2,10.6 L7,10.6 Z</StreamGeometry>
+            <!-- menu of the presets (import / export / delete) : three dots -->
+            <StreamGeometry x:Key="PresetMoreIcon">M1.4,4.6 A1.4,1.4 0 1 1 1.4,7.4 A1.4,1.4 0 1 1 1.4,4.6 Z M6,4.6 A1.4,1.4 0 1 1 6,7.4 A1.4,1.4 0 1 1 6,4.6 Z M10.6,4.6 A1.4,1.4 0 1 1 10.6,7.4 A1.4,1.4 0 1 1 10.6,4.6 Z</StreamGeometry>
+            <!-- action next to the list : icon (geometry in the tag) filled with the foreground, gray, colored on hover -->
+            <Style x:Key="PresetActionButton" TargetType="{x:Type ButtonBase}">
                 <Setter Property="Cursor" Value="Hand"/>
                 <Setter Property="Focusable" Value="False"/>
                 <Setter Property="Width" Value="16"/>
-                <Setter Property="Height" Value="15"/>
+                <Setter Property="Height" Value="30"/>
+                <Setter Property="Foreground" Value="{StaticResource PresetFileIconBrush}"/>
                 <Setter Property="Template">
                     <Setter.Value>
-                        <ControlTemplate TargetType="{x:Type Button}">
+                        <ControlTemplate TargetType="{x:Type ButtonBase}">
                             <Border Background="Transparent">
                                 <Path x:Name="Icon" Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center"
-                                      Fill="{StaticResource PresetFileIconBrush}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                      Fill="{TemplateBinding Foreground}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
                             </Border>
                             <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="Icon" Property="Fill" Value="{DynamicResource ThemeSecondForegroundBrush}"/>
-                                </Trigger>
                                 <Trigger Property="IsEnabled" Value="False">
                                     <Setter TargetName="Icon" Property="Opacity" Value="0.4"/>
                                 </Trigger>
@@ -262,6 +297,80 @@
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeSecondForegroundBrush}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <!-- action opening a popup : colored while it is open -->
+            <Style x:Key="PresetActionToggle" TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource PresetActionButton}">
+                <Style.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeSecondForegroundBrush}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <!-- add preset : green on hover and while its name is asked -->
+            <SolidColorBrush x:Key="PresetAddBrush" Color="#FF5DBB63"/>
+            <Style x:Key="PresetAddToggle" TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource PresetActionToggle}">
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="{StaticResource PresetAddBrush}"/>
+                    </Trigger>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Foreground" Value="{StaticResource PresetAddBrush}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <!-- item of a menu (presets, stat groups), as the items of a list (combobox) : icon (tag) in the place of the image of
+                 the presets, none without tag, colored and bold on hover, gray when disabled -->
+            <Style x:Key="MenuListItem" TargetType="{x:Type Button}">
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="Foreground" Value="{DynamicResource ForegroundBrush}"/>
+                <Setter Property="FontWeight" Value="Normal"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border Background="{TemplateBinding Background}" Padding="3,0,3,0" SnapsToDevicePixels="True">
+                                <StackPanel Orientation="Horizontal">
+                                    <Grid x:Name="IconPlace" Margin="2,0,3,0" Height="16" Width="26">
+                                        <Path Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Fill="{TemplateBinding Foreground}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                    </Grid>
+                                    <TextBlock MinHeight="16" VerticalAlignment="Center" FontFamily="{StaticResource FontinSmallCaps}"
+                                               Foreground="{TemplateBinding Foreground}" FontWeight="{TemplateBinding FontWeight}"
+                                               Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"/>
+                                </StackPanel>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Tag" Value="{x:Null}">
+                                    <Setter TargetName="IconPlace" Property="Visibility" Value="Collapsed"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource DarkBackgroundBrush}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeSecondForegroundBrush}"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <!-- delete preset : red on hover -->
+            <Style x:Key="MenuListDeleteItem" TargetType="{x:Type Button}" BasedOn="{StaticResource MenuListItem}">
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="{StaticResource RedBrush}"/>
+                    </Trigger>
+                </Style.Triggers>
             </Style>
             <!-- suggestions : title of each group (kind of stat, item category), not selectable -->
             <Style x:Key="SuggestionItemStyle" TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource {x:Type ListBoxItem}}">
@@ -335,15 +444,20 @@
                     Content="{ext:Localization Main308_Search}" Command="{Binding CustomSearchCommand}"
                     IsEnabled="{Binding DataContext.Form.Freeze, RelativeSource={RelativeSource AncestorType=UserControl}, Converter={StaticResource inverseBooleanConverter}}"
                     Visibility="{Binding ShowCriteria, Converter={StaticResource bool2VisibilityConverter}}"/>
+            <!-- reset of the form, next to the search : only with the search criteria -->
+            <Button DockPanel.Dock="Left" Margin="0,0,6,0" Style="{StaticResource IconActionButton}"
+                    Tag="{StaticResource ResetSearchIcon}" ToolTip="{ext:Localization Main203_Reset}" Command="{Binding ResetCustomSearchCommand}"
+                    Visibility="{Binding ShowCriteria, Converter={StaticResource bool2VisibilityConverter}}"/>
             <Button DockPanel.Dock="Left" Cursor="Hand" Focusable="False" Template="{StaticResource ToggleActionButton}"
                     Content="{Binding ToggleText}" d:Content="Show results" Command="{Binding ToggleCriteriaCommand}"
                     Visibility="{Binding HasResults, Converter={StaticResource bool2VisibilityConverter}}"/>
-            <!-- all the live searches, as the overlay : pause / resume and stop, on the right while one is listening -->
-            <StackPanel DockPanel.Dock="Right" Margin="4,0,0,0" Orientation="Horizontal"
+            <!-- all the live searches, as the overlay : pause / resume and stop, on the right while one is listening,
+                 buttons as the reset -->
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal"
                         Visibility="{Binding IsLiveRunning, Converter={StaticResource bool2VisibilityConverter}}">
-                <Button Command="{Binding ToggleLivePauseAllCommand}">
+                <Button Margin="6,0,0,0" Command="{Binding ToggleLivePauseAllCommand}">
                     <Button.Style>
-                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource LiveSlotButton}">
+                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource IconActionButton}">
                             <Setter Property="Tag" Value="{StaticResource PauseIcon}"/>
                             <Setter Property="ToolTip" Value="{ext:Localization Main313_LivePauseAll}"/>
                             <Style.Triggers>
@@ -355,7 +469,7 @@
                         </Style>
                     </Button.Style>
                 </Button>
-                <Button Style="{StaticResource LiveSlotButton}" Tag="{StaticResource StopIcon}" Foreground="{StaticResource LiveStopBrush}"
+                <Button Margin="6,0,0,0" Style="{StaticResource IconActionButton}" Tag="{StaticResource StopIcon}" Foreground="{StaticResource LiveStopBrush}"
                         Command="{Binding StopLiveAllCommand}" ToolTip="{ext:Localization Main315_LiveStopAll}"/>
             </StackPanel>
             <!-- new live search of the criteria, while the limit is not reached (the ones listening have their tab) -->
@@ -383,10 +497,9 @@
                     </Image.InputBindings>
                 </Image>
                 -->
-                <Button Style="{StaticResource PresetFileButton}" Tag="{StaticResource ResetSearchIcon}" Height="16"
-                        ToolTip="{ext:Localization Main203_Reset}" Command="{Binding ResetCustomSearchCommand}"/>
-                <Grid Margin="8,0,0,0">
-                    <TextBox x:Name="SearchBox" Width="220" Height="30" d:Text="" BorderThickness="1" TextAlignment="Left" VerticalContentAlignment="Center" FontFamily="{StaticResource FontinSmallCaps}" FontWeight="Normal" ToolTip="{ext:Localization Main248_CustomSearchTip}" IsEnabled="True" Tag="{ext:Localization Main250_SearchItem}" Text="{Binding Search.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+                <!-- reset moved next to the search : the field is aligned with the presets and the category -->
+                <Grid>
+                    <TextBox x:Name="SearchBox" Width="245" Height="30" d:Text="" BorderThickness="1" TextAlignment="Left" VerticalContentAlignment="Center" FontFamily="{StaticResource FontinSmallCaps}" FontWeight="Normal" ToolTip="{ext:Localization Main248_CustomSearchTip}" IsEnabled="True" Tag="{ext:Localization Main250_SearchItem}" Text="{Binding Search.SearchQuery, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                         <!-- full name of a unique item : text in the unique color, as in the suggestions -->
                         <TextBox.Style>
                             <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource tbTag}">
@@ -407,7 +520,7 @@
                            StaysOpen="{Binding IsMouseOver, ElementName=SearchBox}" AllowsTransparency="True" PopupAnimation="Slide" VerticalOffset="2">
                         <ContentControl Focusable="False" Content="{Binding Search}" Tag="{StaticResource ItemSuggestionItem}" ContentTemplate="{StaticResource SuggestionList}"/>
                     </Popup>
-                    <Grid x:Name="scopeShop" Margin="195,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Panel.ZIndex="1" d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
+                    <Grid x:Name="scopeShop" Margin="220,6,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Panel.ZIndex="1" d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
                         <!-- magnifier shown only while the search box is empty (a local Visibility would override the trigger) -->
                         <Grid.Style>
                             <Style TargetType="{x:Type Grid}">
@@ -433,53 +546,97 @@
                     </Grid>
                 </Grid>
             </StackPanel>
-            <!-- import / export of the presets, aligned with the reset of the search -->
-            <StackPanel DataContext="{Binding Form.CustomSearch}" Margin="6,36,0,0" Width="16" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top">
-                <Button Style="{StaticResource PresetFileButton}" Tag="{StaticResource PresetImportIcon}" ToolTip="{ext:Localization Main287_ImportPresets}"
-                        Command="{Binding ImportPresetsCommand}"/>
-                <Button Style="{StaticResource PresetFileButton}" Tag="{StaticResource PresetExportIcon}" ToolTip="{ext:Localization Main288_ExportPresets}"
-                        Command="{Binding ExportPresetsCommand}"/>
-            </StackPanel>
-            <!-- presets : search presets, separator, unidentified uniques -->
-            <ComboBox DataContext="{Binding Form.CustomSearch}" Margin="30,36,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" MaxDropDownHeight="160" Width="220" Height="30" FontFamily="{StaticResource FontinSmallCaps}" FontWeight="Normal" HorizontalContentAlignment="Left" VerticalContentAlignment="Center"
-VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" ItemsSource="{Binding Presets}" SelectedIndex="{Binding PresetIndex}" Cursor="Hand">
-                <ComboBox.ItemContainerStyle>
-                    <Style TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource ComboBoxItemStyle}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding IsSeparator}" Value="True">
-                                <Setter Property="IsEnabled" Value="False"/>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="{x:Type ComboBoxItem}">
-                                            <Border Margin="6,4" Height="1" Background="{StaticResource WindowBorderBrush}"/>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </ComboBox.ItemContainerStyle>
-                <ComboBox.ItemTemplate>
-                    <DataTemplate>
-                        <StackPanel Orientation="Horizontal">
-                            <Grid Margin="2,0,0,0" Height="16" Width="26">
-                                <Image d:Source="{StaticResource ImgChaos}" Source="{Binding Image, Converter={StaticResource imageSourceConverter}}"/>
-                                <Path Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center" Data="{StaticResource PresetListIcon}"
-                                      Fill="{StaticResource PresetFileIconBrush}" Visibility="{Binding IsHeader, Converter={StaticResource bool2VisibilityConverter}}"/>
-                            </Grid>
-                            <TextBlock Margin="3,0,0,0" Text="{Binding Name}" Cursor="" FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=ComboBox}}">
-                                <TextBlock.Foreground>
-                                    <MultiBinding Converter="{StaticResource comboBoxForegroundConverter}">
-                                        <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
-                                        <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBox}" />
-                                        <Binding RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
-                                    </MultiBinding>
-                                </TextBlock.Foreground>
-                            </TextBlock>
-                        </StackPanel>
-                    </DataTemplate>
-                </ComboBox.ItemTemplate>
-            </ComboBox>
+            <!-- presets : search presets, title, unidentified uniques ; on the right : add, update and the menu -->
+            <DockPanel x:Name="PresetRow" DataContext="{Binding Form.CustomSearch}" Margin="6,36,0,0" Width="245" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <!-- menu : import / export / delete, as a list under the presets -->
+                <Grid DockPanel.Dock="Right" Margin="2,0,0,0">
+                    <ToggleButton x:Name="PresetMenuButton" Style="{StaticResource PresetActionToggle}" Tag="{StaticResource PresetMoreIcon}"
+                                  IsChecked="{Binding IsPresetActionMenuOpen, Mode=TwoWay}"
+                                  IsHitTestVisible="{Binding IsOpen, ElementName=PresetActionMenu, Converter={StaticResource inverseBooleanConverter}}"/>
+                    <Popup x:Name="PresetActionMenu" IsOpen="{Binding IsPresetActionMenuOpen}" PlacementTarget="{Binding ElementName=PresetRow}" Placement="Bottom"
+                           StaysOpen="False" AllowsTransparency="True">
+                        <Border MinWidth="{Binding ActualWidth, ElementName=PresetRow}" Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource WindowBorderBrush}" BorderThickness="1">
+                            <StackPanel>
+                                <Button Style="{StaticResource MenuListItem}" Tag="{StaticResource PresetImportIcon}" Content="{ext:Localization Main287_ImportPresets}"
+                                        Command="{Binding ImportPresetsCommand}"/>
+                                <Button Style="{StaticResource MenuListItem}" Tag="{StaticResource PresetExportIcon}" Content="{ext:Localization Main288_ExportPresets}"
+                                        Command="{Binding ExportPresetsCommand}"/>
+                                <!-- only with a search preset selected, after confirmation -->
+                                <Button Style="{StaticResource MenuListDeleteItem}" Tag="{StaticResource PresetDeleteIcon}" Content="{ext:Localization Main275_DeletePreset}"
+                                        Command="{Binding DeletePresetCommand}" IsEnabled="{Binding CanDeletePreset}"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+                <!-- update preset : only when the criteria changed since the search preset was loaded -->
+                <Button DockPanel.Dock="Right" Style="{StaticResource PresetActionButton}" Tag="{StaticResource PresetUpdateIcon}"
+                        ToolTip="{ext:Localization Main273_UpdatePreset}" Command="{Binding UpdatePresetCommand}"
+                        IsEnabled="{Binding CanUpdatePreset}"/>
+                <!-- add preset : its name is asked under the list -->
+                <Grid DockPanel.Dock="Right" Margin="4,0,0,0">
+                    <ToggleButton x:Name="AddPresetButton" Style="{StaticResource PresetAddToggle}" Tag="{StaticResource PresetAddIcon}"
+                                  ToolTip="{ext:Localization Main272_AddPreset}"
+                                  IsChecked="{Binding IsPresetMenuOpen, Mode=TwoWay}"
+                                  IsHitTestVisible="{Binding IsOpen, ElementName=PresetMenu, Converter={StaticResource inverseBooleanConverter}}"/>
+                    <Popup x:Name="PresetMenu" IsOpen="{Binding IsPresetMenuOpen}" PlacementTarget="{Binding ElementName=PresetList}" Placement="Bottom"
+                           StaysOpen="False" AllowsTransparency="True" VerticalOffset="2">
+                        <Border Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="2" CornerRadius="3" Padding="4">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBox Width="200" Height="26" Style="{StaticResource tbTag}" BorderThickness="1" TextAlignment="Left" VerticalContentAlignment="Center" FontFamily="{StaticResource FontinSmallCaps}"
+                                         Tag="{ext:Localization Main274_PresetName}" Text="{Binding PresetName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                         helper:FocusHelper.IsFocused="{Binding IsPresetMenuOpen}">
+                                    <TextBox.InputBindings>
+                                        <KeyBinding Key="Return" Command="{Binding AddPresetCommand}" CommandParameter="none"/>
+                                    </TextBox.InputBindings>
+                                </TextBox>
+                                <Button Margin="4,0,0,0" Content="OK" Cursor="Hand" Focusable="False" Template="{StaticResource SearchActionButton}" Command="{Binding AddPresetCommand}"/>
+                            </StackPanel>
+                        </Border>
+                    </Popup>
+                </Grid>
+                <ComboBox x:Name="PresetList" MaxDropDownHeight="160" Height="30" FontFamily="{StaticResource FontinSmallCaps}" FontWeight="Normal" HorizontalContentAlignment="Left" VerticalContentAlignment="Center"
+                          VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.VirtualizationMode="Recycling" ItemsSource="{Binding Presets}" SelectedIndex="{Binding PresetIndex}" Cursor="Hand">
+                    <ComboBox.ItemContainerStyle>
+                        <Style TargetType="{x:Type ComboBoxItem}" BasedOn="{StaticResource ComboBoxItemStyle}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsTitle}" Value="True">
+                                    <Setter Property="IsEnabled" Value="False"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="{x:Type ComboBoxItem}">
+                                                <!-- title of the unidentified uniques, as the titles of the suggestions -->
+                                                <Border Padding="8,4" Background="{StaticResource BlackBrush}">
+                                                    <TextBlock FontSize="12" FontFamily="{StaticResource FontinSmallCaps}" Foreground="{StaticResource GrayForegoundBrush}" Text="{Binding Name}"/>
+                                                </Border>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ComboBox.ItemContainerStyle>
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Grid Margin="2,0,0,0" Height="16" Width="26">
+                                    <Image d:Source="{StaticResource ImgChaos}" Source="{Binding Image, Converter={StaticResource imageSourceConverter}}"/>
+                                    <Path Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center" Data="{StaticResource PresetListIcon}"
+                                          Fill="{StaticResource PresetFileIconBrush}" Visibility="{Binding IsHeader, Converter={StaticResource bool2VisibilityConverter}}"/>
+                                </Grid>
+                                <TextBlock Margin="3,0,0,0" Text="{Binding Name}" Cursor="" FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=ComboBox}}">
+                                    <TextBlock.Foreground>
+                                        <MultiBinding Converter="{StaticResource comboBoxForegroundConverter}">
+                                            <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
+                                            <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBox}" />
+                                            <Binding RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
+                                        </MultiBinding>
+                                    </TextBlock.Foreground>
+                                </TextBlock>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </DockPanel>
 
             <!-- item category of the trade site : categories and their sub-categories -->
             <TextBlock Margin="6,77,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" FontSize="11" Style="{StaticResource TextBlockTitle}" Text="{ext:Localization Main264_SearchCategory}"/>
@@ -812,7 +969,7 @@ VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.Virtualizati
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <!-- presets : add one with the criteria of the form, update the one selected ; stat groups -->
+                    <!-- stat groups (the actions of the presets are next to their list) -->
                     <DockPanel Margin="22,0,22,6" LastChildFill="False">
                         <!-- add stat group : and, not, count -->
                         <Grid DockPanel.Dock="Right">
@@ -821,72 +978,21 @@ VirtualizingStackPanel.IsVirtualizing="True" VirtualizingStackPanel.Virtualizati
                             <ToggleButton x:Name="AddGroupButton" Tag="menu" Content="{ext:Localization Main271_AddStatGroup}" Cursor="Hand" Focusable="False" Template="{StaticResource SearchActionButton}"
                                           IsChecked="{Binding IsGroupMenuOpen, Mode=TwoWay}"
                                           IsHitTestVisible="{Binding IsOpen, ElementName=GroupMenu, Converter={StaticResource inverseBooleanConverter}}"/>
+                            <!-- as the list of a combobox, over the button -->
                             <Popup x:Name="GroupMenu" IsOpen="{Binding IsGroupMenuOpen}" PlacementTarget="{Binding ElementName=AddGroupButton}" Placement="Top"
-                                   StaysOpen="False" AllowsTransparency="True" VerticalOffset="-2">
-                                <Border Width="210" Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="2" CornerRadius="3">
+                                   StaysOpen="False" AllowsTransparency="True">
+                                <Border MinWidth="{Binding ActualWidth, ElementName=AddGroupButton}" Background="{DynamicResource WindowBackgroundBrush}" BorderBrush="{DynamicResource WindowBorderBrush}" BorderThickness="1">
                                     <StackPanel>
-                                        <StackPanel.Resources>
-                                            <Style TargetType="{x:Type TextBlock}">
-                                                <Setter Property="Padding" Value="8,5"/>
-                                                <Setter Property="Cursor" Value="Hand"/>
-                                                <Setter Property="FontFamily" Value="{StaticResource FontinSmallCaps}"/>
-                                                <Setter Property="Foreground" Value="{StaticResource ForegroundBrush}"/>
-                                                <Setter Property="Background" Value="Transparent"/>
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Background" Value="{StaticResource GrayHoverBrush}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </StackPanel.Resources>
-                                        <TextBlock Text="{ext:Localization Main267_StatGroupAnd}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding Command="{Binding AddStatGroupCommand}" CommandParameter="and" MouseAction="LeftClick"/>
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                        <TextBlock Text="{ext:Localization Main268_StatGroupNot}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding Command="{Binding AddStatGroupCommand}" CommandParameter="not" MouseAction="LeftClick"/>
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
-                                        <TextBlock Text="{ext:Localization Main269_StatGroupCount}">
-                                            <TextBlock.InputBindings>
-                                                <MouseBinding Command="{Binding AddStatGroupCommand}" CommandParameter="count" MouseAction="LeftClick"/>
-                                            </TextBlock.InputBindings>
-                                        </TextBlock>
+                                        <Button Style="{StaticResource MenuListItem}" Content="{ext:Localization Main267_StatGroupAnd}"
+                                                Command="{Binding AddStatGroupCommand}" CommandParameter="and"/>
+                                        <Button Style="{StaticResource MenuListItem}" Content="{ext:Localization Main268_StatGroupNot}"
+                                                Command="{Binding AddStatGroupCommand}" CommandParameter="not"/>
+                                        <Button Style="{StaticResource MenuListItem}" Content="{ext:Localization Main269_StatGroupCount}"
+                                                Command="{Binding AddStatGroupCommand}" CommandParameter="count"/>
                                     </StackPanel>
                                 </Border>
                             </Popup>
                         </Grid>
-                        <!-- add preset : its name is asked -->
-                        <Grid DockPanel.Dock="Left">
-                            <ToggleButton x:Name="AddPresetButton" Content="{ext:Localization Main272_AddPreset}" Cursor="Hand" Focusable="False" Template="{StaticResource SearchActionButton}"
-                                          IsChecked="{Binding IsPresetMenuOpen, Mode=TwoWay}"
-                                          IsHitTestVisible="{Binding IsOpen, ElementName=PresetMenu, Converter={StaticResource inverseBooleanConverter}}"/>
-                            <Popup x:Name="PresetMenu" IsOpen="{Binding IsPresetMenuOpen}" PlacementTarget="{Binding ElementName=AddPresetButton}" Placement="Top"
-                                   StaysOpen="False" AllowsTransparency="True" VerticalOffset="-2">
-                                <Border Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="2" CornerRadius="3" Padding="4">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBox Width="200" Height="26" Style="{StaticResource tbTag}" BorderThickness="1" TextAlignment="Left" VerticalContentAlignment="Center" FontFamily="{StaticResource FontinSmallCaps}"
-                                                 Tag="{ext:Localization Main274_PresetName}" Text="{Binding PresetName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                 helper:FocusHelper.IsFocused="{Binding IsPresetMenuOpen}">
-                                            <TextBox.InputBindings>
-                                                <KeyBinding Key="Return" Command="{Binding AddPresetCommand}" CommandParameter="none"/>
-                                            </TextBox.InputBindings>
-                                        </TextBox>
-                                        <Button Margin="4,0,0,0" Content="OK" Cursor="Hand" Focusable="False" Template="{StaticResource SearchActionButton}" Command="{Binding AddPresetCommand}"/>
-                                    </StackPanel>
-                                </Border>
-                            </Popup>
-                        </Grid>
-                        <!-- update preset : only with a search preset selected -->
-                        <Button DockPanel.Dock="Left" Margin="6,0,0,0" Content="{ext:Localization Main273_UpdatePreset}" Cursor="Hand" Focusable="False" Template="{StaticResource SearchActionButton}"
-                                Command="{Binding UpdatePresetCommand}"
-                                Visibility="{Binding CanUpdatePreset, Converter={StaticResource bool2VisibilityConverter}}"/>
-                        <!-- delete preset : only with a search preset selected, after confirmation -->
-                        <Button DockPanel.Dock="Left" Margin="6,0,0,0" Content="{ext:Localization Main275_DeletePreset}" Cursor="Hand" Focusable="False" Template="{StaticResource SearchActionButton}"
-                                Command="{Binding DeletePresetCommand}"
-                                Visibility="{Binding CanDeletePreset, Converter={StaticResource bool2VisibilityConverter}}"/>
                     </DockPanel>
                 </StackPanel>
             </ScrollViewer>

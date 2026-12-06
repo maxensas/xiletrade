@@ -58,7 +58,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     [ObservableProperty]
     private int presetIndex;
 
-    /// <summary>A search preset was loaded : it can be updated with the criteria of the form, even changed since.</summary>
+    /// <summary>The criteria of the form changed since a search preset was loaded (or updated) : it can be updated with them.</summary>
     [ObservableProperty]
     private bool canUpdatePreset;
 
@@ -74,13 +74,17 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     [ObservableProperty]
     private bool isPresetMenuOpen;
 
+    /// <summary>Menu of the presets (import / export / delete), opened by the button next to the list.</summary>
+    [ObservableProperty]
+    private bool isPresetActionMenuOpen;
+
     // list of presets rebuilt after a change of the file : the preset selected is not applied
     private bool _isReloading;
 
     // criteria set by a preset, an unidentified unique or a live search : the preset list is kept
     private bool _isApplying;
 
-    // search preset loaded, updated by "update preset" : kept when the criteria change (the list shows its header again)
+    // search preset loaded, updated by "update preset" : kept selected when the criteria change
     private CustomSearchPreset _loadedPreset;
 
     /// <summary>Item categories of the trade site, the first one is any category.</summary>
@@ -153,8 +157,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
 
         search = new(searchList);
 
-        // criteria changed by the user : the preset loaded is no longer the one displayed
-        search.PropertyChanged += OnSearchPropertyChanged;
+        // criteria changed by the user : the preset loaded can be updated (the text of the search is not saved in a preset)
         form.PropertyChanged += OnFormPropertyChanged;
         form.Rarity.PropertyChanged += OnRarityPropertyChanged;
 
@@ -179,14 +182,6 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     }
 
     private StatGroupViewModel NewStatGroup(StatGroup type) => new(_dm, type, OnCriteriaChanged);
-
-    private void OnSearchPropertyChanged(object sender, PropertyChangedEventArgs e)
-    {
-        if (e.PropertyName is nameof(SuggestionListViewModel.SearchQuery))
-        {
-            OnCriteriaChanged();
-        }
-    }
 
     // options of the miscellaneous section and currencies of the buyout price
     private void OnFormPropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -219,15 +214,13 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
 
     partial void OnCategoryIndexChanged(int value) => OnCriteriaChanged();
 
-    // criteria changed by the user after a search preset was loaded : the list shows its header, "update preset" is kept
-    // (an unidentified unique stays selected : it is a criterion of the search)
+    // criteria changed by the user after a search preset was loaded : it stays selected, "update preset" is enabled
     private void OnCriteriaChanged()
     {
-        if (_isApplying || PresetIndex <= 0 || PresetIndex >= Presets.Count || Presets[PresetIndex].Preset is null)
+        if (!_isApplying)
         {
-            return;
+            CanUpdatePreset = _loadedPreset is not null;
         }
-        SelectPreset(0);
     }
 
     // entry of the list selected without being applied
@@ -238,10 +231,11 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
         _isReloading = false;
     }
 
+    // search preset loaded : no change of the criteria yet
     private void SetLoadedPreset(CustomSearchPreset preset)
     {
         _loadedPreset = preset;
-        CanUpdatePreset = preset is not null;
+        CanUpdatePreset = false;
     }
 
     // index of a search preset in the list, 0 : not found (header)
@@ -373,8 +367,8 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     [RelayCommand]
     private void CustomSearch(object commandParameter)
     {
-        // a text typed replaces the unidentified unique selected, a preset without auto search keeps it
-        if (!string.IsNullOrEmpty(Search.SearchQuery))
+        // a text typed replaces the unidentified unique selected, a search preset stays selected
+        if (!string.IsNullOrEmpty(Search.SearchQuery) && SelectedUnid is not null)
         {
             PresetIndex = 0;
         }
@@ -419,11 +413,11 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
         var search = new CustomSearchPreset { Poe2 = IsPoe2 };
         FillPreset(search);
         var item = PresetIndex > 0 && PresetIndex < Presets.Count ? Presets[PresetIndex] : null;
-        return new() { Search = search, Text = Search?.SearchQuery, Preset = item?.Preset, Unid = item?.Unid };
+        return new() { Search = search, Text = Search?.SearchQuery, Preset = item?.Preset, IsChanged = CanUpdatePreset, Unid = item?.Unid };
     }
 
-    // criteria of a live search set without launching the search : its preset or unique is selected again
-    // when it was not changed (and still in the list)
+    // criteria of a live search set without launching the search : its preset or unique is selected again (still in the list),
+    // "update preset" enabled when the criteria were changed since the preset was loaded
     internal void RestoreLive(LiveSearchCriteria live)
     {
         if (live?.Search is null || live.Search.Poe2 != IsPoe2)
@@ -444,6 +438,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
             var index = live.Preset is not null ? GetPresetIndex(live.Preset) : GetUnidIndex(live.Unid);
             SelectPreset(index);
             SetLoadedPreset(index > 0 ? live.Preset : null);
+            CanUpdatePreset = _loadedPreset is not null && live.IsChanged;
             ShowCriteria = true;
         }
         finally
@@ -455,7 +450,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     // name of the preset selected, otherwise the text of the search, null : none
     private string GetLiveLabel()
     {
-        if (PresetIndex > 0 && PresetIndex < Presets.Count && Presets[PresetIndex] is { IsSeparator: false } preset
+        if (PresetIndex > 0 && PresetIndex < Presets.Count && Presets[PresetIndex] is { IsTitle: false } preset
             && !string.IsNullOrEmpty(preset.Name))
         {
             return preset.Name;
@@ -496,12 +491,14 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
         FillPreset(preset);
         _dm.SaveSearchPreset();
         SelectPreset(GetPresetIndex(preset));
+        CanUpdatePreset = false;
     }
 
     // the search preset selected is removed from the file, after confirmation
     [RelayCommand]
     private void DeletePreset(object commandParameter)
     {
+        IsPresetActionMenuOpen = false;
         var index = PresetIndex;
         var preset = index > 0 && index < Presets.Count ? Presets[index].Preset : null;
         if (preset is null || !_message.ShowResult(string.Format(Resources.Resources.Main276_DeletePresetConfirm, preset.Name),
@@ -520,6 +517,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     [RelayCommand]
     private async Task ImportPresets(object commandParameter)
     {
+        IsPresetActionMenuOpen = false;
         var path = await _view.ShowOpenFileViewAsync(Resources.Resources.Main287_ImportPresets,
             Resources.Resources.Main289_SearchPresets, PRESET_EXTENSION);
         if (path is null)
@@ -557,6 +555,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     [RelayCommand]
     private async Task ExportPresets(object commandParameter)
     {
+        IsPresetActionMenuOpen = false;
         var count = _dm.SearchPreset.CustomSearch?.Length ?? 0;
         if (count is 0)
         {
@@ -766,13 +765,14 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
             list.Add(new() { Name = preset.Name, Image = preset.Image, Preset = preset });
         }
 
-        var separator = list.Count > 1;
+        // title of the unidentified uniques, not selectable
+        var title = true;
         foreach (var unid in _dm.SearchPreset.UnidUnique?.Where(x => x.Poe2 == isPoe2) ?? [])
         {
-            if (separator)
+            if (title)
             {
-                list.Add(new() { IsSeparator = true });
-                separator = false;
+                list.Add(new() { Name = Resources.Resources.General039_Unidentify, IsTitle = true });
+                title = false;
             }
             var translated = Translate(unid);
             list.Add(new() { Name = translated.Name, Image = unid.Image, Unid = translated });
