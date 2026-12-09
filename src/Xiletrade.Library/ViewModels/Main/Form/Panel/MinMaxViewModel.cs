@@ -14,10 +14,15 @@ public sealed partial class MinMaxViewModel : ViewModelBase
     private string text = string.Empty;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasValue))]
     private string min = string.Empty;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasValue))]
     private string max = string.Empty;
+
+    /// <summary>Min or max set (custom search : filter used).</summary>
+    public bool HasValue => Min?.Length > 0 || Max?.Length > 0;
 
     [ObservableProperty]
     private double slideValue = ModFilter.EMPTYFIELD;
