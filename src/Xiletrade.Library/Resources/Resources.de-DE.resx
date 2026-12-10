@@ -2705,7 +2705,7 @@ Garena Server: Traditionelles Chinesisch.</value>
     <value>Es ist kein Update verfügbar, bitte versuchen Sie es später erneut.</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>Beim Erreichen des Update-Servers ist ein Problem aufgetreten. Bitte überprüfen Sie Ihre Internetverbindung und versuchen Sie es später erneut.</value>
+    <value>Bitte versuchen Sie es später erneut.</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>Update verfügbar</value>

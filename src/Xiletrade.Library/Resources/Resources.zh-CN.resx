@@ -2845,7 +2845,7 @@ Garena服务器：繁体中文。</value>
     <value>没有可用的更新，请稍后再试。</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>到达更新服务器时出现问题。 请检查您的互联网连接并稍后重试。</value>
+    <value>请稍后重试。</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>可用更新</value>

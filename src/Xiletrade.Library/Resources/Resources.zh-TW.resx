@@ -2784,7 +2784,7 @@ Garena服務器：繁體中文。</value>
     <value>沒有可用的更新，請稍後再試。</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>到達更新服務器時出現問題。 請檢查您的互聯網連接並稍後重試。</value>
+    <value>請稍後再試。</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>可用更新</value>

@@ -8039,7 +8039,7 @@ namespace Xiletrade.Library.Resources {
         }
         
         /// <summary>
-        ///   Localized string similar to => There is a problem reaching update server. Please check your internet connection and try again later..
+        ///   Localized string similar to => Please try again later..
         /// </summary>
         public static string Update006_Error {
             get {

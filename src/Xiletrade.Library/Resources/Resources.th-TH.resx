@@ -2717,7 +2717,7 @@
     <value>ไม่มีการอัปเดต โปรดลองอีกครั้งในภายหลัง</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>มีปัญหาในการเข้าถึงเซิร์ฟเวอร์การอัพเดท โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณและลองอีกครั้งในภายหลัง</value>
+    <value>โปรดลองอีกครั้งในภายหลัง</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>อัพเดทพร้อมใช้งาน</value>

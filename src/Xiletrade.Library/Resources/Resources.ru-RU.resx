@@ -2707,7 +2707,7 @@
     <value>Обновление недоступно, попробуйте позже.</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>Возникла проблема с доступом к серверу обновлений. Пожалуйста, проверьте подключение к Интернету и повторите попытку позже.</value>
+    <value>Пожалуйста, повторите попытку позже.</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>Доступно обновление</value>

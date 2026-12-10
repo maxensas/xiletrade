@@ -2706,7 +2706,7 @@ Serveur Garena: Chinois traditionnel.</value>
     <value>Il n'y a pas de mise à jour disponible, veuillez réessayer plus tard.</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>Il y a un problème pour atteindre le serveur de mise à jour. Veuillez vérifier votre connexion Internet et réessayer plus tard.</value>
+    <value>Veuillez réessayer plus tard.</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>Mise à jour disponible</value>

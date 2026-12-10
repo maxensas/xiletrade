@@ -3254,8 +3254,8 @@ Garena server : Traditional Chinese.</comment>
     <comment>There is no update available please try again later.</comment>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>更新サーバーへの到達に問題があります。 インターネット接続を確認して、後でもう一度お試しください。</value>
-    <comment>There is a problem reaching update server. Please check your internet connection and try again later.</comment>
+    <value>しばらくしてからもう一度お試しください。</value>
+    <comment>Please try again later.</comment>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>利用可能なアップデート</value>

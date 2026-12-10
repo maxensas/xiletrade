@@ -2705,7 +2705,7 @@ Garena server : Traditional Chinese.</value>
     <value>There is no update available please try again later.</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>There is a problem reaching update server. Please check your internet connection and try again later.</value>
+    <value>Please try again later.</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>Update Available</value>

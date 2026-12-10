@@ -2709,7 +2709,7 @@ Servidor Garena: chino tradicional.</value>
     <value>No hay ninguna actualización disponible, inténtalo de nuevo más tarde.</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>Hay un problema para acceder al servidor de actualización. Comprueba tu conexión a Internet e inténtalo de nuevo más tarde.</value>
+    <value>Inténtalo de nuevo más tarde.</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>Actualización disponible</value>

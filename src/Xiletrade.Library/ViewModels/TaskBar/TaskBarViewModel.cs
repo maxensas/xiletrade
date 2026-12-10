@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using System.Text;
+using System.Threading.Tasks;
 using Xiletrade.Library.Services;
 using Xiletrade.Library.Services.Interface;
 using Xiletrade.Library.Shared;
@@ -61,7 +62,7 @@ public sealed partial class TaskBarViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void CheckUpdate(object commandParameter) => _updater.CheckForUpdateAsync(manualCheck: true);
+    private Task CheckUpdate() => _updater.CheckForUpdateAsync(manualCheck: true);
 
     [RelayCommand]
     private void OpenConfig(object commandParameter) => _view.ShowConfigView();
