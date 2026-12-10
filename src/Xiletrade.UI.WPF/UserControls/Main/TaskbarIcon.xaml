@@ -13,21 +13,38 @@
     <tb:TaskbarIcon IconSource="{StaticResource AppIcon}" Visibility="Visible" DoubleClickCommand="{Binding OpenConfigCommand}">
         <tb:TaskbarIcon.ContextMenu>
             <!-- fix for hardcodet ContextMenu binding issue -->
-            <ContextMenu Placement="Mouse" DataContext="{Binding Path=(tb:TaskbarIcon.ParentTaskbarIcon).DataContext, RelativeSource={RelativeSource Self}}" d:DataContext="{d:DesignInstance Type=t:TaskBarViewModel}">
-                <MenuItem Header="{ext:Localization Main242_NotAuthenticated}" Height="22" Command="{Binding AuthenticateApplicationCommand}" ToolTip="{ext:Localization Main243_AuthenticateTip}" Visibility="{Binding Authenticated, Converter={StaticResource inverseBool2VisibilityConverter}}" CommandParameter="authenticate" IsEnabled="{Binding Authentication}">
+            <ContextMenu Placement="Mouse" 
+                         DataContext="{Binding Path=(tb:TaskbarIcon.ParentTaskbarIcon).DataContext, RelativeSource={RelativeSource Self}}" 
+                         d:DataContext="{d:DesignInstance Type=t:TaskBarViewModel}" Padding="8" HorizontalContentAlignment="Center">
+                <MenuItem Command="{Binding AuthenticateApplicationCommand}" 
+                          ToolTip="{ext:Localization Main243_AuthenticateTip}" 
+                          Visibility="{Binding Authenticated, Converter={StaticResource inverseBool2VisibilityConverter}}" 
+                          Height="28"
+                          CommandParameter="authenticate" IsEnabled="{Binding Authentication}">
+                    <MenuItem.Header>
+                        <TextBlock Text="{ext:Localization Main242_NotAuthenticated}" VerticalAlignment="Center"/>
+                    </MenuItem.Header>
                     <MenuItem.Icon>
-                        <Image Width="16" Height="16" Source="{StaticResource ImgShield}" />
+                        <Image Width="16" Height="16" Source="{StaticResource ImgShieldSvg}" />
                     </MenuItem.Icon>
                 </MenuItem>
-                <Separator Visibility="{Binding Authenticated, Converter={StaticResource inverseBool2VisibilityConverter}}" />
-                <MenuItem Header="{ext:Localization Main147_TraySettings}" Height="22" Command="{Binding OpenConfigCommand}">
+                <Separator Visibility="{Binding Authenticated, Converter={StaticResource inverseBool2VisibilityConverter}}" Margin="0,0,0,8" />
+                <MenuItem Height="28"
+                          Command="{Binding OpenConfigCommand}">
+                    <MenuItem.Header>
+                        <TextBlock Text="{ext:Localization Main147_TraySettings}" VerticalAlignment="Center"/>
+                    </MenuItem.Header>
                     <MenuItem.Icon>
-                        <Image Width="16" Height="16" Source="{StaticResource ImgSettings}" />
+                        <Image Width="16" Height="16" Source="{StaticResource ImgSettingsSvg}" VerticalAlignment="Top"/>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="{ext:Localization Main148_TrayClose}" Height="22" Command="{Binding CloseApplicationCommand}" CommandParameter="terminate">
+                <MenuItem Height="28"
+                          Command="{Binding CloseApplicationCommand}" CommandParameter="terminate">
+                    <MenuItem.Header>
+                        <TextBlock Text="{ext:Localization Main148_TrayClose}" VerticalAlignment="Center"/>
+                    </MenuItem.Header>
                     <MenuItem.Icon>
-                        <Image Width="16" Height="16" Source="{StaticResource ImgClose}" />
+                        <Image Width="16" Height="16" Source="{StaticResource ImgCloseSvg}" />
                     </MenuItem.Icon>
                 </MenuItem>
             </ContextMenu>

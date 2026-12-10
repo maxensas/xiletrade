@@ -2,7 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
                     xmlns:options="http://schemas.microsoft.com/winfx/2006/xaml/presentation/options">
-     <!--Colors-->
+    <!--Colors-->
     <Color x:Key="DarkBackgroundColor">#FF0D0D0D</Color>
     <Color x:Key="WindowBackgroundColor">#FF252525</Color>
     <Color x:Key="WindowBorderColor">#66000000</Color>
@@ -80,9 +80,9 @@
     <SolidColorBrush x:Key="ThemeSecondForegroundBrush" Color="{StaticResource ThemeSecondColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="ThemeThirdForegroundBrush" Color="{StaticResource ThemeThirdColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="ThemeFourthForegroundBrush" Color="{StaticResource ThemeFourthColor}" options:Freeze="True"/>
-    <SolidColorBrush x:Key="DarkForegroundBrush" Color="{StaticResource DarkForegroundColor}" options:Freeze="True"/>    
-    <SolidColorBrush x:Key="ForegroundShadeBrush" Color="{StaticResource ForegroundShadeColor}" options:Freeze="True"/>    
-    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" options:Freeze="True"/> 
+    <SolidColorBrush x:Key="DarkForegroundBrush" Color="{StaticResource DarkForegroundColor}" options:Freeze="True"/>
+    <SolidColorBrush x:Key="ForegroundShadeBrush" Color="{StaticResource ForegroundShadeColor}" options:Freeze="True"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="ForegroundMediumBrush" Color="{StaticResource ForegroundMediumColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="DisabledForegroundBrush" Color="{StaticResource DisabledForegroundColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="GrayForegoundBrush" Color="{StaticResource GrayForegoundColor}" options:Freeze="True"/>
@@ -98,7 +98,7 @@
     <SolidColorBrush x:Key="FractureBrush" Color="{StaticResource FractureColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="SkillBrush" Color="{StaticResource SkillColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="ModBrush" Color="{StaticResource ModColor}" options:Freeze="True"/>
-    
+
     <SolidColorBrush x:Key="AttackTagBrush" Color="{StaticResource AttackTagColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="PhysicalTagBrush" Color="{StaticResource PhysicalTagColor}" options:Freeze="True"/>
     <SolidColorBrush x:Key="CasterTagBrush" Color="{StaticResource CasterTagColor}" options:Freeze="True"/>
@@ -218,92 +218,95 @@
 
     <BitmapImage x:Key="AppIcon" UriSource="/Xiletrade;component/Assets/AppIcon.ico"/>
 
-    <ext:ImageAsset x:Key="ImgLogo" Path="logo.png"/>
-    <ext:ImageAsset x:Key="ImgWiki" Path="wiki.png"/>
-    <ext:ImageAsset x:Key="ImgCoE" Path="coe.png"/>
-    <ext:ImageAsset x:Key="ImgDB" Path="db.png"/>
+    <ext:ImageAsset x:Key="ImgLogo" Path="Png/logo.png"/>
+    <ext:ImageAsset x:Key="ImgWiki" Path="Png/wiki.png"/>
+    <ext:ImageAsset x:Key="ImgCoE" Path="Png/coe.png"/>
+    <ext:ImageAsset x:Key="ImgDB" Path="Png/db.png"/>
 
-    <ext:ImageAsset x:Key="ImgGithub" Path="github.png"/>
-    <ext:ImageAsset x:Key="ImgPaypal" Path="paypal.png"/>
-    <ext:ImageAsset x:Key="ImgDiscord" Path="discord.png"/>
-    <ext:ImageAsset x:Key="ImgChrome" Path="chrome.png"/>
-    <ext:ImageAsset x:Key="ImgFirefox" Path="firefox.png"/>
+    <ext:ImageAsset x:Key="ImgGithub" Path="Png/github.png"/>
+    <ext:ImageAsset x:Key="ImgPaypal" Path="Png/paypal.png"/>
+    <ext:ImageAsset x:Key="ImgDiscord" Path="Png/discord.png"/>
+    <ext:ImageAsset x:Key="ImgChrome" Path="Png/chrome.png"/>
+    <ext:ImageAsset x:Key="ImgFirefox" Path="Png/firefox.png"/>
 
-    <ext:ImageAsset x:Key="ImgChaosGray" Path="chaos.png"/>
-    <ext:ImageAsset x:Key="ImgExaltGray" Path="exalt.png"/>
-    <ext:ImageAsset x:Key="ImgDivineGray" Path="divine.png"/>
-    <ext:ImageAsset x:Key="ImgChaos" Path="chaos2.png"/>
-    <ext:ImageAsset x:Key="ImgExalt" Path="exalt2.png"/>
-    <ext:ImageAsset x:Key="ImgDivine" Path="divine2.png"/>
+    <ext:ImageAsset x:Key="ImgChaosGray" Path="Png/chaos.png"/>
+    <ext:ImageAsset x:Key="ImgExaltGray" Path="Png/exalt.png"/>
+    <ext:ImageAsset x:Key="ImgDivineGray" Path="Png/divine.png"/>
+    <ext:ImageAsset x:Key="ImgChaos" Path="Png/chaos2.png"/>
+    <ext:ImageAsset x:Key="ImgExalt" Path="Png/exalt2.png"/>
+    <ext:ImageAsset x:Key="ImgDivine" Path="Png/divine2.png"/>
 
-    <ext:ImageAsset x:Key="ImgChaosGrayPoe2" Path="chaos_poe2.png"/>
-    <ext:ImageAsset x:Key="ImgExaltGrayPoe2" Path="exalt_poe2.png"/>
-    <ext:ImageAsset x:Key="ImgDivineGrayPoe2" Path="divine_poe2.png"/>
-    <ext:ImageAsset x:Key="ImgChaosPoe2" Path="chaos2_poe2.png"/>
-    <ext:ImageAsset x:Key="ImgExaltPoe2" Path="exalt2_poe2.png"/>
-    <ext:ImageAsset x:Key="ImgDivinePoe2" Path="divine2_poe2.png"/>
+    <ext:ImageAsset x:Key="ImgChaosGrayPoe2" Path="Png/chaos_poe2.png"/>
+    <ext:ImageAsset x:Key="ImgExaltGrayPoe2" Path="Png/exalt_poe2.png"/>
+    <ext:ImageAsset x:Key="ImgDivineGrayPoe2" Path="Png/divine_poe2.png"/>
+    <ext:ImageAsset x:Key="ImgChaosPoe2" Path="Png/chaos2_poe2.png"/>
+    <ext:ImageAsset x:Key="ImgExaltPoe2" Path="Png/exalt2_poe2.png"/>
+    <ext:ImageAsset x:Key="ImgDivinePoe2" Path="Png/divine2_poe2.png"/>
 
-    <ext:ImageAsset x:Key="ImgAllCurency" Path="allcur.png"/>
-    <ext:ImageAsset x:Key="ImgAllCurencyPoe2" Path="allcur_poe2.png"/>
-    <ext:ImageAsset x:Key="ImgChaosDivine" Path="chaosdivine.png"/>
-    <ext:ImageAsset x:Key="ImgExaltDivinePoe2" Path="exaltdivine_poe2.png"/>
-    
-    <ext:ImageAsset x:Key="ImgNothingGray" Path="nothing.png"/>
-    <ext:ImageAsset x:Key="ImgNothing" Path="nothing2.png"/>
+    <ext:ImageAsset x:Key="ImgAllCurency" Path="Png/allcur.png"/>
+    <ext:ImageAsset x:Key="ImgAllCurencyPoe2" Path="Png/allcur_poe2.png"/>
+    <ext:ImageAsset x:Key="ImgChaosDivine" Path="Png/chaosdivine.png"/>
+    <ext:ImageAsset x:Key="ImgExaltDivinePoe2" Path="Png/exaltdivine_poe2.png"/>
 
-    <ext:ImageAsset x:Key="ImgPillGrey" Path="pill_grey.png"/>
-    <ext:ImageAsset x:Key="ImgPillGold" Path="pill_gold.png"/>
+    <ext:ImageAsset x:Key="ImgNothingGray" Path="Png/nothing.png"/>
+    <ext:ImageAsset x:Key="ImgNothing" Path="Png/nothing2.png"/>
 
-    <ext:ImageAsset x:Key="ImgHelp" Path="help.png"/>
-    <ext:ImageAsset x:Key="ImgInfo" Path="info.png"/>
-    <ext:ImageAsset x:Key="ImgShield" Path="shield.png"/>
-    <ext:ImageAsset x:Key="ImgSettings" Path="settings.png"/>
-    <ext:ImageAsset x:Key="ImgUpdate" Path="update.png"/>
-    <ext:ImageAsset x:Key="ImgClose" Path="close.png"/>
+    <ext:ImageAsset x:Key="ImgPillGrey" Path="Png/pill_grey.png"/>
+    <ext:ImageAsset x:Key="ImgPillGold" Path="Png/pill_gold.png"/>
 
-    <ext:ImageAsset x:Key="ImgCraft" Path="craft.png"/>
-    <ext:ImageAsset x:Key="ImgCraft2" Path="craft2.png"/>
-    <ext:ImageAsset x:Key="ImgMod" Path="mod.png"/>
-    <ext:ImageAsset x:Key="ImgTag" Path="tag.png"/>
-    <ext:ImageAsset x:Key="ImgTier" Path="tier.png"/>
-    <ext:ImageAsset x:Key="ImgDust" Path="dust.png"/>
+    <ext:ImageAsset x:Key="ImgHelp" Path="Png/help.png"/>
+    <ext:ImageAsset x:Key="ImgInfo" Path="Png/info.png"/>
+    <ext:ImageAsset x:Key="ImgShield" Path="Png/shield.png"/>
+    <ext:ImageAsset x:Key="ImgShieldSvg" Path="Svg/auth.svg"/>
+    <ext:ImageAsset x:Key="ImgSettings" Path="Png/settings.png"/>
+    <ext:ImageAsset x:Key="ImgSettingsSvg" Path="Svg/settings.svg"/>
+    <ext:ImageAsset x:Key="ImgUpdate" Path="Png/update.png"/>
+    <ext:ImageAsset x:Key="ImgClose" Path="Png/close.png"/>
+    <ext:ImageAsset x:Key="ImgCloseSvg" Path="Svg/close.svg"/>
 
-    <ext:ImageAsset x:Key="ImgStarViolet" Path="star_violet.png"/>
-    <ext:ImageAsset x:Key="ImgStarGolden" Path="star_golden.png"/>
-    <ext:ImageAsset x:Key="ImgStarSilver" Path="star_silver.png"/>
-    <ext:ImageAsset x:Key="ImgStarBronze" Path="star_bronze.png"/>
-    <ext:ImageAsset x:Key="ImgNinjaLogo" Path="ninja-logo.png"/>
-    <ext:ImageAsset x:Key="ImgEmojiHappyVery" Path="happy_very.png"/>
-    <ext:ImageAsset x:Key="ImgEmojiHappy" Path="happy.png"/>
-    <ext:ImageAsset x:Key="ImgEmojiNeutral" Path="neutral.png"/>
-    <ext:ImageAsset x:Key="ImgEmojiCrying" Path="crying.png"/>
-    <ext:ImageAsset x:Key="ImgEmojiAngry" Path="angry.png"/>
+    <ext:ImageAsset x:Key="ImgCraft" Path="Png/craft.png"/>
+    <ext:ImageAsset x:Key="ImgCraft2" Path="Png/craft2.png"/>
+    <ext:ImageAsset x:Key="ImgMod" Path="Png/mod.png"/>
+    <ext:ImageAsset x:Key="ImgTag" Path="Png/tag.png"/>
+    <ext:ImageAsset x:Key="ImgTier" Path="Png/tier.png"/>
+    <ext:ImageAsset x:Key="ImgDust" Path="Png/dust.png"/>
 
-    <ext:ImageAsset x:Key="FlagEnglish" Path="flag/en.png"/>
-    <ext:ImageAsset x:Key="FlagKorean" Path="flag/ko.png"/>
-    <ext:ImageAsset x:Key="FlagFrench" Path="flag/fr.png"/>
-    <ext:ImageAsset x:Key="FlagSpanish" Path="flag/es.png"/>
-    <ext:ImageAsset x:Key="FlagGerman" Path="flag/de.png"/>
-    <ext:ImageAsset x:Key="FlagBrazilian" Path="flag/br.png"/>
-    <ext:ImageAsset x:Key="FlagRussian" Path="flag/ru.png"/>
-    <ext:ImageAsset x:Key="FlagThai" Path="flag/th.png"/>
-    <ext:ImageAsset x:Key="FlagTaiwanese" Path="flag/tw.png"/>
-    <ext:ImageAsset x:Key="FlagChinese" Path="flag/cn.png"/>
-    <ext:ImageAsset x:Key="FlagJapanese" Path="flag/jp.png"/>
+    <ext:ImageAsset x:Key="ImgStarViolet" Path="Png/star_violet.png"/>
+    <ext:ImageAsset x:Key="ImgStarGolden" Path="Png/star_golden.png"/>
+    <ext:ImageAsset x:Key="ImgStarSilver" Path="Png/star_silver.png"/>
+    <ext:ImageAsset x:Key="ImgStarBronze" Path="Png/star_bronze.png"/>
+    <ext:ImageAsset x:Key="ImgNinjaLogo" Path="Png/ninja-logo.png"/>
+    <ext:ImageAsset x:Key="ImgEmojiHappyVery" Path="Png/happy_very.png"/>
+    <ext:ImageAsset x:Key="ImgEmojiHappy" Path="Png/happy.png"/>
+    <ext:ImageAsset x:Key="ImgEmojiNeutral" Path="Png/neutral.png"/>
+    <ext:ImageAsset x:Key="ImgEmojiCrying" Path="Png/crying.png"/>
+    <ext:ImageAsset x:Key="ImgEmojiAngry" Path="Png/angry.png"/>
 
-    <ext:ImageAsset x:Key="Poe1" Path="poe1.png"/>
-    <ext:ImageAsset x:Key="Poe2" Path="poe2.png"/>
-    
-    <ext:ImageAsset x:Key="SocketPoe2Empty" Path="socket2_empty.png"/>
-    <ext:ImageAsset x:Key="SocketPoe2SoulCore" Path="socket2_soulcore.png"/>
-    <ext:ImageAsset x:Key="SocketPoe2Greater" Path="socket2_greater.png"/>
-    <ext:ImageAsset x:Key="SocketPoe2Idol" Path="socket2_idol.png"/>
-    <ext:ImageAsset x:Key="SocketPoe2Rune" Path="socket2_rune.png"/>
-    <ext:ImageAsset x:Key="SocketPoe2VividTalisman" Path="socket2_vividtalisman.png"/>
-    <ext:ImageAsset x:Key="SocketWhite" Path="socket_white.png"/>
-    <ext:ImageAsset x:Key="SocketRed" Path="socket_red.png"/>
-    <ext:ImageAsset x:Key="SocketGreen" Path="socket_green.png"/>
-    <ext:ImageAsset x:Key="SocketBlue" Path="socket_blue.png"/>
-    <ext:ImageAsset x:Key="SocketLinkH" Path="socket_link_h.png"/>
-    <ext:ImageAsset x:Key="SocketLinkV" Path="socket_link_v.png"/>
+    <ext:ImageAsset x:Key="FlagEnglish" Path="Png/flag/en.png"/>
+    <ext:ImageAsset x:Key="FlagKorean" Path="Png/flag/ko.png"/>
+    <ext:ImageAsset x:Key="FlagFrench" Path="Png/flag/fr.png"/>
+    <ext:ImageAsset x:Key="FlagSpanish" Path="Png/flag/es.png"/>
+    <ext:ImageAsset x:Key="FlagGerman" Path="Png/flag/de.png"/>
+    <ext:ImageAsset x:Key="FlagBrazilian" Path="Png/flag/br.png"/>
+    <ext:ImageAsset x:Key="FlagRussian" Path="Png/flag/ru.png"/>
+    <ext:ImageAsset x:Key="FlagThai" Path="Png/flag/th.png"/>
+    <ext:ImageAsset x:Key="FlagTaiwanese" Path="Png/flag/tw.png"/>
+    <ext:ImageAsset x:Key="FlagChinese" Path="Png/flag/cn.png"/>
+    <ext:ImageAsset x:Key="FlagJapanese" Path="Png/flag/jp.png"/>
+
+    <ext:ImageAsset x:Key="Poe1" Path="Png/poe1.png"/>
+    <ext:ImageAsset x:Key="Poe2" Path="Png/poe2.png"/>
+
+    <ext:ImageAsset x:Key="SocketPoe2Empty" Path="Png/socket2_empty.png"/>
+    <ext:ImageAsset x:Key="SocketPoe2SoulCore" Path="Png/socket2_soulcore.png"/>
+    <ext:ImageAsset x:Key="SocketPoe2Greater" Path="Png/socket2_greater.png"/>
+    <ext:ImageAsset x:Key="SocketPoe2Idol" Path="Png/socket2_idol.png"/>
+    <ext:ImageAsset x:Key="SocketPoe2Rune" Path="Png/socket2_rune.png"/>
+    <ext:ImageAsset x:Key="SocketPoe2VividTalisman" Path="Png/socket2_vividtalisman.png"/>
+    <ext:ImageAsset x:Key="SocketWhite" Path="Png/socket_white.png"/>
+    <ext:ImageAsset x:Key="SocketRed" Path="Png/socket_red.png"/>
+    <ext:ImageAsset x:Key="SocketGreen" Path="Png/socket_green.png"/>
+    <ext:ImageAsset x:Key="SocketBlue" Path="Png/socket_blue.png"/>
+    <ext:ImageAsset x:Key="SocketLinkH" Path="Png/socket_link_h.png"/>
+    <ext:ImageAsset x:Key="SocketLinkV" Path="Png/socket_link_v.png"/>
 </ResourceDictionary>
