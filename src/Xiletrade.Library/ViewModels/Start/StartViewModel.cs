@@ -53,7 +53,6 @@ public sealed partial class StartViewModel : ViewModelBase
 
     //member
     private ConfigData Config { get; set; }
-    private byte[] ConfigBackup { get; set; }
 
     public StartViewModel(DataManagerService dm, LocalizationService localization)
     {
@@ -61,8 +60,7 @@ public sealed partial class StartViewModel : ViewModelBase
         _localization = localization;
 
         viewScale = _dm.Config.Options.Scale;
-        ConfigBackup = _dm.LoadConfiguration(Strings.File.Config);
-        Config = _dm.Json.Deserialize<ConfigData>(ConfigBackup);
+        Config = _dm.Json.Deserialize<ConfigData>(_dm.Json.SerializeToUtf8<ConfigData>(_dm.Config));
 
         language = new()
         {
@@ -80,16 +78,13 @@ public sealed partial class StartViewModel : ViewModelBase
         };
         languageIndex = Config.Options.Language;
         gameIndex = Config.Options.GameVersion;
-
-        _localization.RefreshCurrentCulture(init: true);
     }
 
     [RelayCommand]
     private void CloseStart(object commandParameter)
     {
-        if (commandParameter is IViewBase view)
+        if (commandParameter is IViewBase view && UpdateConfig(completeWelcomeSetup: true))
         {
-            UpdateLanguage();
             view.Close();
         }
     }
@@ -102,10 +97,14 @@ public sealed partial class StartViewModel : ViewModelBase
         UpdateConfig();
     }
 
-    private void UpdateConfig()
+    private bool UpdateConfig(bool completeWelcomeSetup = false)
     {
         var configToSave = _dm.Json.SerializeToUtf8<ConfigData>(Config);
-        _dm.SaveConfiguration(configToSave);
+        if (!_dm.SaveConfiguration(configToSave, completeWelcomeSetup))
+        {
+            return false;
+        }
         _dm.TryInit();
+        return true;
     }
 }

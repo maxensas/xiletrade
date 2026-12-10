@@ -76,7 +76,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         int idxGatewayOld = Config.Options.Gateway;
         int timeoutOld = Config.Options.TimeoutTradeApi;
 
-        SaveConfigForm();
+        SaveConfigForm(completeWelcomeSetup: true);
         if (General.LanguageIndex != idxLangOld
             || General.GatewayIndex != idxGatewayOld)
         {
@@ -241,7 +241,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         InitShortcuts();
     }
 
-    internal void SaveConfigForm()
+    internal void SaveConfigForm(bool completeWelcomeSetup = false)
     {
         Config.Options.Language = General.LanguageIndex;
         Config.Options.Gateway = General.GatewayIndex;
@@ -333,7 +333,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         var configToSave = _dm.Json.SerializeToUtf8<ConfigData>(Config);
 
         _input.DisableHotkeys();
-        _dm.SaveConfiguration(configToSave); // parentWindow
+        _dm.SaveConfiguration(configToSave, completeWelcomeSetup);
         _input.EnableHotkeys();
         if (gameSwitch)
         {
