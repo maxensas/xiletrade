@@ -2858,8 +2858,14 @@ A second click to load or unload all values.</comment>
     <value>poedb へのリンクに失敗しました。</value>
     <comment>Failed to link to poedb.</comment>
   </data>
+  <data name="Main202_AddList" xml:space="preserve">
+    <value>リストに追加</value>
+  </data>
   <data name="Main203_Reset" xml:space="preserve">
     <value>リセット</value>
+  </data>
+  <data name="Main204_ShopTip" xml:space="preserve">
+    <value>項目をダブルクリックすると削除できます。</value>
   </data>
   <data name="Main205_CurrencySelection" xml:space="preserve">
     <value>通貨の選択</value>

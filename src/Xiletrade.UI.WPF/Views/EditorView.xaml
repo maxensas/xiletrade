@@ -56,7 +56,7 @@
             <Button Content="Save changes" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,85,0,0" Width="122" Height="26" FontSize="14" ToolTip="Save file changes : Parse.json" Command="{Binding SaveChangesCommand}"/>
             <Button Content="Undo" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,125,0,0" Width="122" Height="26" FontSize="14" ToolTip="Restore previous state" Command="{Binding InitVmCommand}"/>
             <TextBlock Text="Website filter :" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,80,0,0" FontFamily="Consolas" FontSize="14"/>
-            <TextBlock Text="{Binding Filterlocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,80,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
+            <TextBlock Text="{Binding FilterLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,80,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
             <TextBlock Text="Get item infos :  CTRL + ALT + C on an item in game and paste it on the notepad tab." Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,100,0,0" FontFamily="Consolas" FontSize="14"/>
             <TextBlock Text="Replace rule :    equals (full mod string) / contains (only part of string in mod)" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,120,0,0" FontFamily="Consolas" FontSize="14"/>
             <TextBlock Text="Note :            All records and entries are case sensitive !" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,140,0,0" FontFamily="Consolas" FontSize="14"/>
@@ -86,11 +86,6 @@
                         <TextBlock Text="Editing file :" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
                         <TextBlock Text="{Binding ParserLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,120,0,0" AutoGenerateColumns="False" ItemsSource="{Binding Parser}">
-                            <DataGrid.Resources>
-                                <Style TargetType="DataGridCellsPresenter">
-                                    <Setter Property="Height" Value="{Binding RowHeight}" />
-                                </Style>
-                            </DataGrid.Resources>
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40" FontFamily="Consolas"/>
                                 <DataGridTextColumn Header="Stats" Binding="{Binding Stat}" Width="80" FontFamily="Consolas"/>
@@ -132,17 +127,12 @@
                     </TabItem.Style>
                     <Grid>
                         <TextBlock Text="Editing file :" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
-                        <TextBlock Text="{Binding Configlocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
+                        <TextBlock Text="{Binding ConfigLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
                         <TextBlock Text="Only Stat field is used to catch mods." FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
 
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,80,0,0" AutoGenerateColumns="False" ItemsSource="{Binding DangerousMods}">
-                            <DataGrid.Resources>
-                                <Style TargetType="DataGridCellsPresenter">
-                                    <Setter Property="Height" Value="{Binding RowHeight}" />
-                                </Style>
-                            </DataGrid.Resources>
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Stat" Binding="{Binding ID}" Width="150" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="Stat" Binding="{Binding Id}" Width="150" FontFamily="Consolas"/>
                                 <DataGridTextColumn Header="Mod text" Binding="{Binding Text}" Width="750" FontFamily="Consolas"/>
                             </DataGrid.Columns>
                         </DataGrid>
@@ -166,17 +156,12 @@
                     </TabItem.Style>
                     <Grid>
                         <TextBlock Text="Editing file :" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
-                        <TextBlock Text="{Binding Configlocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
+                        <TextBlock Text="{Binding ConfigLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
                         <TextBlock Text="Only Stat field is used to catch mods." FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
 
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,80,0,0" AutoGenerateColumns="False" ItemsSource="{Binding RareMods}">
-                            <DataGrid.Resources>
-                                <Style TargetType="DataGridCellsPresenter">
-                                    <Setter Property="Height" Value="{Binding RowHeight}" />
-                                </Style>
-                            </DataGrid.Resources>
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Stat" Binding="{Binding ID}" Width="150" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="Stat" Binding="{Binding Id}" Width="150" FontFamily="Consolas"/>
                                 <DataGridTextColumn Header="Mod text" Binding="{Binding Text}" Width="750" FontFamily="Consolas"/>
                             </DataGrid.Columns>
                         </DataGrid>
@@ -201,11 +186,6 @@
                     <Grid>
                         <TextBlock Text="Coming soon" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,40,0,0" AutoGenerateColumns="False" ItemsSource="{Binding }">
-                            <DataGrid.Resources>
-                                <Style TargetType="DataGridCellsPresenter">
-                                    <Setter Property="Height" Value="{Binding RowHeight}" />
-                                </Style>
-                            </DataGrid.Resources>
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Name" Binding="{Binding }" Width="150" FontFamily="Consolas"/>
                                 <DataGridTextColumn Header="String value" Binding="{Binding }" Width="750" FontFamily="Consolas"/>
@@ -258,11 +238,6 @@
                         </TextBox>
                         <Button Content="Go" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="780,22,0,0" Width="122" Height="26" FontSize="14" ToolTip="Search for mods" Command="{Binding SearchFilterCommand}"/>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,70,0,0" AutoGenerateColumns="False" ItemsSource="{Binding Filter}">
-                            <DataGrid.Resources>
-                                <Style TargetType="DataGridCellsPresenter">
-                                    <Setter Property="Height" Value="{Binding RowHeight}" />
-                                </Style>
-                            </DataGrid.Resources>
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Width="50" Binding="{Binding Num}" FontFamily="Consolas"/>
                                 <DataGridTextColumn Header="Type" Width="80" Binding="{Binding Type}" FontFamily="Consolas"/>
@@ -291,11 +266,6 @@
                     <Grid>
                         <Button Content="Show duplicate filter mods" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="50,22,0,0" Width="255" Height="26" FontSize="14" ToolTip="Search for mods" Command="{Binding ShowDuplicatesCommand}"/>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,70,0,0" AutoGenerateColumns="False" ItemsSource="{Binding Duplicate}">
-                            <DataGrid.Resources>
-                                <Style TargetType="DataGridCellsPresenter">
-                                    <Setter Property="Height" Value="{Binding RowHeight}" />
-                                </Style>
-                            </DataGrid.Resources>
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Width="50" Binding="{Binding Num}" FontFamily="Consolas"/>
                                 <DataGridTextColumn Header="Type" Width="80" Binding="{Binding Type}" FontFamily="Consolas"/>
@@ -340,7 +310,7 @@
                         <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="POSSESID is a session cookie value from your browser when you log in to the GGG website which lets the site know who you are." Margin="20,300,0,0" />
                         <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="It is supposed to expire and be updated when GGG authentication server asks you to log in again. So you have to update it manually here when necessary." Margin="20,320,0,0" />
                         <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="Xiletrade does not intend to use an integrated browser to facilitate the process." Margin="20,340,0,0" />
-                        <Button Content="Test 0Auth request" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="900,75,0,0" Width="132" Height="26" FontSize="14" ToolTip="Test button" Command="{Binding TestCommand}" Visibility="Collapsed" d:Visibility="Visible"/>
+                        <Button Content="Test 0Auth request" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="900,75,0,0" Width="132" Height="26" FontSize="14" ToolTip="Test button" Visibility="Collapsed" d:Visibility="Visible"/>
                     </Grid>
                 </TabItem>
             </TabControl>

@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using System;
-using System.Diagnostics;
 using System.Globalization;
 using System.Reflection;
 using System.Runtime.InteropServices;
@@ -63,10 +62,6 @@ public partial class App : Application, IDisposable
             return;
         }
         _serviceProvider.GetRequiredService<IFileLoggerService>().Reset();
-
-        // Remove all trace listeners from the data binding (no more console display)
-        // TO Disable: [TaskBarIcon] non - blocking error 40 BindingExpression on launch
-        PresentationTraceSources.DataBindingSource.Listeners.Clear();
 
         // Subscribe to global exception handler
         Current.DispatcherUnhandledException += AppDispatcherUnhandledException;

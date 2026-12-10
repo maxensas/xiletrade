@@ -2331,8 +2331,14 @@ Um segundo clique para carregar ou descarregar todos os valores.</value>
   <data name="Main201_PoedbFail" xml:space="preserve">
     <value>Falha ao vincular ao poedb.</value>
   </data>
+  <data name="Main202_AddList" xml:space="preserve">
+    <value>Adicionar à lista</value>
+  </data>
   <data name="Main203_Reset" xml:space="preserve">
     <value>reiniciar</value>
+  </data>
+  <data name="Main204_ShopTip" xml:space="preserve">
+    <value>Clique duas vezes em uma entrada para removê-la.</value>
   </data>
   <data name="Main205_CurrencySelection" xml:space="preserve">
     <value>seleção de moeda</value>

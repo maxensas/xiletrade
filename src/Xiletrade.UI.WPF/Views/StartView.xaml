@@ -110,15 +110,7 @@
                                         </Style>
                                     </Image.Style>
                                 </Image>
-                                <TextBlock Margin="5,0,0,0" Text="{Binding Lang}" Cursor="" FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=ComboBox}}">
-                                    <TextBlock.Foreground>
-                                        <MultiBinding Converter="{StaticResource comboBoxForegroundConverter}">
-                                            <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
-                                            <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBox}" />
-                                            <Binding RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
-                                        </MultiBinding>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
+                                <TextBlock Margin="5,0,0,0" Text="{Binding Lang}" Cursor=""/>
                             </StackPanel>
                         </DataTemplate>
                     </ComboBox.ItemTemplate>

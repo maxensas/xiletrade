@@ -623,15 +623,7 @@
                                     <Path Width="12" Height="12" HorizontalAlignment="Center" VerticalAlignment="Center" Data="{StaticResource PresetListIcon}"
                                           Fill="{StaticResource PresetFileIconBrush}" Visibility="{Binding IsHeader, Converter={StaticResource bool2VisibilityConverter}}"/>
                                 </Grid>
-                                <TextBlock Margin="3,0,0,0" Text="{Binding Name}" Cursor="" FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=ComboBox}}">
-                                    <TextBlock.Foreground>
-                                        <MultiBinding Converter="{StaticResource comboBoxForegroundConverter}">
-                                            <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
-                                            <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBox}" />
-                                            <Binding RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
-                                        </MultiBinding>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
+                                <TextBlock Margin="3,0,0,0" Text="{Binding Name}" Cursor=""/>
                             </StackPanel>
                         </DataTemplate>
                     </ComboBox.ItemTemplate>

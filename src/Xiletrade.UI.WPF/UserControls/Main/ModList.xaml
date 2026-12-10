@@ -25,7 +25,7 @@
             <TextBlock Width="72" Text="" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" TextAlignment="Center" />
             <TextBlock Width="260" Text="" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" TextAlignment="Center" />
             <TextBlock Width="60" Text="" HorizontalAlignment="Left" Margin="0,0,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" TextAlignment="Center" />
-            <CheckBox Margin="0,1,0,0" Style="{StaticResource checkBoxStat}" IsChecked="{Binding ShowMinMax}" ToolTip="min / max" Command="{Binding Commands.ShowMinMaxModsCommand}" Visibility="Collapsed"/>
+            <CheckBox Margin="0,1,0,0" Style="{StaticResource checkBoxStat}" IsChecked="{Binding ShowMinMax}" ToolTip="min / max" Command="{Binding Form.ShowMinMaxModsCommand}" Visibility="Collapsed"/>
             <!--
             <ToggleButton Width="84" Margin="0,0,0,0" Content="{ext:Localization Main232_tbMinMax}" ToolTip="{ext:Localization Main233_tbMinMaxTip}" IsChecked="{Binding ShowMinMax}" Style="{StaticResource ToggleSwitchContentSmall}" Command="{Binding Commands.ShowMinMaxModsCommand}" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand">
                 <ToggleButton.LayoutTransform>
