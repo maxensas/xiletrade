@@ -8,7 +8,7 @@ layout: default
 <h2 class="keywords"><i>⚡ Set up behaviors on the fly.</i></h2>
 <h2 class="keywords"><i>🎮 Play smoother, trade quicker!</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [Watch overview](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [Watch overview](https://youtu.be/PLrvee7uTkw)<br>
 
 Very low CPU usage.  
 ***170 MB*** use on average, with no spikes.  

@@ -30,7 +30,7 @@ strings:
 <h2 class="keywords"><i>⚡ ตั้งค่าพฤติกรรมได้ทันที</i></h2>
 <h2 class="keywords"><i>🎮 เล่นได้ราบรื่นขึ้น เทรดได้เร็วขึ้น!</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [ดูภาพรวมอย่างรวดเร็ว](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [ดูภาพรวมอย่างรวดเร็ว](https://youtu.be/PLrvee7uTkw)<br>
 
 การใช้ CPU ต่ำมาก  
 ใช้ RAM เฉลี่ย 170 MB ไม่มีจุดพุ่งสูง  

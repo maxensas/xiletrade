@@ -19,7 +19,7 @@
 <img alt="Github latest release" src="https://img.shields.io/github/downloads/maxensas/xiletrade/latest/total.svg"/></a>
 </p> 
 
-https://github.com/user-attachments/assets/860692db-38f8-4a7e-ad52-31c8631e67cb  
+https://github.com/user-attachments/assets/f81db3ca-425c-4266-9ff7-ffe04dc6ba30  
 
 ---
 # Everyone can contribute

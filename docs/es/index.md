@@ -30,7 +30,7 @@ strings:
 <h2 class="keywords"><i>⚡ Configura comportamientos al vuelo.</i></h2>
 <h2 class="keywords"><i>🎮 Juega más suave, comercia más rápido!</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [Ver resumen rápido](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [Ver resumen rápido](https://youtu.be/PLrvee7uTkw)<br>
 
 Uso de CPU muy bajo.  
 170 MB de RAM de media, sin picos.  

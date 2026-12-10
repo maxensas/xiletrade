@@ -30,7 +30,7 @@ strings:
 <h2 class="keywords"><i>⚡ 즉시 행동 설정.</i></h2>
 <h2 class="keywords"><i>🎮 더 부드럽게 플레이하고, 더 빠르게 거래하세요!</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [개요 보기](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [개요 보기](https://youtu.be/PLrvee7uTkw)<br>
 
 매우 낮은 CPU 사용량.  
 평균 170 MB RAM 사용, 스파이크 없음.  

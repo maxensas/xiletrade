@@ -30,7 +30,7 @@ strings:
 <h2 class="keywords"><i>⚡ 即时设置行为。</i></h2>
 <h2 class="keywords"><i>🎮 玩得更顺畅，交易更快速！</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [观看快速概览](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [观看快速概览](https://youtu.be/PLrvee7uTkw)<br>
 
 极低的 CPU 使用率。  
 平均使用 170 MB 内存，无峰值。  
