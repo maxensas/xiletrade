@@ -741,6 +741,18 @@ POE 게임 창이 활성화된 경우에만 작동합니다.</value>
   <data name="Config202_helpProject" xml:space="preserve">
     <value>프로젝트</value>
   </data>
+  <data name="Config203_tabApp" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Config204_installedVersion" xml:space="preserve">
+    <value>설치된 버전</value>
+  </data>
+  <data name="Config205_latestVersion" xml:space="preserve">
+    <value>확인된 최신 버전</value>
+  </data>
+  <data name="Config206_versionNotChecked" xml:space="preserve">
+    <value>아직 확인하지 않음</value>
+  </data>
   <data name="General001_Anomalous" xml:space="preserve">
     <value>기묘한</value>
   </data>

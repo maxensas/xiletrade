@@ -89,6 +89,15 @@ public class ViewManager : IViewManager
     public void ShowConfigView()
     {
         CloseMainView();
+        if (_configView is Window { IsVisible: true } window)
+        {
+            if (window.WindowState == WindowState.Minimized)
+            {
+                window.WindowState = WindowState.Normal;
+            }
+            window.Activate();
+            return;
+        }
         _configView?.Close();
         _configView = ConfigView;
         _configView.Show();

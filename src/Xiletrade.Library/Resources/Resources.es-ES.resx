@@ -745,6 +745,18 @@ Pestaña General: marca «Dev» y luego Manager &gt; Authentication.</value>
   <data name="Config202_helpProject" xml:space="preserve">
     <value>El proyecto</value>
   </data>
+  <data name="Config203_tabApp" xml:space="preserve">
+    <value>Aplicación</value>
+  </data>
+  <data name="Config204_installedVersion" xml:space="preserve">
+    <value>Versión instalada</value>
+  </data>
+  <data name="Config205_latestVersion" xml:space="preserve">
+    <value>Última versión conocida</value>
+  </data>
+  <data name="Config206_versionNotChecked" xml:space="preserve">
+    <value>Aún sin comprobar</value>
+  </data>
   <data name="General001_Anomalous" xml:space="preserve">
     <value>anómala</value>
   </data>

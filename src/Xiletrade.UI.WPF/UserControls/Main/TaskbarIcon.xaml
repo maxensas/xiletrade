@@ -10,7 +10,7 @@
              mc:Ignorable="d" 
              d:DesignHeight="50" d:DesignWidth="50"
              d:DataContext="{d:DesignInstance Type=t:TaskBarViewModel}">
-    <tb:TaskbarIcon IconSource="{StaticResource AppIcon}" Visibility="Visible">
+    <tb:TaskbarIcon IconSource="{StaticResource AppIcon}" Visibility="Visible" DoubleClickCommand="{Binding OpenConfigCommand}">
         <tb:TaskbarIcon.ContextMenu>
             <!-- fix for hardcodet ContextMenu binding issue -->
             <ContextMenu Placement="Mouse" DataContext="{Binding Path=(tb:TaskbarIcon.ParentTaskbarIcon).DataContext, RelativeSource={RelativeSource Self}}" d:DataContext="{d:DesignInstance Type=t:TaskBarViewModel}">
@@ -20,16 +20,6 @@
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator Visibility="{Binding Authenticated, Converter={StaticResource inverseBool2VisibilityConverter}}" />
-                <MenuItem Header="{ext:Localization Main199_CheckUpdate}" Height="22" Command="{Binding CheckUpdateCommand}">
-                    <MenuItem.Icon>
-                        <Image Width="16" Height="16" Source="{StaticResource ImgUpdate}" />
-                    </MenuItem.Icon>
-                </MenuItem>
-                <MenuItem Header="{ext:Localization Main146_TrayAbout}" Height="22" Command="{Binding OpenAboutCommand}">
-                    <MenuItem.Icon>
-                        <Image Width="16" Height="16" Source="{StaticResource ImgInfo}" />
-                    </MenuItem.Icon>
-                </MenuItem>
                 <MenuItem Header="{ext:Localization Main147_TraySettings}" Height="22" Command="{Binding OpenConfigCommand}">
                     <MenuItem.Icon>
                         <Image Width="16" Height="16" Source="{StaticResource ImgSettings}" />
@@ -42,12 +32,5 @@
                 </MenuItem>
             </ContextMenu>
         </tb:TaskbarIcon.ContextMenu>
-        <tb:TaskbarIcon.TrayToolTip>
-            <Border Opacity="1" Background="{StaticResource DarkBackgroundBrush}" BorderBrush="{StaticResource ForegroundShadeBrush}" BorderThickness="2" CornerRadius="4">
-                <Grid>
-                    <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding NotifyName}" Margin="5,5,5,5" Foreground="White" FontSize="10" FontFamily="{StaticResource LithosProRegular}"/>
-                </Grid>
-            </Border>
-        </tb:TaskbarIcon.TrayToolTip>
     </tb:TaskbarIcon>
 </UserControl>

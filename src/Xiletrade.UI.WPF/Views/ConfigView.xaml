@@ -581,6 +581,40 @@
                             </Grid>
                         </DockPanel>
                     </TabItem>
+                    <TabItem x:Name="tabApp" Header="{ext:Localization Config203_tabApp}" Margin="0,1,0,-1">
+                        <StackPanel Margin="18,16,18,0">
+                            <Grid HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="{ext:Localization Config204_installedVersion}" Margin="0,0,20,8"/>
+                                <TextBlock Grid.Column="1" Text="{Binding AppUpdater.InstalledVersion, Mode=OneWay}"/>
+                                <TextBlock Grid.Row="1" Text="{ext:Localization Config205_latestVersion}" Margin="0,0,20,0"/>
+                                <Grid Grid.Row="1" Grid.Column="1">
+                                    <TextBlock Text="{Binding AppUpdater.LatestVersion, Mode=OneWay}"/>
+                                    <TextBlock Text="{ext:Localization Config206_versionNotChecked}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding AppUpdater.LatestVersion}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Grid>
+                            <Button Content="{ext:Localization Main199_CheckUpdate}" Command="{Binding CheckAppUpdateCommand}"
+                                    HorizontalAlignment="Left" Margin="0,16,0,0" MinHeight="27" Padding="12,0"/>
+                        </StackPanel>
+                    </TabItem>
                     <TabItem x:Name="tabHelp" Header="{ext:Localization Config008_tabHelp}" Margin="0,1,0,-1">
                         <!-- not focusable : a focused ScrollViewer handles the click, so the window could not be dragged from this tab -->
                         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">

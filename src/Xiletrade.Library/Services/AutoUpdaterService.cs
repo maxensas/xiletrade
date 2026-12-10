@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.Extensions.Logging;
 using System;
 using System.IO;
 using System.Reflection;
@@ -11,12 +12,21 @@ using Xiletrade.Library.Shared.Enum;
 
 namespace Xiletrade.Library.Services;
 
-public sealed class AutoUpdaterService : IAutoUpdaterService
+public sealed class AutoUpdaterService : ObservableObject, IAutoUpdaterService
 {
     private readonly ILogger<AutoUpdaterService> _logger;
     private readonly IViewManager _view;
     private readonly INotificationService _notifications;
     private readonly INetService _net;
+    private Version _latestVersion;
+
+    public Version InstalledVersion { get; } = Assembly.GetEntryAssembly()?.GetName().Version ?? new Version(1, 0);
+
+    public Version LatestVersion
+    {
+        get => _latestVersion;
+        private set => SetProperty(ref _latestVersion, value);
+    }
 
     public AutoUpdaterService(ILogger<AutoUpdaterService> logger, IViewManager view,
         INotificationService notifications, INetService net)
@@ -114,8 +124,8 @@ public sealed class AutoUpdaterService : IAutoUpdaterService
         var latestVersionStr = release.TagName.StartsWith('v') ? release.TagName[1..] : release.TagName;
         if (Version.TryParse(latestVersionStr, out var latestVersion))
         {
-            var currentVersion = Assembly.GetEntryAssembly().GetName().Version ?? new Version(1, 0);
-            if (latestVersion > currentVersion)
+            LatestVersion = latestVersion;
+            if (latestVersion > InstalledVersion)
             {
                 return release;
             }

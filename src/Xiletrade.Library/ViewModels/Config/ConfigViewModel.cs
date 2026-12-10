@@ -44,6 +44,8 @@ public sealed partial class ConfigViewModel : ViewModelBase
     [ObservableProperty]
     private AdditionalKeysViewModel additionalKeys;
 
+    public IAutoUpdaterService AppUpdater { get; }
+
     // members
     internal ConfigData Config { get; set; }
     internal byte[] ConfigBackup { get; set; }
@@ -51,7 +53,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
     public ConfigViewModel(IMessageAdapterService message, IViewManager view,
         IKeyboardAdapterService keyboard, DataManagerService dm,
         IDataUpdaterService updater, LocalizationService localization,
-        IInputService input, PoeNinjaService ninja, INetService net)
+        IInputService input, PoeNinjaService ninja, INetService net, IAutoUpdaterService appUpdater)
     {
         _message = message;
         _view = view;
@@ -62,12 +64,16 @@ public sealed partial class ConfigViewModel : ViewModelBase
         _input = input;
         _ninja = ninja;
         _net = net;
+        AppUpdater = appUpdater;
 
         ConfigBackup = _dm.LoadConfiguration(Strings.File.Config); //parentWindow
         Config = _dm.Json.Deserialize<ConfigData>(ConfigBackup);
 
         Initialize(true);
     }
+
+    [RelayCommand]
+    private Task CheckAppUpdate() => AppUpdater.CheckForUpdateAsync(manualCheck: true);
 
     [RelayCommand]
     private void SaveConfig(object commandParameter)
