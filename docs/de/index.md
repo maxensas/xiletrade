@@ -30,7 +30,7 @@ strings:
 <h2 class="keywords"><i>⚡ Verhalte dich flexibel nach Bedarf.</i></h2>
 <h2 class="keywords"><i>🎮 Spiele flüssiger, handle schneller!</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [Kurzübersicht ansehen](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [Kurzübersicht ansehen](https://youtu.be/PLrvee7uTkw)<br>
 
 Sehr geringe CPU-Auslastung.  
 Durchschnittlich 170 MB RAM-Nutzung, ohne Spitzen.  

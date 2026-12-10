@@ -27,6 +27,10 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     private readonly DataManagerService _dm;
     private readonly MainViewModel _vm;
     private readonly LiveSearchService _live;
+    private readonly FormViewModel _form;
+
+    // sections of the filters in their order : the ones with a filter used are listed first, in this order
+    private readonly FilterSectionViewModel[] _sectionOrder;
 
     private const string PRESET_EXTENSION = "json";
     private const string PRESET_FILE = "XiletradeSearchPresets.json";
@@ -146,6 +150,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
         IViewManager view, IMessageAdapterService message, LiveSearchService live)
     {
         _live = live;
+        _form = form;
         _vm = vm;
         _dm = dm;
         _view = view;
@@ -178,6 +183,8 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
         categoryIndex = 0;
 
         filterSections = GetFilterSections(isPoe2);
+        _sectionOrder = [.. filterSections];
+        UpdateFilterSections();
         statGroups.Add(NewStatGroup(StatGroup.And));
     }
 
@@ -217,10 +224,69 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     // criteria changed by the user after a search preset was loaded : it stays selected, "update preset" is enabled
     private void OnCriteriaChanged()
     {
+        UpdateFilterSections();
         if (!_isApplying)
         {
             CanUpdatePreset = _loadedPreset is not null;
         }
+    }
+
+    // sections with a filter used (value different from the default) colored and listed first,
+    // the others after : both in the order of the trade site
+    private void UpdateFilterSections()
+    {
+        if (_sectionOrder is null)
+        {
+            return;
+        }
+        foreach (var section in _sectionOrder)
+        {
+            section.IsActive = section.HasMinMax()
+                || section.ShowRarity && _form.Rarity.Index > 0
+                || section.ShowOptions && HasOption()
+                || section.ShowPrice && _form.BuyoutPriceIndex > 0;
+        }
+
+        var index = 0;
+        for (var pass = 0; pass < 2; pass++)
+        {
+            var active = pass is 0;
+            foreach (var section in _sectionOrder)
+            {
+                if (section.IsActive != active)
+                {
+                    continue;
+                }
+                var current = FilterSections.IndexOf(section);
+                if (current != index)
+                {
+                    FilterSections.Move(current, index);
+                }
+                index++;
+            }
+        }
+    }
+
+    // reset or selection of a preset : only the type filters displayed
+    private void CollapseFilterSections()
+    {
+        foreach (var section in _sectionOrder)
+        {
+            section.IsExpanded = section.ShowRarity;
+        }
+    }
+
+    // an option of the miscellaneous section (corrupted, identified...) is not "any"
+    private bool HasOption()
+    {
+        foreach (var option in _options)
+        {
+            if (option.GetIndex(_form) > 0)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     // entry of the list selected without being applied
@@ -299,6 +365,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
     // unidentified unique or search preset selected
     private void ApplyItem(SearchPresetItem item)
     {
+        CollapseFilterSections();
         if (Search is not null)
         {
             Search.SearchQuery = string.Empty;
@@ -345,6 +412,7 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
 
         PresetIndex = CategoryIndex = _vm.Form.Rarity.Index = 0;
         SetLoadedPreset(null);
+        CollapseFilterSections();
     }
 
     // min / max of the sections, options of the miscellaneous section and currencies of the buyout price

@@ -30,7 +30,7 @@ strings:
 <h2 class="keywords"><i>⚡ 即座に行動を設定</i></h2>
 <h2 class="keywords"><i>🎮 よりスムーズにプレイし、より速く取引！</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [簡単な概要を見る](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [簡単な概要を見る](https://youtu.be/PLrvee7uTkw)<br>
 
 非常に低い CPU 使用率。  
 平均 170 MB の RAM 使用、スパイクなし。  

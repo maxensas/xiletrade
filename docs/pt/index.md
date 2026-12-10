@@ -31,7 +31,7 @@ strings:
 <h2 class="keywords"><i>⚡ Configure comportamentos rapidamente.</i></h2>
 <h2 class="keywords"><i>🎮 Jogue mais suave, negocie mais rápido!</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [Visão geral](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [Visão geral](https://youtu.be/PLrvee7uTkw)<br>
 
 Uso de CPU muito baixo.  
 Uso médio de 170 MB de RAM, sem picos.  

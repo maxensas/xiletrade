@@ -19,7 +19,7 @@
 <img alt="Github latest release" src="https://img.shields.io/github/downloads/maxensas/xiletrade/latest/total.svg"/></a>
 </p> 
 
-https://github.com/user-attachments/assets/860692db-38f8-4a7e-ad52-31c8631e67cb  
+https://github.com/user-attachments/assets/f81db3ca-425c-4266-9ff7-ffe04dc6ba30  
 
 ---
 # Everyone can contribute
@@ -35,6 +35,8 @@ Please check if the **issue** has already been reported. If so, feel free to pro
 This is a **standalone desktop application** developed using latest Microsoft **.NET** SDK.
 
 If you want to share your ideas, you can contribute as a developer by following our [contributing guide](https://github.com/maxensas/xiletrade/blob/master/CONTRIBUTING.md).
+
+Xiletrade is homemade, lightweight and focused on the essentials, and its contributions are too: written and understood by humans :wink:
  
 | Project | License |
 |---------|---------|

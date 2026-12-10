@@ -4,6 +4,22 @@
 
 ---
 
+## 🛡️ AI guardrails
+
+AI tools (LLM, code assistants) are welcome as helpers, never as authors:
+- Any **vibe-coded** contribution is prohibited.
+- Respecting the **software architecture** is a must. Keep the control and commit only what you understand.
+- **Understanding will never be outsourced.**
+
+## 🧭 Project philosophy
+
+- **No or very few dependencies**, always under control, and we prioritize homemade.
+- **Performance**, in relation to software architecture, is the guiding principle.
+- The tool focuses on the **essentials**: maintenance comes before unnecessary features.
+- Xiletrade follows **its own vision**: we don't copy other tools, their features or their design.
+
+---
+
 ## 🧰 Prerequisites
 
 Before you begin, make sure you have:
@@ -151,7 +167,7 @@ Using **parsing** algorithm:
 Using **game archives** (json generator):
 - [LibGGPK3](https://github.com/aianlinb/LibGGPK3)
 
-**Stick to the goal:** make the application with a low level of dependency on third-party references but also avoid reinventing the wheel when implementing new ideas.
+**Stick to the goal:** no or very few dependencies, each one under control, homemade comes first (see [Project philosophy](#-project-philosophy)).
 
 ## 🛠️ New features
 

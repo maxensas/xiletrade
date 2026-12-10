@@ -34,7 +34,7 @@ strings:
 <h2 class="keywords"><i>⚡ Configure les comportements à la volée.</i></h2>
 <h2 class="keywords"><i>🎮 Joue plus facilement, échange plus vite !</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [Voir aperçu](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [Voir aperçu](https://youtu.be/PLrvee7uTkw)<br>
 
 Très faible utilisation du CPU.  
 170 Mo utilisés en moyenne, sans pics.  

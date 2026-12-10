@@ -30,7 +30,7 @@ strings:
 <h2 class="keywords"><i>⚡ 即時設置行為。</i></h2>
 <h2 class="keywords"><i>🎮 玩得更順暢，交易更快速！</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [觀看快速概覽](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [觀看快速概覽](https://youtu.be/PLrvee7uTkw)<br>
 
 極低的 CPU 使用率。  
 平均使用 170 MB 記憶體，無峰值。  

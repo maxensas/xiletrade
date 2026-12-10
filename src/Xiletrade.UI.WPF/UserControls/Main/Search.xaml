@@ -204,6 +204,14 @@
                 <Setter Property="FontFamily" Value="{StaticResource FontinSmallCaps}"/>
                 <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
             </Style>
+            <!-- label of a filter of the sections : colored when its value is not the default one (true in the tag) -->
+            <Style x:Key="FilterValueLabel" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource FilterLabel}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                        <Setter Property="Foreground" Value="{DynamicResource ThemeSecondForegroundBrush}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
             <Style x:Key="FilterComboStyle" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource {x:Type ComboBox}}">
                 <Setter Property="Focusable" Value="False"/>
                 <Setter Property="Width" Value="90"/>
@@ -674,7 +682,10 @@
                                         <ControlTemplate TargetType="{x:Type ToggleButton}">
                                             <Border Height="20" Background="Transparent" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="0,0,0,1">
                                                 <DockPanel>
-                                                    <Path x:Name="Arrow" DockPanel.Dock="Left" Margin="2,0,6,0" Data="M0,0 L4,4 L0,8 Z" Fill="{StaticResource GrayForegoundBrush}" VerticalAlignment="Center"/>
+                                                    <!-- width of the open arrow : the title does not move -->
+                                                    <Grid DockPanel.Dock="Left" Margin="2,0,6,0" Width="8">
+                                                        <Path x:Name="Arrow" Data="M0,0 L4,4 L0,8 Z" Fill="{StaticResource GrayForegoundBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Grid>
                                                     <TextBlock x:Name="Title" VerticalAlignment="Center" FontSize="12" FontFamily="{StaticResource FontinSmallCaps}"
                                                                Foreground="{StaticResource TitleForegroundBrush}" Text="{Binding Title}"/>
                                                 </DockPanel>
@@ -683,6 +694,11 @@
                                                 <Trigger Property="IsChecked" Value="True">
                                                     <Setter TargetName="Arrow" Property="Data" Value="M0,0 L8,0 L4,4 Z"/>
                                                 </Trigger>
+                                                <!-- a filter of the section is used : title and arrow in the color of the labels (the section is listed first) -->
+                                                <DataTrigger Binding="{Binding IsActive}" Value="True">
+                                                    <Setter TargetName="Title" Property="Foreground" Value="{StaticResource ForegroundTextBrush}"/>
+                                                    <Setter TargetName="Arrow" Property="Fill" Value="{StaticResource ForegroundTextBrush}"/>
+                                                </DataTrigger>
                                                 <Trigger Property="IsMouseOver" Value="True">
                                                     <Setter TargetName="Title" Property="Foreground" Value="{DynamicResource ThemeSecondForegroundBrush}"/>
                                                 </Trigger>
@@ -695,7 +711,7 @@
                                     <DockPanel Style="{StaticResource FilterRow}" DataContext="{Binding DataContext.Form, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                Visibility="{Binding DataContext.ShowRarity, RelativeSource={RelativeSource AncestorType=StackPanel, AncestorLevel=2}, Converter={StaticResource bool2VisibilityConverter}}">
                                         <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterRarityComboStyle}" ItemsSource="{Binding Rarity.ComboBox}" SelectedIndex="{Binding Rarity.Index}"/>
-                                        <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization Main083_lbRarity}"/>
+                                        <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding Rarity.Index, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization Main083_lbRarity}"/>
                                     </DockPanel>
                                     <!-- min / max : used as soon as one is set -->
                                     <ItemsControl ItemsSource="{Binding MinMax}">
@@ -704,7 +720,7 @@
                                                 <DockPanel Style="{StaticResource FilterRow}">
                                                     <TextBox DockPanel.Dock="Right" Margin="2,0,0,0" Width="40" Height="22" Style="{StaticResource tbStat}" Tag="{ext:Localization Main063_lbMax}" Text="{Binding Max, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                                                     <TextBox DockPanel.Dock="Right" Width="40" Height="22" Style="{StaticResource tbStat}" Tag="{ext:Localization Main061_lbMin}" Text="{Binding Min, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                                                    <TextBlock Style="{StaticResource FilterLabel}" Text="{Binding Text}" ToolTip="{Binding Text}"/>
+                                                    <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding HasValue}" Text="{Binding Text}" ToolTip="{Binding Text}"/>
                                                 </DockPanel>
                                             </DataTemplate>
                                         </ItemsControl.ItemTemplate>
@@ -770,54 +786,54 @@
                                                         <Image Source="{StaticResource ImgDivinePoe2}" Height="18" Stretch="Uniform"/>
                                                     </ComboBoxItem>
                                                 </ComboBox>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization Main087_lblPrice}" ToolTip="{ext:Localization Main260_BuyoutPrice}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding IsActive}" Text="{ext:Localization Main087_lblPrice}" ToolTip="{ext:Localization Main260_BuyoutPrice}"/>
                                     </DockPanel>
                                     <!-- options of the form (miscellaneous) -->
                                     <StackPanel DataContext="{Binding DataContext.Form, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                 Visibility="{Binding DataContext.ShowOptions, RelativeSource={RelativeSource AncestorType=StackPanel, AncestorLevel=2}, Converter={StaticResource bool2VisibilityConverter}}">
                                             <DockPanel Style="{StaticResource FilterRow}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Identified}" SelectedIndex="{Binding IdentifiedIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization Main244_Identified}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding IdentifiedIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization Main244_Identified}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Corruption}" SelectedIndex="{Binding CorruptedIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization Main080_lbCorrupted}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding CorruptedIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization Main080_lbCorrupted}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding DoubleCorruption}" SelectedIndex="{Binding DoubleCorruptedIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization Main254_twiceCorrupted}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding DoubleCorruptedIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization Main254_twiceCorrupted}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Mirrored}" SelectedIndex="{Binding MirroredIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization General109_Mirrored}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding MirroredIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization General109_Mirrored}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Fractured}" SelectedIndex="{Binding FracturedIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization General016_Fractured}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding FracturedIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization General016_Fractured}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}" Visibility="{Binding IsPoeTwo, Converter={StaticResource inverseBool2VisibilityConverter}}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Split}" SelectedIndex="{Binding SplitIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization General157_Split}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding SplitIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization General157_Split}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Crafted}" SelectedIndex="{Binding CraftedIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization General012_Crafted}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding CraftedIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization General012_Crafted}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Mutated}" SelectedIndex="{Binding MutatedIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization General176_ModifierVaalUnique}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding MutatedIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization General176_ModifierVaalUnique}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}" Visibility="{Binding IsPoeTwo, Converter={StaticResource bool2VisibilityConverter}}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Desecrated}" SelectedIndex="{Binding DesecratedIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization General158_Desecrated}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding DesecratedIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization General158_Desecrated}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}" Visibility="{Binding IsPoeTwo, Converter={StaticResource bool2VisibilityConverter}}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Veiled}" SelectedIndex="{Binding VeiledIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization Main258_Unrevealed}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding VeiledIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization Main258_Unrevealed}"/>
                                             </DockPanel>
                                             <DockPanel Style="{StaticResource FilterRow}" Visibility="{Binding IsPoeTwo, Converter={StaticResource bool2VisibilityConverter}}">
                                                 <ComboBox DockPanel.Dock="Right" Style="{StaticResource FilterComboStyle}" ItemsSource="{Binding Sanctified}" SelectedIndex="{Binding SanctifiedIndex}"/>
-                                                <TextBlock Style="{StaticResource FilterLabel}" Text="{ext:Localization General209_Sanctified}"/>
+                                                <TextBlock Style="{StaticResource FilterValueLabel}" Tag="{Binding SanctifiedIndex, Converter={StaticResource greaterThanZeroConverter}}" Text="{ext:Localization General209_Sanctified}"/>
                                             </DockPanel>
                                     </StackPanel>
                                 </StackPanel>
@@ -850,7 +866,10 @@
                                                 <ControlTemplate TargetType="{x:Type ToggleButton}">
                                                     <Border Background="Transparent" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="0,0,0,1">
                                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                                            <Path x:Name="Arrow" Margin="2,0,6,0" Data="M0,0 L4,4 L0,8 Z" Fill="{StaticResource GrayForegoundBrush}" VerticalAlignment="Center"/>
+                                                            <!-- width of the open arrow : the title does not move -->
+                                                            <Grid Margin="2,0,6,0" Width="8">
+                                                                <Path x:Name="Arrow" Data="M0,0 L4,4 L0,8 Z" Fill="{StaticResource GrayForegoundBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                            </Grid>
                                                             <TextBlock x:Name="Title" FontSize="13" FontFamily="{StaticResource FontinSmallCaps}" Foreground="{StaticResource TitleForegroundBrush}" Text="{Binding Title}"/>
                                                             <TextBlock Margin="4,0,0,0" FontSize="12" Foreground="{StaticResource GrayForegoundBrush}" Text="(?)" Cursor="Help"
                                                                        ToolTip="{ext:Localization Main270_StatGroupCountTip}" Visibility="{Binding IsCount, Converter={StaticResource bool2VisibilityConverter}}"/>

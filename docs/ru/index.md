@@ -30,7 +30,7 @@ strings:
 <h2 class="keywords"><i>⚡ Настраивайте поведение на лету.</i></h2>
 <h2 class="keywords"><i>🎮 Играйте плавнее, торгуйте быстрее!</i></h2>
 
-#### {% include youtube.svg %} &nbsp; [Посмотрите краткий обзор](https://youtu.be/NygCZvZyUX0)<br>
+#### {% include youtube.svg %} &nbsp; [Посмотрите краткий обзор](https://youtu.be/PLrvee7uTkw)<br>
 
 Очень низкая загрузка CPU.  
 В среднем 170 МБ ОЗУ, без пиков.  

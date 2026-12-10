@@ -30,6 +30,10 @@ public sealed partial class FilterSectionViewModel : ViewModelBase
     [ObservableProperty]
     private bool isExpanded;
 
+    /// <summary>A filter of the section is used (value different from the default) : the section is colored and listed first.</summary>
+    [ObservableProperty]
+    private bool isActive;
+
     internal FilterSectionViewModel(string title, IEnumerable<MinMaxViewModel> minMax,
         bool isExpanded = false, bool showRarity = false, bool showOptions = false, MinMaxViewModel price = null)
     {
@@ -42,5 +46,18 @@ public sealed partial class FilterSectionViewModel : ViewModelBase
         {
             MinMax.Add(vm);
         }
+    }
+
+    // a min / max of the section (buyout price included) is set
+    internal bool HasMinMax()
+    {
+        foreach (var vm in MinMax)
+        {
+            if (vm.HasValue)
+            {
+                return true;
+            }
+        }
+        return Price is not null && Price.HasValue;
     }
 }
