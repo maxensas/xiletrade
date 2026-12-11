@@ -81,7 +81,7 @@
         <!-- header of the results : the time instead of the age -->
         <StackPanel Grid.Row="1" Margin="0,6,0,5" Orientation="Horizontal" Height="15">
             <TextBlock Text="{ext:Localization Main087_lblPrice}" HorizontalAlignment="Left" Margin="30,1,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" Foreground="{StaticResource ForegroundBrush}" Width="79"/>
-            <TextBlock Text="iLvl" HorizontalAlignment="Left" Margin="0,1,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" Foreground="{StaticResource ForegroundBrush}" Width="40"/>
+            <TextBlock Text="{ext:Localization Main065_tbiLevel}" HorizontalAlignment="Left" Margin="0,1,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" Foreground="{StaticResource ForegroundBrush}" Width="40"/>
             <TextBlock Text="{ext:Localization Main066_tbQuality}" HorizontalAlignment="Left" Margin="0,1,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" Foreground="{StaticResource ForegroundBrush}" Width="70"/>
             <TextBlock Text="{ext:Localization Main319_LiveTime}" HorizontalAlignment="Left" Margin="0,1,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" Foreground="{StaticResource ForegroundBrush}" Width="93" TextAlignment="Left"/>
             <TextBlock Text="{ext:Localization Main089_lblSellers}" HorizontalAlignment="Left" Margin="0,1,0,0" VerticalAlignment="Top" FontSize="10" Style="{StaticResource TextBlockTitle}" Foreground="{StaticResource ForegroundBrush}" Width="125"/>
@@ -196,7 +196,7 @@
                                     </TextBlock>
                                 </TextBlock.ToolTip>
                             </TextBlock>
-                            <Image Margin="6,0,0,0" Source="{Binding Currency, Converter={StaticResource imageSourceConverter}}" d:Source="{StaticResource ImgDivine}" Width="16" Height="16" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" d:Visibility="Visible" Visibility="{Binding Source={RelativeSource Self}, Path=Source, Converter={StaticResource null2CollapseConverter}}"/>
+                            <Image Margin="6,0,0,0" Source="{Binding Currency, Converter={StaticResource imageSourceConverter}}" d:Source="{StaticResource ImgDivine}" Width="16" Height="16" Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center" d:Visibility="Visible" Visibility="{Binding Source, RelativeSource={RelativeSource Self}, Converter={StaticResource null2CollapseConverter}}"/>
                             <Button Grid.Column="2" Height="13" Width="15" Command="{Binding DataContext.TravelToHideoutCommand, RelativeSource={RelativeSource AncestorType=ListBox}}" CommandParameter="{Binding}" ToolTip="{ext:Localization Main310_TravelToHideout}" Cursor="Hand">
                                 <Viewbox Width="10" Height="10" Cursor="">
                                     <Path Style="{StaticResource HouseIcon}" Stretch="Uniform"/>

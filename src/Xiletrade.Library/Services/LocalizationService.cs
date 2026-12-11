@@ -19,6 +19,10 @@ public partial class LocalizationService : ObservableObject
     {
         _dm = dm;
         _rm = Resources.Resources.ResourceManager;
+        if (dm?.Config?.Options is not null)
+        {
+            RefreshCurrentCulture();
+        }
 
 #if DEBUG
         logger?.LogInformation("Service launched");
@@ -32,17 +36,8 @@ public partial class LocalizationService : ObservableObject
 
     public string this[string key] => _rm.GetString(key, CurrentCulture) ?? $"!{key}!";
 
-    internal void RefreshCurrentCulture(int culture = -1, bool init = false)
+    internal void RefreshCurrentCulture(int culture = -1)
     {
-        if (init)
-        {
-            var installed = CultureInfo.InstalledUICulture;
-            CultureInfo.CurrentCulture = installed;
-            CultureInfo.CurrentUICulture = installed;
-            CurrentCulture = installed;
-            return;
-        }
-        
         var indexCulture = culture < 0 ? _dm.Config.Options.Language : culture;
         var cultureRefresh = CultureInfo.CreateSpecificCulture(Strings.Culture[indexCulture]);
         CultureInfo.CurrentCulture = cultureRefresh;

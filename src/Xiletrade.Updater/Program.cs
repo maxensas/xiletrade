@@ -24,6 +24,7 @@ namespace Xiletrade.Updater
             {
                 return;
             }
+            Localization.UpdaterLocalization.Initialize(Directory.GetCurrentDirectory());
             BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
         }
 

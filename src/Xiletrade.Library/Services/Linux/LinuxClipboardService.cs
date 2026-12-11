@@ -38,8 +38,7 @@ public sealed class LinuxClipboardService : IClipboardService
 
         if (_clipboard.MissingToolHint is { } missingTool)
         {
-            _message.Show($"The clipboard cannot be used : the '{missingTool}' package is not installed.\n"
-                + "Install it with your package manager (for instance : sudo apt install " + missingTool + ").",
+            _message.Show(string.Format(Resources.Resources.Ui017_ClipboardToolMissing, missingTool),
                 "Xiletrade", MessageStatus.Warning);
         }
     }

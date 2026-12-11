@@ -146,20 +146,20 @@ internal sealed record ModDescription
         {
             IsEnhance = Kind.StartWith(Resources.Resources.General203_Enhancement);
             IsCorruptionEnhance = Kind.StartWith(Resources.Resources.General199_CorruptionEnhance);
-            IsPrefixDesecrated = Kind.StartWith(Resources.Resources.General169_ModifierDesecratedPrefix);
-            IsSuffixDesecrated = Kind.StartWith(Resources.Resources.General168_ModifierDesecratedSuffix);
+            IsPrefixDesecrated = Kind.StartWithAny(Resources.Resources.General169_ModifierDesecratedPrefix);
+            IsSuffixDesecrated = Kind.StartWithAny(Resources.Resources.General168_ModifierDesecratedSuffix);
             IsAffixUniqueVaal = Kind.StartWith(Resources.Resources.General176_ModifierVaalUnique);
-            IsPrefixCraft = Kind.StartWith(Resources.Resources.General204_CraftedPrefixModifier);
-            IsSuffixCraft = Kind.StartWith(Resources.Resources.General205_CraftedSuffixModifier);
+            IsPrefixCraft = Kind.StartWithAny(Resources.Resources.General204_CraftedPrefixModifier);
+            IsSuffixCraft = Kind.StartWithAny(Resources.Resources.General205_CraftedSuffixModifier);
         }
         else
         {
             IsImplicitCorruption = Kind.StartWith(Resources.Resources.General074_ModifierCorrupt);
             IsImplicitEater = Kind.StartWith(Resources.Resources.General170_ModifierEaterImplicit);
             IsImplicitExarch = Kind.StartWith(Resources.Resources.General171_ModifierExarchImplicit);
-            IsImplicitVestigial = Kind.StartWith(Resources.Resources.General214_VestigialImplicitModifier);
-            IsPrefixCraft = Kind.StartWith(Resources.Resources.General076_ModifierPrefixCraft);
-            IsSuffixCraft = Kind.StartWith(Resources.Resources.General078_ModifierSuffixCraft);
+            IsImplicitVestigial = Kind.StartWithAny(Resources.Resources.General214_VestigialImplicitModifier);
+            IsPrefixCraft = Kind.StartWithAny(Resources.Resources.General076_ModifierPrefixCraft);
+            IsSuffixCraft = Kind.StartWithAny(Resources.Resources.General078_ModifierSuffixCraft);
             IsAffixUniqueFoulborn = Kind.StartWith(Resources.Resources.General175_ModifierFoulbornUnique);
         }
 

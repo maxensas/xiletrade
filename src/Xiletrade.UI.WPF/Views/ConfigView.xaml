@@ -12,7 +12,7 @@
         d:DataContext="{d:DesignInstance Type=t:ConfigViewModel}"
         WindowStartupLocation="CenterScreen" FontFamily="Malgun Gothic" FontSize="12" 
         mc:Ignorable="d" ResizeMode="NoResize" SizeToContent="WidthAndHeight" WindowStyle="None" 
-        Title="Configuration" Foreground="{StaticResource ForegroundBrush}"
+        Title="{ext:Localization Config001_lbSettings}" Foreground="{StaticResource ForegroundBrush}"
         AllowsTransparency="True" Background="Transparent" Opacity="1" RenderTransformOrigin="0.5,0.5">
     <view:ViewBase.RenderTransform>
         <TransformGroup>
@@ -42,14 +42,14 @@
         </Style>
     </view:ViewBase.Style>
 
-    <Border Height="534" Width="624" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="1">
+    <Border Height="534" Width="760" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="1">
         <Border.LayoutTransform>
             <TransformGroup>
                 <ScaleTransform ScaleX="{Binding ViewScale}" ScaleY="{Binding ViewScale}"/>
             </TransformGroup>
         </Border.LayoutTransform>
         <Grid Margin="2,2,2,2">
-            <Button x:Name="btnExit" HorizontalAlignment="Right" Margin="0,-3,-3,0" VerticalAlignment="Top" Width="34" Height="28" Background="#FF333333" Command="{Binding CloseConfigCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}">
+            <Button x:Name="btnExit" HorizontalAlignment="Right" Margin="0,-3,-3,0" VerticalAlignment="Top" Width="34" Height="28" Command="{Binding CloseConfigCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}">
                 <Button.Style>
                     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
                         <Style.Triggers>
@@ -63,7 +63,7 @@
                             <EventTrigger RoutedEvent="MouseLeave">
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <ColorAnimation Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)" To="{StaticResource DarkBackgroundColor}" Duration="0:0:0.5"/>
+                                        <ColorAnimation Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)" To="{StaticResource WindowBackgroundColor}" Duration="0:0:0.5"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </EventTrigger>
@@ -86,14 +86,23 @@
                     </Grid>
                 </Button.Content>
             </Button>
-            <TextBlock Text="{ext:Localization Config001_lbSettings}" Foreground="{StaticResource ForegroundBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0" VerticalAlignment="Top"/>
+            <TextBlock Text="{ext:Localization Config001_lbSettings}" Foreground="{StaticResource ForegroundBrush}"
+                       FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0" VerticalAlignment="Top"/>
             <Grid Margin="0,30,0,0" HorizontalAlignment="Center" VerticalAlignment="Top">
-                <TabControl Width="590" Height="440" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <TabControl Width="740" Height="490" HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <TabControl.ItemContainerStyle>
+                        <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
+                            <Setter Property="Padding" Value="1,1,1,1"/>
+                        </Style>
+                    </TabControl.ItemContainerStyle>
                     <TabItem x:Name="tabGeneral" Header="{ext:Localization Config005_tabGeneral}" Margin="0,1,0,-1" d:IsSelected="True" Tag="BlueForeground">
                         <Grid Cursor="">
                             <!--<Label Visibility="Collapsed" x:Name="lbPref" Content="{ext:Localization Config009_lbPref}" BorderThickness="0" Height="27" Margin="5,8,463,335" FontWeight="Bold"/>-->
-                            <TextBlock Margin="10,72,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Config011_lbLeague}" ToolTip="{ext:Localization Config049_lbLeagueTip}" Style="{StaticResource TextBlockTitle}"/>
-                            <ComboBox ToolTip="{ext:Localization Config159_cbGameConfigTip}" Margin="15,95,0,0" Width="32" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" HorizontalContentAlignment="Left" d:SelectedIndex="0" SelectedIndex="{Binding General.GameIndex}">
+                            <TextBlock Margin="10,72,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                       Text="{ext:Localization Config011_lbLeague}" ToolTip="{ext:Localization Config049_lbLeagueTip}" Style="{StaticResource TextBlockTitle}"/>
+                            <ComboBox ToolTip="{ext:Localization Config159_cbGameConfigTip}" Margin="15,95,0,0"
+                                      Width="32" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" HorizontalContentAlignment="Left"
+                                      d:SelectedIndex="0" SelectedIndex="{Binding General.GameIndex}">
                                 <ComboBoxItem>
                                     <Image Height="22" Width="22" Source="{StaticResource Poe1}"/>
                                 </ComboBoxItem>
@@ -104,21 +113,28 @@
 
                             <ComboBox Margin="56,95,0,0" Height="26" Width="140" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Center" ToolTip="{ext:Localization Config049_lbLeagueTip}" ItemsSource="{Binding General.League}" SelectedIndex="{Binding General.LeagueIndex}" Cursor="Hand"/>
 
-                            <Button Content="Manager" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="347,1,0,0" Width="61" ToolTip="Open resources manager window" Command="{Binding OpenEditorCommand}" Visibility="{Binding General.DevMode, Converter={StaticResource bool2VisibilityConverter}}" Panel.ZIndex="1"/>
-                            <Button d:Content="All" Content="All" IsEnabled="{Binding General.BtnUpdateEnable}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="412,1,0,0" Width="30" ToolTip="Update all filters" Command="{Binding UpdateFiltersCommand}" Visibility="{Binding General.DevMode, Converter={StaticResource bool2VisibilityConverter}}" CommandParameter="all" Panel.ZIndex="1"/>
-                            <Button x:Name="btnUpdate" IsEnabled="{Binding General.BtnUpdateEnable}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="446,1,0,0" Width="90" ToolTip="{ext:Localization Config048_btnUpdateTip}" Command="{Binding UpdateFiltersCommand}" Panel.ZIndex="1">
-                                <Button.Style>
-                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
-                                        <Setter Property="Content" Value="{ext:Localization Config010_btnUpdate}"/>
-                                        <Style.Triggers>
-                                            <Trigger Property="IsEnabled" Value="False">
-                                                <Setter Property="Content" Value="Loading ..."/>
-                                            </Trigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
-                            <DockPanel Margin="0,2,0,0" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="Developer mode : can price check without launching POE instance.">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,196,0" Panel.ZIndex="1">
+                                <Button Content="{ext:Localization Config207_Manager}" MinWidth="61" Margin="0,0,4,0"
+                                        ToolTip="{ext:Localization Config208_ManagerTip}" Command="{Binding OpenEditorCommand}"
+                                        Visibility="{Binding General.DevMode, Converter={StaticResource bool2VisibilityConverter}}"/>
+                                <Button Content="{ext:Localization Main082_lbCheckAll}" MinWidth="30" Margin="0,0,4,0"
+                                        ToolTip="{ext:Localization Config209_UpdateAllTip}" Command="{Binding UpdateFiltersCommand}" CommandParameter="all"
+                                        IsEnabled="{Binding General.BtnUpdateEnable}" Visibility="{Binding General.DevMode, Converter={StaticResource bool2VisibilityConverter}}"/>
+                                <Button MinWidth="90" ToolTip="{ext:Localization Config048_btnUpdateTip}"
+                                        Command="{Binding UpdateFiltersCommand}" IsEnabled="{Binding General.BtnUpdateEnable}">
+                                    <Button.Style>
+                                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                                            <Setter Property="Content" Value="{ext:Localization Config010_btnUpdate}"/>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter Property="Content" Value="Loading ..."/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </StackPanel>
+                            <DockPanel Margin="0,2,0,0" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="{ext:Localization Config210_DeveloperModeTip}">
                                 <TextBlock Margin="0,-1,2,0" Text="{ext:Localization Config023_tbDev}" Foreground="{StaticResource DisabledForegroundBrush}"/>
                                 <CheckBox RenderTransformOrigin="0.357,1.269" IsChecked="{Binding General.DevMode}"/>
                             </DockPanel>
@@ -175,7 +191,7 @@
                                 </ComboBox.ItemTemplate>
                             </ComboBox>
 
-                            <ComboBox Margin="144,37,0,0" Height="26" Width="52" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Center" ToolTip="Optional : Select the trading gateway after selecting the language." ItemsSource="{Binding General.Gateway}" SelectedIndex="{Binding General.GatewayIndex}"/>
+                            <ComboBox Margin="144,37,0,0" Height="26" Width="52" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Center" ToolTip="{ext:Localization Config211_GatewayTip}" ItemsSource="{Binding General.Gateway}" SelectedIndex="{Binding General.GatewayIndex}"/>
 
                             <Border BorderBrush="#FF333333" BorderThickness="1" HorizontalAlignment="Left" Height="1" Margin="-4,106,-4,0" VerticalAlignment="Top" Width="588" RenderTransformOrigin="0.5,0.5" Visibility="Hidden" />
 
@@ -315,7 +331,7 @@
                             <!--<Label Visibility="Collapsed" x:Name="lbTip" Content="{ext:Localization Config047_lbTip}" BorderThickness="0" Height="27" Margin="-3,347,18,-4" FontStyle="Italic" Foreground="#FFC8C8C8" />-->
                         </Grid>
                     </TabItem>
-                    <TabItem x:Name="tabSelection" Header="Selection behaviors" Margin="0,1,0,-1" Visibility="Collapsed">
+                    <TabItem x:Name="tabSelection" Header="{ext:Localization Config212_SelectionBehaviors}" Margin="0,1,0,-1" Visibility="Collapsed">
                         <!-- TO DO -->
                     </TabItem>
                     <TabItem x:Name="tabCommon" Header="{ext:Localization Config006_tabCommon}" Margin="0,1,0,-1">
@@ -428,20 +444,20 @@
                             <ComboBox x:Name="comboChat3" Height="22" Margin="138,189,0,0" Width="80" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Left" VerticalContentAlignment="Center" ItemsSource="{Binding AdditionalKeys.ChatCommandThird.List}" SelectedIndex="{Binding AdditionalKeys.ChatCommandThird.ListIndex}" IsEnabled="{Binding AdditionalKeys.ChatCommandThird.IsEnable}" Style="{StaticResource cbConfig}"/>
                             <TextBlock Text="{ext:Localization Config111_lbAction}" HorizontalAlignment="Left" Margin="10,228,0,0" VerticalAlignment="Top" Style="{StaticResource TextBlockTitle}" />
                             <ContentControl HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,247,0,0" DataContext="{Binding AdditionalKeys.InviteLast}">
-                                <!-- Content="Invite" ToolTip="{ext:Localization Config129_lbWhisperInviteTip}" -->
+                                <!-- Content="{ext:Localization Config213_Invite}" ToolTip="{ext:Localization Config129_lbWhisperInviteTip}" -->
                                 <uc:Shortcut/>
                             </ContentControl>
                             <ContentControl HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,277,0,0" DataContext="{Binding AdditionalKeys.TradeLast}">
-                                <!-- Content="Trade" ToolTip="{ext:Localization Config130_lbWhisperTradeTip}" -->
+                                <!-- Content="{ext:Localization Config214_Trade}" ToolTip="{ext:Localization Config130_lbWhisperTradeTip}" -->
                                 <uc:Shortcut/>
                             </ContentControl>
                             <ContentControl HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,307,0,0" DataContext="{Binding AdditionalKeys.ReplyLast}">
-                                <!-- Content="Reply : " ToolTip="{ext:Localization Config132_lbWhisperReplyTip}" -->
-                                <uc:Shortcut/>
+                                <!-- Content="{ext:Localization Config215_Reply}" ToolTip="{ext:Localization Config132_lbWhisperReplyTip}" -->
+                                <uc:Shortcut Tag="Compact"/>
                             </ContentControl>
-                            <TextBox x:Name="tbReplyLastVal" HorizontalAlignment="Left" Height="22" Margin="181,309,0,0" Text="{Binding AdditionalKeys.ReplyLast.Val}" IsEnabled="{Binding AdditionalKeys.ReplyLast.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="116" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
+                            <TextBox x:Name="tbReplyLastVal" HorizontalAlignment="Left" Height="22" Margin="215,309,0,0" Text="{Binding AdditionalKeys.ReplyLast.Val}" IsEnabled="{Binding AdditionalKeys.ReplyLast.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="82" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
                             <ContentControl HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,337,0,0" DataContext="{Binding AdditionalKeys.WhoisLast}">
-                                <!-- Content="Whois" ToolTip="{ext:Localization Config131_lbWhisperWhoisTip}" -->
+                                <!-- Content="{ext:Localization Config216_Whois}" ToolTip="{ext:Localization Config131_lbWhisperWhoisTip}" -->
                                 <uc:Shortcut/>
                             </ContentControl>
 
@@ -473,20 +489,20 @@
                             <TextBox x:Name="tbDndValue" HorizontalAlignment="Left" Height="22" Margin="329,215,0,0" Text="{Binding AdditionalKeys.SetDnd.Val}" IsEnabled="{Binding AdditionalKeys.SetDnd.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="243" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
                             <TextBlock Text="{ext:Localization Config117_lbActionGroup}" HorizontalAlignment="Left" Margin="313,258,0,0" VerticalAlignment="Top" Style="{StaticResource TextBlockTitle}"/>
                             <ContentControl HorizontalAlignment="Left" VerticalAlignment="Top" Margin="303,277,0,0" DataContext="{Binding AdditionalKeys.PartyInvite}">
-                                <!-- Content="Invite" ToolTip="{ext:Localization Config133_lbGroupInviteTip}" -->
-                                <uc:Shortcut/>
+                                <!-- Content="{ext:Localization Config213_Invite}" ToolTip="{ext:Localization Config133_lbGroupInviteTip}" -->
+                                <uc:Shortcut Tag="Compact"/>
                             </ContentControl>
-                            <TextBox x:Name="tbInvite2" HorizontalAlignment="Left" Height="22" Margin="481,279,0,0" Text="{Binding AdditionalKeys.PartyInvite.Val}" IsEnabled="{Binding AdditionalKeys.PartyInvite.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="91" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
+                            <TextBox x:Name="tbInvite2" HorizontalAlignment="Left" Height="22" Margin="515,279,0,0" Text="{Binding AdditionalKeys.PartyInvite.Val}" IsEnabled="{Binding AdditionalKeys.PartyInvite.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="57" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
                             <ContentControl HorizontalAlignment="Left" VerticalAlignment="Top" Margin="303,307,0,0" DataContext="{Binding AdditionalKeys.PartyKick}">
-                                <!-- Content="Kick" ToolTip="{ext:Localization Config134_lbGroupKickTip}" -->
-                                <uc:Shortcut/>
+                                <!-- Content="{ext:Localization Config217_Kick}" ToolTip="{ext:Localization Config134_lbGroupKickTip}" -->
+                                <uc:Shortcut Tag="Compact"/>
                             </ContentControl>
-                            <TextBox x:Name="tbKick2" HorizontalAlignment="Left" Height="22" Margin="481,309,0,0" Text="{Binding AdditionalKeys.PartyKick.Val}" IsEnabled="{Binding AdditionalKeys.PartyKick.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="91" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
+                            <TextBox x:Name="tbKick2" HorizontalAlignment="Left" Height="22" Margin="515,309,0,0" Text="{Binding AdditionalKeys.PartyKick.Val}" IsEnabled="{Binding AdditionalKeys.PartyKick.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="57" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
                             <ContentControl HorizontalAlignment="Left" VerticalAlignment="Top" Margin="303,337,0,0" DataContext="{Binding AdditionalKeys.PartyLeave}">
-                                <!-- Content="Leave" ToolTip="{ext:Localization Config135_lbGroupLeaveTip}" -->
-                                <uc:Shortcut/>
+                                <!-- Content="{ext:Localization Config218_Leave}" ToolTip="{ext:Localization Config135_lbGroupLeaveTip}" -->
+                                <uc:Shortcut Tag="Compact"/>
                             </ContentControl>
-                            <TextBox x:Name="tbLeave2" HorizontalAlignment="Left" Height="22" Margin="481,339,0,0" Text="{Binding AdditionalKeys.PartyLeave.Val}" IsEnabled="{Binding AdditionalKeys.PartyLeave.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="91" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
+                            <TextBox x:Name="tbLeave2" HorizontalAlignment="Left" Height="22" Margin="515,339,0,0" Text="{Binding AdditionalKeys.PartyLeave.Val}" IsEnabled="{Binding AdditionalKeys.PartyLeave.IsEnable}" Style="{StaticResource tbConfig}" VerticalAlignment="Top" Width="57" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Left"/>
                         </Grid>
                     </TabItem>
                     <TabItem x:Name="tabExtension" Header="{ext:Localization Config182_tabExtension}" Margin="0,1,0,-1">
@@ -581,6 +597,40 @@
                             </Grid>
                         </DockPanel>
                     </TabItem>
+                    <TabItem x:Name="tabApp" Header="{ext:Localization Config203_tabApp}" Margin="0,1,0,-1">
+                        <StackPanel Margin="18,16,18,0">
+                            <Grid HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Text="{ext:Localization Config204_installedVersion}" Margin="0,0,20,8"/>
+                                <TextBlock Grid.Column="1" Text="{Binding AppUpdater.InstalledVersion, Mode=OneWay}"/>
+                                <TextBlock Grid.Row="1" Text="{ext:Localization Config205_latestVersion}" Margin="0,0,20,0"/>
+                                <Grid Grid.Row="1" Grid.Column="1">
+                                    <TextBlock Text="{Binding AppUpdater.LatestVersion, Mode=OneWay}"/>
+                                    <TextBlock Text="{ext:Localization Config206_versionNotChecked}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding AppUpdater.LatestVersion}" Value="{x:Null}">
+                                                        <Setter Property="Visibility" Value="Visible"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Grid>
+                            </Grid>
+                            <Button Content="{ext:Localization Main199_CheckUpdate}" Command="{Binding CheckAppUpdateCommand}"
+                                    HorizontalAlignment="Left" Margin="0,16,0,0" MinHeight="27" Padding="12,0"/>
+                        </StackPanel>
+                    </TabItem>
                     <TabItem x:Name="tabHelp" Header="{ext:Localization Config008_tabHelp}" Margin="0,1,0,-1">
                         <!-- not focusable : a focused ScrollViewer handles the click, so the window could not be dragged from this tab -->
                         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
@@ -664,8 +714,24 @@
                     </TabItem>
                 </TabControl>
             </Grid>
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,15" Height="27" Width="418">
-                <Button x:Name="btnSave" Content="{ext:Localization Config002_btnSave}" HorizontalAlignment="Left" Margin="0,0,0,0" Width="120" Height="27" Command="{Binding SaveConfigCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}" IsEnabled="{Binding CanSave}"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,15" Height="27" >
+                <StackPanel.Style>
+                    <Style TargetType="{x:Type StackPanel}">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsSelected, ElementName=tabGeneral}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsSelected, ElementName=tabCommon}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding IsSelected, ElementName=tabAdd}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </StackPanel.Style>
+                <Button x:Name="btnSave" Content="{ext:Localization Config002_btnSave}" HorizontalAlignment="Left" Margin="0,0,0,0" Width="120" Height="27" Command="{Binding SaveConfigCommand}" IsEnabled="{Binding CanSave}"/>
                 <Button x:Name="btnLoad" HorizontalAlignment="Center" Margin="20,0,0,0" Width="138" Height="27" Command="{Binding LoadDefaultConfigCommand}">
                     <ContentControl>
                         <StackPanel Orientation="Horizontal">
@@ -677,7 +743,7 @@
                         </StackPanel>
                     </ContentControl>
                 </Button>
-                <Button x:Name="btnClose" Content="{ext:Localization Config004_btnClose}" HorizontalAlignment="Left" Margin="20,0,0,0" Width="120" Height="27" Command="{Binding CloseConfigCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />
+                <!--<Button x:Name="btnClose" Content="{ext:Localization Config004_btnClose}" HorizontalAlignment="Left" Margin="20,0,0,0" Width="120" Height="27" Command="{Binding CloseConfigCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}" />-->
             </StackPanel>
         </Grid>
     </Border>

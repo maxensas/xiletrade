@@ -97,7 +97,7 @@
                 <TextBlock Text="{Binding Amount}" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
                 <Image Source="{Binding Currency, Converter={StaticResource imageSourceConverter}}" Width="22" Height="22" Margin="4,0,0,0"
                        VerticalAlignment="Center"
-                       Visibility="{Binding Source={RelativeSource Self}, Path=Source, Converter={StaticResource null2CollapseConverter}}"/>
+                       Visibility="{Binding Source, RelativeSource={RelativeSource Self}, Converter={StaticResource null2CollapseConverter}}"/>
             </StackPanel>
             <!-- travel (green), pin and close (red) : square, same size, in the color of the theme on hover ; a button
                  not available keeps its place, the buttons stay aligned from a toast to another -->

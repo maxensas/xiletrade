@@ -121,7 +121,7 @@
     <value>XileTrade 설정</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>저장하고 닫습니다</value>
+    <value>저장</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>기본값로드</value>
@@ -736,10 +736,22 @@ POE 게임 창이 활성화된 경우에만 작동합니다.</value>
   </data>
   <data name="Config201_extManual" xml:space="preserve">
     <value>고급 사용자: 개발자 관리자에서 세션을 직접 추가하거나 삭제할 수도 있습니다.
-일반 설정 탭에서 '개발자'를 체크한 뒤 Manager &gt; Authentication.</value>
+일반 설정 탭에서 '개발자'를 체크한 뒤 관리자 &gt; 인증.</value>
   </data>
   <data name="Config202_helpProject" xml:space="preserve">
     <value>프로젝트</value>
+  </data>
+  <data name="Config203_tabApp" xml:space="preserve">
+    <value>앱</value>
+  </data>
+  <data name="Config204_installedVersion" xml:space="preserve">
+    <value>설치된 버전</value>
+  </data>
+  <data name="Config205_latestVersion" xml:space="preserve">
+    <value>확인된 최신 버전</value>
+  </data>
+  <data name="Config206_versionNotChecked" xml:space="preserve">
+    <value>아직 확인하지 않음</value>
   </data>
   <data name="General001_Anomalous" xml:space="preserve">
     <value>기묘한</value>
@@ -2318,8 +2330,14 @@ POE 게임 창이 활성화된 경우에만 작동합니다.</value>
   <data name="Main201_PoedbFail" xml:space="preserve">
     <value>poedb에 연결하지 못했습니다.</value>
   </data>
+  <data name="Main202_AddList" xml:space="preserve">
+    <value>목록에 추가</value>
+  </data>
   <data name="Main203_Reset" xml:space="preserve">
     <value>초기화</value>
+  </data>
+  <data name="Main204_ShopTip" xml:space="preserve">
+    <value>항목을 두 번 클릭하면 제거됩니다.</value>
   </data>
   <data name="Main205_CurrencySelection" xml:space="preserve">
     <value>통화 선택</value>
@@ -2707,7 +2725,7 @@ Garena 서버 : 중국어 번체.</value>
     <value>사용 가능한 업데이트가 없습니다. 나중에 다시 시도해 주세요.</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>업데이트 서버에 도달하는 데 문제가 있습니다. 인터넷 연결을 확인하고 나중에 다시 시도하십시오.</value>
+    <value>나중에 다시 시도해 주세요.</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>업데이트 가능</value>
@@ -2948,5 +2966,314 @@ GitHub에서 미리 작성된 버그 보고서를 여시겠습니까?
     <value>세션 쿠키가 없거나 만료되었을 수 있습니다!
 
 브라우저 확장 프로그램 Xiletrade Sync로 다시 보내세요: 설정 &gt; 확장 프로그램.</value>
+  </data>
+  <data name="Config207_Manager" xml:space="preserve">
+    <value>관리자</value>
+  </data>
+  <data name="Config208_ManagerTip" xml:space="preserve">
+    <value>리소스 관리자 열기</value>
+  </data>
+  <data name="Config209_UpdateAllTip" xml:space="preserve">
+    <value>모든 필터 업데이트</value>
+  </data>
+  <data name="Config210_DeveloperModeTip" xml:space="preserve">
+    <value>개발자 모드: Path of Exile을 실행하지 않고 가격을 확인합니다.</value>
+  </data>
+  <data name="Config211_GatewayTip" xml:space="preserve">
+    <value>선택 사항: 언어를 선택한 후 거래 게이트웨이를 선택하세요.</value>
+  </data>
+  <data name="Config212_SelectionBehaviors" xml:space="preserve">
+    <value>선택 동작</value>
+  </data>
+  <data name="Config213_Invite" xml:space="preserve">
+    <value>초대</value>
+  </data>
+  <data name="Config214_Trade" xml:space="preserve">
+    <value>거래</value>
+  </data>
+  <data name="Config215_Reply" xml:space="preserve">
+    <value>답장: </value>
+  </data>
+  <data name="Config216_Whois" xml:space="preserve">
+    <value>캐릭터 정보</value>
+  </data>
+  <data name="Config217_Kick" xml:space="preserve">
+    <value>추방</value>
+  </data>
+  <data name="Config218_Leave" xml:space="preserve">
+    <value>탈퇴</value>
+  </data>
+  <data name="Editor001_Title" xml:space="preserve">
+    <value>Xiletrade 리소스 관리자</value>
+  </data>
+  <data name="Editor002_TestNotification" xml:space="preserve">
+    <value>알림 테스트</value>
+  </data>
+  <data name="Editor003_Test" xml:space="preserve">
+    <value>테스트</value>
+  </data>
+  <data name="Editor004_Introduction" xml:space="preserve">
+    <value>여기에서 Xiletrade가 사용하는 리소스 파일을 읽고 수정할 수 있습니다.</value>
+  </data>
+  <data name="Editor005_SaveChanges" xml:space="preserve">
+    <value>변경 사항 저장</value>
+  </data>
+  <data name="Editor006_SaveTip" xml:space="preserve">
+    <value>파일 변경 사항 저장: Parse.json</value>
+  </data>
+  <data name="Editor007_Undo" xml:space="preserve">
+    <value>실행 취소</value>
+  </data>
+  <data name="Editor008_UndoTip" xml:space="preserve">
+    <value>이전 상태 복원</value>
+  </data>
+  <data name="Editor009_WebsiteFilter" xml:space="preserve">
+    <value>웹사이트 필터:</value>
+  </data>
+  <data name="Editor010_ItemInstructions" xml:space="preserve">
+    <value>아이템 정보: 게임 내 아이템 위에서 CTRL + ALT + C를 누른 후 메모장 탭에 붙여넣으세요.</value>
+  </data>
+  <data name="Editor011_RuleInstructions" xml:space="preserve">
+    <value>대체 규칙: equals(속성 전체 텍스트) / contains(속성 텍스트 일부).</value>
+  </data>
+  <data name="Editor012_CaseSensitive" xml:space="preserve">
+    <value>참고: 모든 항목은 대소문자를 구분합니다!</value>
+  </data>
+  <data name="Editor013_ModParsing" xml:space="preserve">
+    <value>속성 분석</value>
+  </data>
+  <data name="Editor014_ParsingInstructions" xml:space="preserve">
+    <value>일부 속성을 거래 웹사이트 필터의 텍스트와 일치시키려면 수동 분석 규칙이 필요합니다.</value>
+  </data>
+  <data name="Editor015_ParsingWarning" xml:space="preserve">
+    <value>확실한 경우에만 값을 변경하세요. 잘못된 항목은 작동에 영향을 줄 수 있습니다. 자동 업데이트 시 모든 변경 사항을 덮어씁니다.</value>
+  </data>
+  <data name="Editor016_ContributeInstructions" xml:space="preserve">
+    <value>사용 언어에 맞는 올바른 분석 규칙을 기여하려면 GitHub에 이슈를 만들고 JSON 파일을 첨부하세요.</value>
+  </data>
+  <data name="Editor017_EditingFile" xml:space="preserve">
+    <value>편집 중인 파일:</value>
+  </data>
+  <data name="Editor018_Stats" xml:space="preserve">
+    <value>능력치</value>
+  </data>
+  <data name="Editor019_ReplaceRule" xml:space="preserve">
+    <value>대체 규칙</value>
+  </data>
+  <data name="Editor020_OldValue" xml:space="preserve">
+    <value>이전 값</value>
+  </data>
+  <data name="Editor021_NewValue" xml:space="preserve">
+    <value>새 값</value>
+  </data>
+  <data name="Editor022_DangerousMods" xml:space="preserve">
+    <value>위험한 지도 속성</value>
+  </data>
+  <data name="Editor023_StatInstructions" xml:space="preserve">
+    <value>속성 식별에는 능력치 필드만 사용됩니다.</value>
+  </data>
+  <data name="Editor024_Stat" xml:space="preserve">
+    <value>능력치</value>
+  </data>
+  <data name="Editor025_ModText" xml:space="preserve">
+    <value>속성 텍스트</value>
+  </data>
+  <data name="Editor026_HighlightedMods" xml:space="preserve">
+    <value>강조 표시된 속성</value>
+  </data>
+  <data name="Editor027_Resources" xml:space="preserve">
+    <value>리소스</value>
+  </data>
+  <data name="Editor028_ComingSoon" xml:space="preserve">
+    <value>출시 예정</value>
+  </data>
+  <data name="Editor029_Name" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Editor030_StringValue" xml:space="preserve">
+    <value>문자열 값</value>
+  </data>
+  <data name="Editor031_Notepad" xml:space="preserve">
+    <value>메모장</value>
+  </data>
+  <data name="Editor032_FilterSearch" xml:space="preserve">
+    <value>필터 검색</value>
+  </data>
+  <data name="Editor033_SearchEntry" xml:space="preserve">
+    <value>검색어:</value>
+  </data>
+  <data name="Editor034_Search" xml:space="preserve">
+    <value>검색</value>
+  </data>
+  <data name="Editor035_SearchModsTip" xml:space="preserve">
+    <value>속성 검색</value>
+  </data>
+  <data name="Editor036_Type" xml:space="preserve">
+    <value>유형</value>
+  </data>
+  <data name="Editor037_ModIdentifier" xml:space="preserve">
+    <value>속성 식별자</value>
+  </data>
+  <data name="Editor038_DuplicateMods" xml:space="preserve">
+    <value>중복 속성</value>
+  </data>
+  <data name="Editor039_ShowDuplicates" xml:space="preserve">
+    <value>중복 필터 속성 표시</value>
+  </data>
+  <data name="Editor040_Constant" xml:space="preserve">
+    <value>상수</value>
+  </data>
+  <data name="Editor041_Authentication" xml:space="preserve">
+    <value>인증</value>
+  </data>
+  <data name="Editor042_AdvancedOnly" xml:space="preserve">
+    <value>고급 사용자 전용</value>
+  </data>
+  <data name="Editor043_SensitiveCookies" xml:space="preserve">
+    <value>세션 쿠키는 민감한 정보입니다</value>
+  </data>
+  <data name="Editor044_AuthenticationOptional" xml:space="preserve">
+    <value>Xiletrade 사용에 인증은 필수가 아닙니다.</value>
+  </data>
+  <data name="Editor045_AuthenticationSetup" xml:space="preserve">
+    <value>인증이 필요한 기능을 사용하려면 직접 인증을 설정하고 관리해야 합니다.</value>
+  </data>
+  <data name="Editor046_TokenInstructions" xml:space="preserve">
+    <value>POESESSID를 입력하여 토큰을 생성하거나 이 컴퓨터에 저장된 모든 토큰을 삭제할 수 있습니다. OAuth 인증이 아닙니다.</value>
+  </data>
+  <data name="Editor047_CreateToken" xml:space="preserve">
+    <value>토큰 생성</value>
+  </data>
+  <data name="Editor048_RemoveToken" xml:space="preserve">
+    <value>토큰 삭제</value>
+  </data>
+  <data name="Editor049_TokenApplied" xml:space="preserve">
+    <value>세션 변경 사항은 즉시 적용됩니다.</value>
+  </data>
+  <data name="Editor050_CookieStorage" xml:space="preserve">
+    <value>쿠키는 기기에 암호화된 토큰으로 저장되며 향후 GGG 거래 요청 인증에만 사용됩니다.</value>
+  </data>
+  <data name="Editor051_Information" xml:space="preserve">
+    <value>참고 정보:</value>
+  </data>
+  <data name="Editor052_CookieExplanation" xml:space="preserve">
+    <value>POESESSID는 GGG 웹사이트 로그인 시 설정되는 브라우저 세션 쿠키로, 사이트에서 세션을 식별하는 데 사용됩니다.</value>
+  </data>
+  <data name="Editor053_CookieExpiry" xml:space="preserve">
+    <value>GGG에서 다시 로그인하라고 요청하면 쿠키가 만료되고 변경됩니다. 필요할 때 여기에서 수동으로 업데이트하세요.</value>
+  </data>
+  <data name="Editor054_NoBrowser" xml:space="preserve">
+    <value>Xiletrade는 이 과정을 위한 내장 브라우저를 제공하지 않습니다.</value>
+  </data>
+  <data name="Editor055_TestOAuth" xml:space="preserve">
+    <value>OAuth 요청 테스트</value>
+  </data>
+  <data name="Editor056_TokenValid" xml:space="preserve">
+    <value>유효한 토큰을 입력했습니다.</value>
+  </data>
+  <data name="Editor057_TokenInvalid" xml:space="preserve">
+    <value>유효하지 않은 토큰을 입력했습니다.</value>
+  </data>
+  <data name="Editor058_TokenValidation" xml:space="preserve">
+    <value>토큰 확인</value>
+  </data>
+  <data name="Editor059_OAuthRemoved" xml:space="preserve">
+    <value>OAuth 토큰이 삭제되었습니다.</value>
+  </data>
+  <data name="Editor060_CookieRemoved" xml:space="preserve">
+    <value>세션 쿠키가 삭제되었습니다.</value>
+  </data>
+  <data name="Editor061_AllTokensRemoved" xml:space="preserve">
+    <value>기기에서 모든 토큰이 삭제되었습니다.
+{0}{1}</value>
+  </data>
+  <data name="Editor062_TokenRemoval" xml:space="preserve">
+    <value>토큰 삭제</value>
+  </data>
+  <data name="Ui001_TradeDataUnavailable" xml:space="preserve">
+    <value>공식 거래 웹사이트에서 데이터를 가져올 수 없습니다.</value>
+  </data>
+  <data name="Ui002_Website" xml:space="preserve">
+    <value>{0} 웹사이트</value>
+  </data>
+  <data name="Ui003_NoUpdateAsset" xml:space="preserve">
+    <value>업데이트 파일을 찾을 수 없습니다.</value>
+  </data>
+  <data name="Ui004_UpdateExecutableMissing" xml:space="preserve">
+    <value>업데이트를 압축 해제했지만 .exe 파일을 찾을 수 없습니다.</value>
+  </data>
+  <data name="Ui005_ChangelogTip" xml:space="preserve">
+    <value>Xiletrade 변경 내역 표시</value>
+  </data>
+  <data name="Ui006_VolumePerHour" xml:space="preserve">
+    <value>시간당 거래량</value>
+  </data>
+  <data name="Ui007_TestMessage" xml:space="preserve">
+    <value>메시지 테스트</value>
+  </data>
+  <data name="Regex001_Add" xml:space="preserve">
+    <value>추가</value>
+  </data>
+  <data name="Regex002_AddTip" xml:space="preserve">
+    <value>관리자에 새 정규식 추가</value>
+  </data>
+  <data name="Regex003_WebsiteTip" xml:space="preserve">
+    <value>Path of Regex를 열어 나만의 정규식을 만드세요.</value>
+  </data>
+  <data name="Regex004_CloseTip" xml:space="preserve">
+    <value>정규식 관리자 닫기</value>
+  </data>
+  <data name="Regex005_Expression" xml:space="preserve">
+    <value>정규식</value>
+  </data>
+  <data name="Regex006_Copy" xml:space="preserve">
+    <value>복사</value>
+  </data>
+  <data name="Regex007_CopyTip" xml:space="preserve">
+    <value>먼저 보관함을 연 다음 클릭하여 정규식을 강조 표시줄에 붙여넣으세요.</value>
+  </data>
+  <data name="Regex008_LengthTip" xml:space="preserve">
+    <value>최대 248자</value>
+  </data>
+  <data name="Regex009_RemoveTip" xml:space="preserve">
+    <value>선택한 정규식 삭제</value>
+  </data>
+  <data name="Grammar001_CountedWordForms" xml:space="preserve">
+    <value>[]</value>
+  </data>
+  <data name="Ui008_ProtocolCaption" xml:space="preserve">
+    <value>프로토콜 처리기</value>
+  </data>
+  <data name="Ui009_UnknownProtocolUrl" xml:space="preserve">
+    <value>알 수 없는 프로토콜 URL: {0}</value>
+  </data>
+  <data name="Ui010_InvalidSessionCookie" xml:space="preserve">
+    <value>브라우저 확장 프로그램이 유효하지 않은 세션 쿠키를 보냈습니다.</value>
+  </data>
+  <data name="Ui011_SessionCookieCurrent" xml:space="preserve">
+    <value>세션 쿠키가 이미 최신 상태입니다.</value>
+  </data>
+  <data name="Ui012_ReplaceSessionCookie" xml:space="preserve">
+    <value>저장된 세션 쿠키를 브라우저에서 보낸 쿠키로 교체할까요?</value>
+  </data>
+  <data name="Ui013_SessionCookieNotSaved" xml:space="preserve">
+    <value>브라우저에서 보낸 세션 쿠키를 저장할 수 없습니다.</value>
+  </data>
+  <data name="Ui014_SessionCookieReceived" xml:space="preserve">
+    <value>브라우저에서 세션 쿠키를 받았습니다.</value>
+  </data>
+  <data name="Ui015_TokenLoadError" xml:space="preserve">
+    <value>토큰 불러오기 오류</value>
+  </data>
+  <data name="Ui016_TokenSaveError" xml:space="preserve">
+    <value>토큰 저장 오류</value>
+  </data>
+  <data name="Ui017_ClipboardToolMissing" xml:space="preserve">
+    <value>클립보드를 사용할 수 없습니다. '{0}' 패키지가 설치되어 있지 않습니다.
+패키지 관리자로 설치하세요(예: sudo apt install {0}).</value>
+  </data>
+  <data name="Ui018_X11Unavailable" xml:space="preserve">
+    <value>전역 단축키를 사용할 수 없습니다. X11 디스플레이를 찾을 수 없습니다.
+Xiletrade에는 X11 세션 또는 XWayland가 필요합니다(DISPLAY 변수가 설정되어 있어야 합니다).</value>
   </data>
 </root>

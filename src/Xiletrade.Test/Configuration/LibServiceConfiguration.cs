@@ -24,9 +24,9 @@ public class LibServiceConfiguration : ServiceConfigurationBase
             // lib
             .Replace(ServiceDescriptor.Singleton(Mock.Of<IUIService>())) // STA
             .Replace(ServiceDescriptor.Singleton(Mock.Of<IDataUpdaterService>()))
+            .Replace(ServiceDescriptor.Singleton(Mock.Of<IProtocolHandlerService>())) // OS protocol registration
             //.Replace(ServiceDescriptor.Singleton(Mock.Of<IClipboardAdapterService>()))
             //.Replace(ServiceDescriptor.Singleton(Mock.Of<IMessageAdapterService>()))
-            //.Replace(ServiceDescriptor.Singleton(Mock.Of<IProtocolRegisterService>()))
             //.Replace(ServiceDescriptor.Singleton(Mock.Of<ISendInputService>()))
             //.Replace(ServiceDescriptor.Singleton(Mock.Of<IHookService>()))
             ;

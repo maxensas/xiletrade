@@ -44,6 +44,8 @@ public sealed partial class ConfigViewModel : ViewModelBase
     [ObservableProperty]
     private AdditionalKeysViewModel additionalKeys;
 
+    public IAutoUpdaterService AppUpdater { get; }
+
     // members
     internal ConfigData Config { get; set; }
     internal byte[] ConfigBackup { get; set; }
@@ -51,7 +53,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
     public ConfigViewModel(IMessageAdapterService message, IViewManager view,
         IKeyboardAdapterService keyboard, DataManagerService dm,
         IDataUpdaterService updater, LocalizationService localization,
-        IInputService input, PoeNinjaService ninja, INetService net)
+        IInputService input, PoeNinjaService ninja, INetService net, IAutoUpdaterService appUpdater)
     {
         _message = message;
         _view = view;
@@ -62,6 +64,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         _input = input;
         _ninja = ninja;
         _net = net;
+        AppUpdater = appUpdater;
 
         ConfigBackup = _dm.LoadConfiguration(Strings.File.Config); //parentWindow
         Config = _dm.Json.Deserialize<ConfigData>(ConfigBackup);
@@ -70,13 +73,16 @@ public sealed partial class ConfigViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void SaveConfig(object commandParameter)
+    private Task CheckAppUpdate() => AppUpdater.CheckForUpdateAsync(manualCheck: true);
+
+    [RelayCommand]
+    private void SaveConfig()
     {
         int idxLangOld = Config.Options.Language;
         int idxGatewayOld = Config.Options.Gateway;
         int timeoutOld = Config.Options.TimeoutTradeApi;
 
-        SaveConfigForm();
+        SaveConfigForm(completeWelcomeSetup: true);
         if (General.LanguageIndex != idxLangOld
             || General.GatewayIndex != idxGatewayOld)
         {
@@ -87,7 +93,6 @@ public sealed partial class ConfigViewModel : ViewModelBase
         {
             _net.InitTradeClient(Config.Options.TimeoutTradeApi);
         }
-        CloseConfig(commandParameter);
     }
 
     [RelayCommand]
@@ -149,7 +154,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Poe Wiki website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "PoE Wiki"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -163,7 +168,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Github website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "GitHub"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -189,7 +194,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Chrome Web Store website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "Chrome Web Store"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -202,7 +207,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Firefox Add-ons website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "Firefox Add-ons"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -216,7 +221,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Discord.gg website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "Discord.gg"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -230,7 +235,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Liberapay website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "Liberapay"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -241,7 +246,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         InitShortcuts();
     }
 
-    internal void SaveConfigForm()
+    internal void SaveConfigForm(bool completeWelcomeSetup = false)
     {
         Config.Options.Language = General.LanguageIndex;
         Config.Options.Gateway = General.GatewayIndex;
@@ -333,7 +338,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         var configToSave = _dm.Json.SerializeToUtf8<ConfigData>(Config);
 
         _input.DisableHotkeys();
-        _dm.SaveConfiguration(configToSave); // parentWindow
+        _dm.SaveConfiguration(configToSave, completeWelcomeSetup);
         _input.EnableHotkeys();
         if (gameSwitch)
         {

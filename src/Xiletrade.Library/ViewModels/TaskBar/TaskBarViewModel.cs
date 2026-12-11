@@ -2,6 +2,7 @@
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using System.Text;
+using System.Threading.Tasks;
 using Xiletrade.Library.Services;
 using Xiletrade.Library.Services.Interface;
 using Xiletrade.Library.Shared;
@@ -52,7 +53,8 @@ public sealed partial class TaskBarViewModel : ViewModelBase
     [RelayCommand]
     private void OpenAbout(object commandParameter)
     {
-        StringBuilder sb = new("Version: ");
+        StringBuilder sb = new(Resources.Resources.Config204_installedVersion);
+        sb.Append(": ");
         sb.Append(Common.GetFileVersion()).AppendLine().AppendLine()
             .Append(Resources.Resources.Main120_About1).AppendLine().AppendLine()
             .Append(Resources.Resources.Main121_About2).AppendLine().AppendLine()
@@ -61,7 +63,7 @@ public sealed partial class TaskBarViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void CheckUpdate(object commandParameter) => _updater.CheckForUpdateAsync(manualCheck: true);
+    private Task CheckUpdate() => _updater.CheckForUpdateAsync(manualCheck: true);
 
     [RelayCommand]
     private void OpenConfig(object commandParameter) => _view.ShowConfigView();

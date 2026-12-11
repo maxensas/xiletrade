@@ -1,8 +1,10 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.Extensions.Logging;
 using System;
 using System.IO;
 using System.Reflection;
 using System.Threading.Tasks;
+using Xiletrade.Library.Models.Application.Notification;
 using Xiletrade.Library.Models.GitHub.Contract;
 using Xiletrade.Library.Services.Interface;
 using Xiletrade.Library.Shared;
@@ -10,17 +12,28 @@ using Xiletrade.Library.Shared.Enum;
 
 namespace Xiletrade.Library.Services;
 
-public sealed class AutoUpdaterService : IAutoUpdaterService
+public sealed class AutoUpdaterService : ObservableObject, IAutoUpdaterService
 {
+    private readonly ILogger<AutoUpdaterService> _logger;
     private readonly IViewManager _view;
-    private readonly IMessageAdapterService _message;
+    private readonly INotificationService _notifications;
     private readonly INetService _net;
+    private Version _latestVersion;
+
+    public Version InstalledVersion { get; } = Assembly.GetEntryAssembly()?.GetName().Version ?? new Version(1, 0);
+
+    public Version LatestVersion
+    {
+        get => _latestVersion;
+        private set => SetProperty(ref _latestVersion, value);
+    }
 
     public AutoUpdaterService(ILogger<AutoUpdaterService> logger, IViewManager view,
-        IMessageAdapterService message, INetService net)
+        INotificationService notifications, INetService net)
     {
+        _logger = logger;
         _view = view;
-        _message = message;
+        _notifications = notifications;
         _net = net;
 
 #if DEBUG
@@ -75,7 +88,8 @@ public sealed class AutoUpdaterService : IAutoUpdaterService
         }
         catch (Exception ex)
         {
-            _message.Show(ex.GetFormated(), Resources.Resources.Error020_XUpdateCheck, MessageStatus.Exclamation);
+            _logger.LogDebug(ex, "Checking for application updates failed");
+            ShowCheckFailure(manualCheck);
         }
     }
 
@@ -87,11 +101,7 @@ public sealed class AutoUpdaterService : IAutoUpdaterService
         var release = await _net.GetFromJsonAsync<GitHubRelease>(Strings.Github.ApiLatestRelease, Client.GitHub);
         if (release is null)
         {
-            if (manualCheck)
-            {
-                _message.Show($@"{Resources.Resources.Update006_Error}",
-                    $@"{Resources.Resources.Update009_TitleError}", MessageStatus.Error);
-            }
+            ShowCheckFailure(manualCheck);
             return null;
         }
 
@@ -107,35 +117,36 @@ public sealed class AutoUpdaterService : IAutoUpdaterService
 
         if (!findAsset)
         {
-            if (manualCheck)
-            {
-                _message.Show($@"{Resources.Resources.Update006_Error}",
-                    $@"{Resources.Resources.Update009_TitleError}", MessageStatus.Error);
-            }
+            ShowCheckFailure(manualCheck);
             return null;
         }
         
         var latestVersionStr = release.TagName.StartsWith('v') ? release.TagName[1..] : release.TagName;
         if (Version.TryParse(latestVersionStr, out var latestVersion))
         {
-            var currentVersion = Assembly.GetEntryAssembly().GetName().Version ?? new Version(1, 0);
-            if (latestVersion > currentVersion)
+            LatestVersion = latestVersion;
+            if (latestVersion > InstalledVersion)
             {
                 return release;
             }
             if (manualCheck)
             {
-                _message.Show($@"{Resources.Resources.Update005_NoUpdate}",
-                    $@"{Resources.Resources.Update008_TitleNoUpdate}", MessageStatus.Information);
+                _notifications.Show(new ToastNotification(Resources.Resources.Update008_TitleNoUpdate,
+                    Resources.Resources.Update005_NoUpdate));
             }
             return null;
         }
 
+        ShowCheckFailure(manualCheck);
+        return null;
+    }
+
+    private void ShowCheckFailure(bool manualCheck)
+    {
         if (manualCheck)
         {
-            _message.Show($@"{Resources.Resources.Update006_Error}",
-                $@"{Resources.Resources.Update009_TitleError}", MessageStatus.Error);
+            _notifications.Show(new ToastNotification(Resources.Resources.Update009_TitleError,
+                Resources.Resources.Update006_Error, NotificationStatus.Error));
         }
-        return null;
     }
 }

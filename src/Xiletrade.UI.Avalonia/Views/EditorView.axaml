@@ -1,10 +1,12 @@
-<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.EditorView"
+﻿<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.EditorView"
         xmlns="https://github.com/avaloniaui"
+        xmlns:res="clr-namespace:Xiletrade.Library.Resources;assembly=Xiletrade.Library"
+        xmlns:u="clr-namespace:Xiletrade.UI.Avalonia.Util"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:view="clr-namespace:Xiletrade.UI.Avalonia.Views"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        Title="Editor">
-  Welcome to Avalonia!
+        Title="{x:Static res:Resources.Editor001_Title}">
+  <TextBlock u:Localization.Key="Editor004_Introduction"/>
 </view:ViewBase>

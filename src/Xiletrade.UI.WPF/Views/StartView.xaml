@@ -7,7 +7,7 @@
         xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
         xmlns:view="clr-namespace:Xiletrade.UI.WPF.Views"
         mc:Ignorable="d"
-        Title="StartWindow" WindowStyle="None" Topmost="True"
+        Title="{ext:Localization Start001_lblWelcome}" WindowStyle="None" Topmost="True"
         d:DataContext="{d:DesignInstance Type=t:StartViewModel}"
         WindowStartupLocation="CenterScreen" FontFamily="Malgun Gothic" FontSize="12" 
         ResizeMode="NoResize" SizeToContent="WidthAndHeight" Foreground="{StaticResource ForegroundBrush}"
@@ -110,15 +110,7 @@
                                         </Style>
                                     </Image.Style>
                                 </Image>
-                                <TextBlock Margin="5,0,0,0" Text="{Binding Lang}" Cursor="" FontFamily="{Binding FontFamily, RelativeSource={RelativeSource AncestorType=ComboBox}}">
-                                    <TextBlock.Foreground>
-                                        <MultiBinding Converter="{StaticResource comboBoxForegroundConverter}">
-                                            <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
-                                            <Binding Path="Foreground" RelativeSource="{RelativeSource AncestorType=ComboBox}" />
-                                            <Binding RelativeSource="{RelativeSource AncestorType=ComboBoxItem}" />
-                                        </MultiBinding>
-                                    </TextBlock.Foreground>
-                                </TextBlock>
+                                <TextBlock Margin="5,0,0,0" Text="{Binding Lang}" Cursor=""/>
                             </StackPanel>
                         </DataTemplate>
                     </ComboBox.ItemTemplate>
