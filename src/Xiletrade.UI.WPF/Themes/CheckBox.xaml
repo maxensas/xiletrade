@@ -41,6 +41,7 @@
                             <Border x:Name="CheckBoxBorder"
                                     Height="12"
 									Width="12"
+                                    Margin="4,0,0,0"
 									BorderBrush="{TemplateBinding BorderBrush}" 
 									BorderThickness="1"
 									Background="{TemplateBinding Background}">
