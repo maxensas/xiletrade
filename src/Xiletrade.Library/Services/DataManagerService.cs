@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.ExceptionServices;
@@ -208,11 +209,10 @@ public sealed class DataManagerService
 
     private void InitConfig(int forceGameVersion)
     {
-        byte[] configJson;
         string path = DataDirectory;
         if (File.Exists(Path.Combine(path, Strings.File.Config)))
         {
-            configJson = LoadConfiguration(Strings.File.Config);
+            Config = Json.Deserialize<ConfigData>(LoadConfiguration(Strings.File.Config));
         }
         else
         {
@@ -220,11 +220,17 @@ public sealed class DataManagerService
             {
                 throw new FileNotFoundException(Path.Combine(path, Strings.File.DefaultConfig));
             }
-            configJson = LoadConfiguration(Strings.File.DefaultConfig);
-            SaveConfiguration(configJson);
+            var config = Json.Deserialize<ConfigData>(LoadConfiguration(Strings.File.DefaultConfig));
+            int installedLanguage = Array.IndexOf(Strings.Culture, CultureInfo.InstalledUICulture.Name);
+            if (installedLanguage >= 0)
+            {
+                config.Options.Language = installedLanguage;
+            }
+            config.Options.WelcomeSetupPending = true;
+            config.SearchPreset = Config?.SearchPreset ?? config.SearchPreset;
+            Config = config;
+            SaveConfiguration(Json.SerializeToUtf8<ConfigData>(config));
         }
-
-        Config = Json.Deserialize<ConfigData>(configJson);
 
         if (Config.Options.SearchFetchDetail > 80)
             Config.Options.SearchFetchDetail = 80;
@@ -460,7 +466,7 @@ public sealed class DataManagerService
         }
     }
 
-    internal bool SaveConfiguration(ReadOnlySpan<byte> json)
+    internal bool SaveConfiguration(ReadOnlySpan<byte> json, bool completeWelcomeSetup = false)
     {
         string filePath = Path.Combine(DataDirectory, Strings.File.Config);
         byte[] configBackup = null;
@@ -475,6 +481,9 @@ public sealed class DataManagerService
             // the search presets are only changed by the custom search : a configuration saved elsewhere
             // (settings, default settings, start, regex manager) keeps the presets of the user
             newConfig.SearchPreset = Config?.SearchPreset ?? newConfig.SearchPreset;
+            // A settings form may have been opened before welcome setup was completed.
+            newConfig.Options.WelcomeSetupPending = !completeWelcomeSetup
+                && (Config?.Options.WelcomeSetupPending ?? newConfig.Options.WelcomeSetupPending);
 
             WriteJsonFile(filePath, Json.SerializeToUtf8<ConfigData>(newConfig));
             Config = newConfig;

@@ -43,9 +43,10 @@ public sealed class XiletradeService
             report.OfferPendingReport();
 
             var options = dm.Config.Options;
-            if (!options.DisableStartupMessage)
+            if (options.ShowWelcomeAtStartup)
             {
                 await view.ShowStartView();
+                options = dm.Config.Options;
             }
             if (options.CheckFilters)
             {

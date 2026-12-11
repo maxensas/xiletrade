@@ -85,7 +85,7 @@
         <Setter Property="Foreground" Value="{StaticResource ForegroundTextBrush}"/>
         <Setter Property="BorderBrush" Value="Transparent"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="6,1,6,1"/>
+        <Setter Property="Padding" Value="2,1,2,1"/>
         <Setter Property="Background" Value="Transparent"/>
         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         <Setter Property="VerticalContentAlignment" Value="Stretch"/>
@@ -102,7 +102,7 @@
                                 <RowDefinition Height="Auto"/>
                                 <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
-                            <Path x:Name="RoundedCorner" Grid.Column="1" Grid.Row="0" Width="24" Stretch="Fill" Margin="-1,-1,0,0"
+                            <Path x:Name="RoundedCorner" Grid.Column="1" Grid.Row="0" Width="24" Stretch="Fill" Margin="-1,0,0,0"
                                 Data="{StaticResource TabItemRoundedCorner}" Fill="{TemplateBinding Background}"/>
                             <Border x:Name="Bd" Grid.Column="0" CornerRadius="3,0,0,0"
                                 Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">

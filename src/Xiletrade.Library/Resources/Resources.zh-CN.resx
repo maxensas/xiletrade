@@ -121,7 +121,7 @@
     <value>XileTrade设置</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>保存并关闭</value>
+    <value>保存</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>加载默认</value>
@@ -739,10 +739,22 @@
   </data>
   <data name="Config201_extManual" xml:space="preserve">
     <value>高级用户：也可以在开发者管理器中手动添加或删除会话。
-常规设置选项卡：勾选“开发者”，然后 Manager &gt; Authentication。</value>
+常规设置选项卡：勾选“开发者”，然后 管理器 &gt; 身份验证。</value>
   </data>
   <data name="Config202_helpProject" xml:space="preserve">
     <value>项目</value>
+  </data>
+  <data name="Config203_tabApp" xml:space="preserve">
+    <value>应用</value>
+  </data>
+  <data name="Config204_installedVersion" xml:space="preserve">
+    <value>已安装版本</value>
+  </data>
+  <data name="Config205_latestVersion" xml:space="preserve">
+    <value>最新已知版本</value>
+  </data>
+  <data name="Config206_versionNotChecked" xml:space="preserve">
+    <value>尚未检查</value>
   </data>
   <data name="General001_Anomalous" xml:space="preserve">
     <value>异常</value>
@@ -2449,8 +2461,14 @@
   <data name="Main201_PoedbFail" xml:space="preserve">
     <value>无法链接到 poedb。</value>
   </data>
+  <data name="Main202_AddList" xml:space="preserve">
+    <value>添加到列表</value>
+  </data>
   <data name="Main203_Reset" xml:space="preserve">
     <value>重置</value>
+  </data>
+  <data name="Main204_ShopTip" xml:space="preserve">
+    <value>双击条目即可移除。</value>
   </data>
   <data name="Main205_CurrencySelection" xml:space="preserve">
     <value>货币选择</value>
@@ -2845,7 +2863,7 @@ Garena服务器：繁体中文。</value>
     <value>没有可用的更新，请稍后再试。</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>到达更新服务器时出现问题。 请检查您的互联网连接并稍后重试。</value>
+    <value>请稍后重试。</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>可用更新</value>
@@ -3082,5 +3100,314 @@ Garena服务器：繁体中文。</value>
     <value>您的会话 Cookie 可能缺失或已过期！
 
 请使用浏览器扩展 Xiletrade Sync 重新发送：设定 &gt; 扩展。</value>
+  </data>
+  <data name="Config207_Manager" xml:space="preserve">
+    <value>管理器</value>
+  </data>
+  <data name="Config208_ManagerTip" xml:space="preserve">
+    <value>打开资源管理器窗口</value>
+  </data>
+  <data name="Config209_UpdateAllTip" xml:space="preserve">
+    <value>更新所有筛选器</value>
+  </data>
+  <data name="Config210_DeveloperModeTip" xml:space="preserve">
+    <value>开发者模式：无需启动 Path of Exile 即可查价。</value>
+  </data>
+  <data name="Config211_GatewayTip" xml:space="preserve">
+    <value>可选：选择语言后选择交易网关。</value>
+  </data>
+  <data name="Config212_SelectionBehaviors" xml:space="preserve">
+    <value>选择行为</value>
+  </data>
+  <data name="Config213_Invite" xml:space="preserve">
+    <value>邀请</value>
+  </data>
+  <data name="Config214_Trade" xml:space="preserve">
+    <value>交易</value>
+  </data>
+  <data name="Config215_Reply" xml:space="preserve">
+    <value>回复：</value>
+  </data>
+  <data name="Config216_Whois" xml:space="preserve">
+    <value>角色信息</value>
+  </data>
+  <data name="Config217_Kick" xml:space="preserve">
+    <value>踢出</value>
+  </data>
+  <data name="Config218_Leave" xml:space="preserve">
+    <value>离开队伍</value>
+  </data>
+  <data name="Editor001_Title" xml:space="preserve">
+    <value>Xiletrade 资源管理器</value>
+  </data>
+  <data name="Editor002_TestNotification" xml:space="preserve">
+    <value>测试通知</value>
+  </data>
+  <data name="Editor003_Test" xml:space="preserve">
+    <value>测试</value>
+  </data>
+  <data name="Editor004_Introduction" xml:space="preserve">
+    <value>此处可查看和编辑 Xiletrade 使用的资源文件。</value>
+  </data>
+  <data name="Editor005_SaveChanges" xml:space="preserve">
+    <value>保存更改</value>
+  </data>
+  <data name="Editor006_SaveTip" xml:space="preserve">
+    <value>保存文件更改：Parse.json</value>
+  </data>
+  <data name="Editor007_Undo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="Editor008_UndoTip" xml:space="preserve">
+    <value>恢复之前的状态</value>
+  </data>
+  <data name="Editor009_WebsiteFilter" xml:space="preserve">
+    <value>网站筛选器：</value>
+  </data>
+  <data name="Editor010_ItemInstructions" xml:space="preserve">
+    <value>物品信息：在游戏中指向物品按 CTRL + ALT + C，然后粘贴到“记事本”选项卡。</value>
+  </data>
+  <data name="Editor011_RuleInstructions" xml:space="preserve">
+    <value>替换规则：equals（完整词缀文本）/ contains（部分词缀文本）。</value>
+  </data>
+  <data name="Editor012_CaseSensitive" xml:space="preserve">
+    <value>注意：所有记录和条目均区分大小写！</value>
+  </data>
+  <data name="Editor013_ModParsing" xml:space="preserve">
+    <value>词缀解析</value>
+  </data>
+  <data name="Editor014_ParsingInstructions" xml:space="preserve">
+    <value>部分物品词缀需要手动设置解析规则，以匹配交易网站筛选器中的文本。</value>
+  </data>
+  <data name="Editor015_ParsingWarning" xml:space="preserve">
+    <value>仅在确定时修改值：错误条目可能影响程序运行。自动更新会覆盖所有更改。</value>
+  </data>
+  <data name="Editor016_ContributeInstructions" xml:space="preserve">
+    <value>若要贡献适用于您语言的正确解析规则，请在 GitHub 上提交议题并附上 JSON 文件。</value>
+  </data>
+  <data name="Editor017_EditingFile" xml:space="preserve">
+    <value>正在编辑的文件：</value>
+  </data>
+  <data name="Editor018_Stats" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="Editor019_ReplaceRule" xml:space="preserve">
+    <value>替换规则</value>
+  </data>
+  <data name="Editor020_OldValue" xml:space="preserve">
+    <value>原值</value>
+  </data>
+  <data name="Editor021_NewValue" xml:space="preserve">
+    <value>新值</value>
+  </data>
+  <data name="Editor022_DangerousMods" xml:space="preserve">
+    <value>危险地图词缀</value>
+  </data>
+  <data name="Editor023_StatInstructions" xml:space="preserve">
+    <value>仅使用“属性”字段识别词缀。</value>
+  </data>
+  <data name="Editor024_Stat" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="Editor025_ModText" xml:space="preserve">
+    <value>词缀文本</value>
+  </data>
+  <data name="Editor026_HighlightedMods" xml:space="preserve">
+    <value>高亮词缀</value>
+  </data>
+  <data name="Editor027_Resources" xml:space="preserve">
+    <value>资源</value>
+  </data>
+  <data name="Editor028_ComingSoon" xml:space="preserve">
+    <value>即将推出</value>
+  </data>
+  <data name="Editor029_Name" xml:space="preserve">
+    <value>名称</value>
+  </data>
+  <data name="Editor030_StringValue" xml:space="preserve">
+    <value>字符串值</value>
+  </data>
+  <data name="Editor031_Notepad" xml:space="preserve">
+    <value>记事本</value>
+  </data>
+  <data name="Editor032_FilterSearch" xml:space="preserve">
+    <value>筛选器搜索</value>
+  </data>
+  <data name="Editor033_SearchEntry" xml:space="preserve">
+    <value>搜索内容：</value>
+  </data>
+  <data name="Editor034_Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="Editor035_SearchModsTip" xml:space="preserve">
+    <value>搜索词缀</value>
+  </data>
+  <data name="Editor036_Type" xml:space="preserve">
+    <value>类型</value>
+  </data>
+  <data name="Editor037_ModIdentifier" xml:space="preserve">
+    <value>词缀标识符</value>
+  </data>
+  <data name="Editor038_DuplicateMods" xml:space="preserve">
+    <value>重复词缀</value>
+  </data>
+  <data name="Editor039_ShowDuplicates" xml:space="preserve">
+    <value>显示重复的筛选器词缀</value>
+  </data>
+  <data name="Editor040_Constant" xml:space="preserve">
+    <value>常量</value>
+  </data>
+  <data name="Editor041_Authentication" xml:space="preserve">
+    <value>身份验证</value>
+  </data>
+  <data name="Editor042_AdvancedOnly" xml:space="preserve">
+    <value>仅限高级用户</value>
+  </data>
+  <data name="Editor043_SensitiveCookies" xml:space="preserve">
+    <value>会话 Cookie 属于敏感数据</value>
+  </data>
+  <data name="Editor044_AuthenticationOptional" xml:space="preserve">
+    <value>使用 Xiletrade 无需进行身份验证。</value>
+  </data>
+  <data name="Editor045_AuthenticationSetup" xml:space="preserve">
+    <value>若要使用需要身份验证的功能，您需要自行设置和管理验证信息。</value>
+  </data>
+  <data name="Editor046_TokenInstructions" xml:space="preserve">
+    <value>输入 POESESSID 以创建令牌，或删除此计算机上保存的所有令牌。这不是 OAuth 授权。</value>
+  </data>
+  <data name="Editor047_CreateToken" xml:space="preserve">
+    <value>创建令牌</value>
+  </data>
+  <data name="Editor048_RemoveToken" xml:space="preserve">
+    <value>删除令牌</value>
+  </data>
+  <data name="Editor049_TokenApplied" xml:space="preserve">
+    <value>会话更改立即生效。</value>
+  </data>
+  <data name="Editor050_CookieStorage" xml:space="preserve">
+    <value>Cookie 以加密令牌的形式存储在您的设备上，仅用于验证之后发送给 GGG 的交易请求。</value>
+  </data>
+  <data name="Editor051_Information" xml:space="preserve">
+    <value>说明：</value>
+  </data>
+  <data name="Editor052_CookieExplanation" xml:space="preserve">
+    <value>POESESSID 是登录 GGG 网站时设置的浏览器会话 Cookie，用于让网站识别您的会话。</value>
+  </data>
+  <data name="Editor053_CookieExpiry" xml:space="preserve">
+    <value>当 GGG 要求您重新登录时，Cookie 会过期并更新。请在需要时在此处手动更新。</value>
+  </data>
+  <data name="Editor054_NoBrowser" xml:space="preserve">
+    <value>Xiletrade 不提供用于此操作的内置浏览器。</value>
+  </data>
+  <data name="Editor055_TestOAuth" xml:space="preserve">
+    <value>测试 OAuth 请求</value>
+  </data>
+  <data name="Editor056_TokenValid" xml:space="preserve">
+    <value>输入的令牌有效。</value>
+  </data>
+  <data name="Editor057_TokenInvalid" xml:space="preserve">
+    <value>输入的令牌无效。</value>
+  </data>
+  <data name="Editor058_TokenValidation" xml:space="preserve">
+    <value>令牌验证</value>
+  </data>
+  <data name="Editor059_OAuthRemoved" xml:space="preserve">
+    <value>已删除 OAuth 令牌。</value>
+  </data>
+  <data name="Editor060_CookieRemoved" xml:space="preserve">
+    <value>已删除会话 Cookie。</value>
+  </data>
+  <data name="Editor061_AllTokensRemoved" xml:space="preserve">
+    <value>已从您的设备中删除所有令牌。
+{0}{1}</value>
+  </data>
+  <data name="Editor062_TokenRemoval" xml:space="preserve">
+    <value>删除令牌</value>
+  </data>
+  <data name="Ui001_TradeDataUnavailable" xml:space="preserve">
+    <value>无法从官方交易网站获取数据。</value>
+  </data>
+  <data name="Ui002_Website" xml:space="preserve">
+    <value>{0} 网站</value>
+  </data>
+  <data name="Ui003_NoUpdateAsset" xml:space="preserve">
+    <value>未找到更新文件。</value>
+  </data>
+  <data name="Ui004_UpdateExecutableMissing" xml:space="preserve">
+    <value>更新已解压，但未找到 .exe 文件。</value>
+  </data>
+  <data name="Ui005_ChangelogTip" xml:space="preserve">
+    <value>显示 Xiletrade 更新日志</value>
+  </data>
+  <data name="Ui006_VolumePerHour" xml:space="preserve">
+    <value>交易量 / 小时</value>
+  </data>
+  <data name="Ui007_TestMessage" xml:space="preserve">
+    <value>测试消息</value>
+  </data>
+  <data name="Regex001_Add" xml:space="preserve">
+    <value>添加</value>
+  </data>
+  <data name="Regex002_AddTip" xml:space="preserve">
+    <value>向管理器添加新的正则表达式</value>
+  </data>
+  <data name="Regex003_WebsiteTip" xml:space="preserve">
+    <value>打开 Path of Regex 以创建您自己的正则表达式。</value>
+  </data>
+  <data name="Regex004_CloseTip" xml:space="preserve">
+    <value>关闭正则表达式管理器</value>
+  </data>
+  <data name="Regex005_Expression" xml:space="preserve">
+    <value>正则表达式</value>
+  </data>
+  <data name="Regex006_Copy" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="Regex007_CopyTip" xml:space="preserve">
+    <value>请先打开仓库，再点击将正则表达式粘贴到高亮搜索栏。</value>
+  </data>
+  <data name="Regex008_LengthTip" xml:space="preserve">
+    <value>最多 248 个字符</value>
+  </data>
+  <data name="Regex009_RemoveTip" xml:space="preserve">
+    <value>删除选中的正则表达式</value>
+  </data>
+  <data name="Grammar001_CountedWordForms" xml:space="preserve">
+    <value>[]</value>
+  </data>
+  <data name="Ui008_ProtocolCaption" xml:space="preserve">
+    <value>协议处理程序</value>
+  </data>
+  <data name="Ui009_UnknownProtocolUrl" xml:space="preserve">
+    <value>未知协议 URL：{0}</value>
+  </data>
+  <data name="Ui010_InvalidSessionCookie" xml:space="preserve">
+    <value>浏览器扩展发送了无效的会话 Cookie。</value>
+  </data>
+  <data name="Ui011_SessionCookieCurrent" xml:space="preserve">
+    <value>会话 Cookie 已是最新。</value>
+  </data>
+  <data name="Ui012_ReplaceSessionCookie" xml:space="preserve">
+    <value>是否将已保存的会话 Cookie 替换为浏览器发送的 Cookie？</value>
+  </data>
+  <data name="Ui013_SessionCookieNotSaved" xml:space="preserve">
+    <value>无法保存浏览器发送的会话 Cookie。</value>
+  </data>
+  <data name="Ui014_SessionCookieReceived" xml:space="preserve">
+    <value>已收到浏览器发送的会话 Cookie。</value>
+  </data>
+  <data name="Ui015_TokenLoadError" xml:space="preserve">
+    <value>令牌加载错误</value>
+  </data>
+  <data name="Ui016_TokenSaveError" xml:space="preserve">
+    <value>令牌保存错误</value>
+  </data>
+  <data name="Ui017_ClipboardToolMissing" xml:space="preserve">
+    <value>无法使用剪贴板：未安装“{0}”软件包。
+请使用软件包管理器安装（例如：sudo apt install {0}）。</value>
+  </data>
+  <data name="Ui018_X11Unavailable" xml:space="preserve">
+    <value>全局快捷键不可用：未找到 X11 显示。
+Xiletrade 需要 X11 会话或 XWayland（必须设置 DISPLAY 变量）。</value>
   </data>
 </root>

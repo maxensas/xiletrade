@@ -37,6 +37,7 @@
 
   <ItemGroup>
     <Content Include="Assets\app-icon.ico" />
+    <EmbeddedResource Include="Localization\Strings.json" LogicalName="Xiletrade.Updater.Localization.Strings.json" />
   </ItemGroup>
 
   <ItemGroup>

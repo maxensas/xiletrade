@@ -13,7 +13,6 @@
     <conv:MultiplyConverter x:Key="multiplyConverter" Coefficient="100"/>
     <conv:GreaterThanConverter x:Key="greaterThanZeroConverter" MaxValue="0"/>
     <conv:GreaterThanConverter x:Key="greaterThanTenConverter" MaxValue="10"/>
-    <conv:GetParentConverter x:Key="GetParent" />
     <conv:NinjaMarginConverter x:Key="ninjaMarginConverter"/>
     <conv:NinjaWidthConverter x:Key="ninjaTbWidthConverter" IsTextBlockWidth="True"/>
     <conv:NinjaWidthConverter x:Key="ninjaBtnWidthConverter" IsTextBlockWidth="False"/>
@@ -38,7 +37,6 @@
     <conv:GetSliderRange x:Key="getSliderRangeMin" Min="True" PerCent="30"/>
     <conv:GetSliderRange x:Key="getSliderRangeMax" Min="False" PerCent="30"/>
     <conv:DoublePercentConverter x:Key="doublePercentConverter"/>
-    <conv:ComboBoxForegroundConverter x:Key="comboBoxForegroundConverter"/>
     <conv:ToolTipItemConverter x:Key="toolTipItemConverter"/>
     <conv:GetAffixConverter x:Key="getAffixConverter"/>
     <conv:IsUrlConverter x:Key="isUrlConverter"/>

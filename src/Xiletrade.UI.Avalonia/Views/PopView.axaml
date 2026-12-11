@@ -1,10 +1,11 @@
-<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.PopView"
+﻿<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.PopView"
         xmlns="https://github.com/avaloniaui"
+        xmlns:u="clr-namespace:Xiletrade.UI.Avalonia.Util"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:view="clr-namespace:Xiletrade.UI.Avalonia.Views"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        Title="Popup">
-  Welcome to Avalonia!
+        Title="Xiletrade">
+  <TextBlock u:Localization.Key="Editor028_ComingSoon"/>
 </view:ViewBase>

@@ -94,7 +94,7 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
     private async Task Fetch(object commandParameter) // detail view
     {
         FetchDetailIsEnabled = false;
-        Detail.Total = "Fetching new results...";
+        Detail.Total = Resources.Resources.Main003_PriceFetching;
         var market = _vm.Form.Market[_vm.Form.MarketIndex];
         var sameUser = _vm.Form.SameUser;
         var token = _vm.TaskManager.GetPriceToken();
@@ -277,7 +277,7 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
             Detail.LeftString = string.Empty;
         }
 
-        Detail.Total = Data.ResultData is null ? "ERROR : Can not retreive data from official website !" : string.Empty;
+        Detail.Total = Data.ResultData is null ? Resources.Resources.Ui001_TradeDataUnavailable : string.Empty;
         
         if (Data.ResultData is not null)
         {
@@ -286,10 +286,12 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
                 + " / " + Data.ResultData.Total + " " + Resources.Resources.Main021_ResultsMatch;
         }
 
+        int pricedCount = Data.StatDetail.Begin - (removed + unpriced);
+        var resultWord = Resources.Resources.Main017_Results.ToLowerInvariant();
         Quick.Total = Data.StatDetail.Total > 0
-            /*&& !Quick.Total.Contain(Resources.Resources.Main011_PriceBase)*/ ?
-            Resources.Resources.Main011_PriceBase + " " + (Data.StatDetail.Begin - (removed + unpriced)) + " "
-            + Resources.Resources.Main017_Results.ToLowerInvariant() : string.Empty;
+            ? Resources.Resources.Main011_PriceBase + " " + pricedCount + " "
+                + LocalizedWordFormatter.Select(pricedCount, resultWord, resultWord)
+            : string.Empty;
     }
 
     internal async Task<ResultBar> UpdateWithApi(PricingInfo pricingInfo)

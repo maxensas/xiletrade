@@ -36,4 +36,9 @@ public partial class ConfigView : ViewBase, IConfigView
         Closed -= OnClosed;
         _scope?.Dispose();
     }
+
+    private void ToggleButton_Checked(object sender, System.Windows.RoutedEventArgs e)
+    {
+
+    }
 }

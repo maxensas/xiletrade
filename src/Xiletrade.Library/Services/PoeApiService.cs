@@ -108,7 +108,7 @@ public sealed class PoeApiService
             {
                 return new(ex, abort);
             }
-            _message.Show(ex.GetFormated(), "Result : " + Resources.Resources.Error008_XFetch, MessageStatus.Error);
+            _message.Show(ex.GetFormated(), Resources.Resources.Main017_Results + ": " + Resources.Resources.Error008_XFetch, MessageStatus.Error);
             return new(state: ResultBarSate.NoResult); // added
         }
         return new(_dm, currencys.ListCur, quickSelected);
@@ -544,7 +544,7 @@ public sealed class PoeApiService
             {
                 return new(ex, abort);
             }
-            _message.Show(ex.GetFormated(), "Bulk : " + Resources.Resources.Error008_XFetch, MessageStatus.Error);
+            _message.Show(ex.GetFormated(), Resources.Resources.Main032_cbTotalExchange + ": " + Resources.Resources.Error008_XFetch, MessageStatus.Error);
             return new(state: ResultBarSate.NoResult); // added
         }
         return new();
@@ -632,7 +632,7 @@ public sealed class PoeApiService
             {
                 return new(ex, abort);
             }
-            _message.Show(ex.GetFormated(), "Shop : " + Resources.Resources.Error008_XFetch, MessageStatus.Error);
+            _message.Show(ex.GetFormated(), Resources.Resources.Main206_tabItemShop + ": " + Resources.Resources.Error008_XFetch, MessageStatus.Error);
             return new(state: ResultBarSate.NoResult); // added
         }
         return new();
@@ -650,32 +650,38 @@ public sealed class PoeApiService
             if (daysCount >= 365)
             {
                 double yearCount = Math.Round((double)daysCount / 365, MidpointRounding.ToEven);
-                return (yearCount.ToString(), yearCount > 1 ? Resources.Resources.Main140_Years : Resources.Resources.Main139_Year);// + " ago";
+                return (yearCount.ToString(), LocalizedWordFormatter.Select((long)yearCount,
+                    Resources.Resources.Main139_Year, Resources.Resources.Main140_Years));
             }
             if (daysCount >= 30)
             {
                 double monthCount = Math.Round((double)daysCount / 30, MidpointRounding.ToEven);
-                return (monthCount.ToString(), monthCount > 1 ? Resources.Resources.Main138_Months : Resources.Resources.Main137_Month);// + " ago";
+                return (monthCount.ToString(), LocalizedWordFormatter.Select((long)monthCount,
+                    Resources.Resources.Main137_Month, Resources.Resources.Main138_Months));
             }
             if (daysCount >= 1 && daysCount < 30)
             {
-                return (daysCount.ToString(), daysCount > 1 ? Resources.Resources.Main136_Days : Resources.Resources.Main135_Day);// + " ago";
+                return (daysCount.ToString(), LocalizedWordFormatter.Select(daysCount,
+                    Resources.Resources.Main135_Day, Resources.Resources.Main136_Days));
             }
         }
         if (intervalIndex.Hours > 0)
         {
             int hoursCount = intervalIndex.Hours;
-            return (hoursCount.ToString(), hoursCount > 1 ? Resources.Resources.Main134_Hours : Resources.Resources.Main133_Hour);// + " ago";
+            return (hoursCount.ToString(), LocalizedWordFormatter.Select(hoursCount,
+                Resources.Resources.Main133_Hour, Resources.Resources.Main134_Hours));
         }
         if (intervalIndex.Minutes > 0)
         {
             int minutesCount = intervalIndex.Minutes;
-            return (minutesCount.ToString(), minutesCount > 1 ? Resources.Resources.Main132_Minutes : Resources.Resources.Main131_Minute);// + " ago";
+            return (minutesCount.ToString(), LocalizedWordFormatter.Select(minutesCount,
+                Resources.Resources.Main131_Minute, Resources.Resources.Main132_Minutes));
         }
         if (intervalIndex.Seconds > 0)
         {
             int secondsCount = intervalIndex.Seconds;
-            return (secondsCount.ToString(), secondsCount > 1 ? Resources.Resources.Main130_Seconds : Resources.Resources.Main129_Second);// + " ago";
+            return (secondsCount.ToString(), LocalizedWordFormatter.Select(secondsCount,
+                Resources.Resources.Main129_Second, Resources.Resources.Main130_Seconds));
         }
         return ("0", "error");
     }

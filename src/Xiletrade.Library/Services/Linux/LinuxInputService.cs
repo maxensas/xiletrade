@@ -54,8 +54,7 @@ public sealed class LinuxInputService : IInputService, IDisposable
 
         if (_hook is not { IsAvailable: true })
         {
-            message.Show("Global shortcuts are unavailable : no X11 display was found.\n"
-                + "Xiletrade needs an X11 session or XWayland (the DISPLAY variable must be set).",
+            message.Show(Resources.Resources.Ui018_X11Unavailable,
                 "Xiletrade", MessageStatus.Warning);
         }
 
@@ -63,7 +62,7 @@ public sealed class LinuxInputService : IInputService, IDisposable
         {
             var isPoeFocused = _desktop.IsPoeFocused();
 
-            if (_desktop.IsWindowOpened(Strings.WindowName.Config))
+            if (_view.IsVisibleConfigView())
             {
                 if (!_configViewOpened)
                 {
@@ -114,7 +113,13 @@ public sealed class LinuxInputService : IInputService, IDisposable
 
     private void OnRegisterTimerElapsed(object sender, EventArgs e) => _ui.Invoke(_inputHandler);
 
-    public void EnableHotkeys() => InstallRegisterHotKey();
+    public void EnableHotkeys()
+    {
+        if (!_view.IsVisibleConfigView())
+        {
+            InstallRegisterHotKey();
+        }
+    }
 
     public void DisableHotkeys() => RemoveRegisterHotKey(true);
 
@@ -188,5 +193,5 @@ public sealed class LinuxInputService : IInputService, IDisposable
         }
     }
 
-    private bool IsXiletradeWindowOpened() => _view.IsVisibleMainView() || _desktop.IsXiletradeWindowOpened();
+    private bool IsXiletradeWindowOpened() => _view.IsVisibleMainView() || _view.IsVisibleAuxiliaryView();
 }

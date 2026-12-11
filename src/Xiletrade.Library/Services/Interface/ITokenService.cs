@@ -13,6 +13,7 @@ public interface ITokenService
 
     bool TryInitToken(ReadOnlySpan<char> query, bool useCustom = false);
     bool TryGetToken(out string token, bool useCustom = false);
+    bool DeleteToken(bool useCustom);
     void LoadTokens();
     void ClearTokens();
 }

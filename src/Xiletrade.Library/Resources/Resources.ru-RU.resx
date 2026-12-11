@@ -121,55 +121,55 @@
     <value>Настройки XileTrade</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>Сохрани и закрой</value>
+    <value>Сохранить</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
-    <value>Загрузка по умолчанию</value>
+    <value>По умолчанию</value>
   </data>
   <data name="Config004_btnClose" xml:space="preserve">
     <value>Закрыть</value>
   </data>
   <data name="Config005_tabGeneral" xml:space="preserve">
-    <value>Настройка</value>
+    <value>Общие</value>
   </data>
   <data name="Config006_tabCommon" xml:space="preserve">
-    <value>Общие ключи</value>
+    <value>Основные клавиши</value>
   </data>
   <data name="Config007_tabAdd" xml:space="preserve">
-    <value>разное ключи</value>
+    <value>Дополнительные клавиши</value>
   </data>
   <data name="Config008_tabHelp" xml:space="preserve">
     <value>Помощь</value>
   </data>
   <data name="Config009_lbPref" xml:space="preserve">
-    <value>Предпочтения :</value>
+    <value>Параметры:</value>
   </data>
   <data name="Config010_btnUpdate" xml:space="preserve">
     <value>Обновить</value>
   </data>
   <data name="Config011_lbLeague" xml:space="preserve">
-    <value>Игра и Лига:</value>
+    <value>Игра и лига:</value>
   </data>
   <data name="Config012_lbLang" xml:space="preserve">
-    <value>Язык, Торговый шлюз:</value>
+    <value>Язык и сервер торговли:</value>
   </data>
   <data name="Config013_lbSearch" xml:space="preserve">
-    <value>Параметры поиска :</value>
+    <value>Параметры поиска:</value>
   </data>
   <data name="Config014_lbAge" xml:space="preserve">
-    <value>Продажа с (в днях)</value>
+    <value>Макс. давность (дни)</value>
   </data>
   <data name="Config015_lbMaxResult" xml:space="preserve">
-    <value>Результатов за поиск</value>
+    <value>Результатов на запрос</value>
   </data>
   <data name="Config016_lbItem" xml:space="preserve">
-    <value>вещь</value>
+    <value>предметы</value>
   </data>
   <data name="Config017_lbBulk" xml:space="preserve">
-    <value>масса</value>
+    <value>обмен</value>
   </data>
   <data name="Config018_lbSearchPv" xml:space="preserve">
-    <value>Значение процента поиска :</value>
+    <value>Диапазон значений (%):</value>
   </data>
   <data name="Config019_lbMinPv" xml:space="preserve">
     <value>мин</value>
@@ -178,89 +178,89 @@
     <value>макс</value>
   </data>
   <data name="Config021_lbUniquePv" xml:space="preserve">
-    <value>Уникальные статья</value>
+    <value>Уникальные предметы</value>
   </data>
   <data name="Config022_lbOtherPv" xml:space="preserve">
-    <value>Другие статья</value>
+    <value>Остальные предметы</value>
   </data>
   <data name="Config023_tbDev" xml:space="preserve">
-    <value>разра</value>
+    <value>Разработчик</value>
   </data>
   <data name="Config024_lbStartup" xml:space="preserve">
-    <value>На старте :</value>
+    <value>При запуске:</value>
   </data>
   <data name="Config025_lbWhisper" xml:space="preserve">
-    <value>Сообщения шепотом :</value>
+    <value>Личные сообщения:</value>
   </data>
   <data name="Config026_checkStartupMessage" xml:space="preserve">
-    <value>Удалить сообщение</value>
+    <value>Без приветствия</value>
   </data>
   <data name="Config027_checkUpdate" xml:space="preserve">
-    <value>Проверка обновления</value>
+    <value>Проверять обновления</value>
   </data>
   <data name="Config028_checkWhisperAuto" xml:space="preserve">
-    <value>Автомат вставка сделок</value>
+    <value>Вставлять сообщения</value>
   </data>
   <data name="Config029_lbAutoSel" xml:space="preserve">
-    <value>Автомат выбор :</value>
+    <value>Автоматический выбор:</value>
   </data>
   <data name="Config030_checkCorrupt" xml:space="preserve">
-    <value>Оскверненный</value>
+    <value>Осквернение</value>
   </data>
   <data name="Config031_checkHideSameOccurs" xml:space="preserve">
-    <value>Сводные результаты</value>
+    <value>Объединять</value>
   </data>
   <data name="Config032_checkPseudo" xml:space="preserve">
-    <value>Псевдоаффикс</value>
+    <value>Псевдосвойства</value>
   </data>
   <data name="Config033_checkSearchType" xml:space="preserve">
-    <value>По товарной базе</value>
+    <value>По базовому типу</value>
   </data>
   <data name="Config034_checkTotalDps" xml:space="preserve">
-    <value>Всего УВС</value>
+    <value>Общий УВС</value>
   </data>
   <data name="Config035_checkTotalArmourStats" xml:space="preserve">
-    <value>Местный Бр/Эне/Ук</value>
+    <value>Броня / ЭЩ / уклонение</value>
   </data>
   <data name="Config036_checkTotalLife" xml:space="preserve">
-    <value>Общая жизнь</value>
+    <value>Всего здоровья</value>
   </data>
   <data name="Config037_checkGlobalEs" xml:space="preserve">
-    <value>Глобальный Эне</value>
+    <value>Глобальный ЭЩ</value>
   </data>
   <data name="Config038_checkTotalResists" xml:space="preserve">
-    <value>Общие сопротивления</value>
+    <value>Сумма сопротивлений</value>
   </data>
   <data name="Config039_lbExplicits" xml:space="preserve">
-    <value>Явный выбор модов :</value>
+    <value>Выбор явных свойств:</value>
   </data>
   <data name="Config040_checkExplicitsUniques" xml:space="preserve">
     <value>Уникальные</value>
   </data>
   <data name="Config041_checkExplicitsNonUniques" xml:space="preserve">
-    <value>Не уникальные</value>
+    <value>Неуникальные</value>
   </data>
   <data name="Config042_checkCrafted" xml:space="preserve">
-    <value>Создано</value>
+    <value>Ремесленные</value>
   </data>
   <data name="Config043_lbImplicits" xml:space="preserve">
-    <value>Неявный выбор модов:</value>
+    <value>Выбор собственных свойств:</value>
   </data>
   <data name="Config044_checkImplicits" xml:space="preserve">
-    <value>Завсегдатаи</value>
+    <value>Обычные</value>
   </data>
   <data name="Config045_checkCorruptions" xml:space="preserve">
-    <value>Коррупции</value>
+    <value>От осквернения</value>
   </data>
   <data name="Config046_checkEnchants" xml:space="preserve">
-    <value>Чары</value>
+    <value>Зачарования</value>
   </data>
   <data name="Config047_lbTip" xml:space="preserve">
-    <value>СОВЕТ. Наведите указатель мыши на метку функции, чтобы просмотреть подробности.</value>
+    <value>СОВЕТ: наведите указатель мыши на название функции, чтобы увидеть подробности.</value>
   </data>
   <data name="Config048_btnUpdateTip" xml:space="preserve">
-    <value>Получать лиги и фильтровать данные с официального сайта.
-перезапуск необходим для загрузки новых фильтров.</value>
+    <value>Загрузить данные о лигах и фильтрах с официального сайта.
+Для применения новых фильтров перезапустите Xiletrade.</value>
   </data>
   <data name="Config049_lbLeagueTip" xml:space="preserve">
     <value>Выберите свою текущую лигу.</value>
@@ -269,89 +269,89 @@
     <value>Выберите язык, используемый в игре и Xiletrade.</value>
   </data>
   <data name="Config051_lbSearchTip" xml:space="preserve">
-    <value>Разрешить поиск с ограничением по дате.</value>
+    <value>Ограничивает поиск по дате размещения предмета на продажу.</value>
   </data>
   <data name="Config052_lbAgeTip" xml:space="preserve">
-    <value>Разрешить поиск с ограничением по дате.</value>
+    <value>Искать предметы, выставленные на продажу не более указанного числа дней назад.</value>
   </data>
   <data name="Config053_lbMaxResultTip" xml:space="preserve">
-    <value>Позволяет установить максимальное количество результатов для первого поиска (не для дополнительных выборок).
-Будьте осторожны, не используйте высокие значения, если вы оцениваете слишком много товаров за короткое время! Официальный торговый сайт имеет ограничение на количество запросов на IP-адрес.</value>
+    <value>Задаёт максимальное число результатов при первом запросе. Дополнительная загрузка результатов не учитывается.
+Не задавайте слишком большое значение, если оцениваете много предметов за короткое время: официальный сайт торговли ограничивает число запросов с одного IP-адреса.</value>
   </data>
   <data name="Config054_lbSearchPvTip" xml:space="preserve">
-    <value>Позволяют вам рассчитать процент от текущего значения элемента для каждого мода в минимальном и максимальном полях.</value>
+    <value>Задаёт минимальные и максимальные значения свойств в процентах от значений на проверяемом предмете.</value>
   </data>
   <data name="Config055_lbWhisperTip" xml:space="preserve">
-    <value>Позволяет автоматически вставлять новые сообщения шепотом из буфера обмена.
-Сначала убедитесь, что ваша консоль чата закрыта!</value>
+    <value>Автоматически вставляет новые личные сообщения из буфера обмена.
+Перед использованием закройте игровой чат!</value>
   </data>
   <data name="Config056_checkStartupMessageTip" xml:space="preserve">
-    <value>Позволяет отключить загрузочное сообщение.</value>
+    <value>Отключает приветственное сообщение при запуске.</value>
   </data>
   <data name="Config057_checkUpdateTip" xml:space="preserve">
-    <value>Проверяет, была ли выпущена новая версия Xiletrade при каждом запуске.</value>
+    <value>Проверяет наличие новой версии Xiletrade при каждом запуске.</value>
   </data>
   <data name="Config058_checkWhisperAutoTip" xml:space="preserve">
-    <value>Автоматическая вставка торговых сообщений.</value>
+    <value>Автоматически вставляет торговые сообщения.</value>
   </data>
   <data name="Config059_checkCorruptTip" xml:space="preserve">
-    <value>Автоматически выбрать поврежденный вариант, если элемент поврежден.</value>
+    <value>Автоматически выбирает фильтр осквернения, если предмет осквернён.</value>
   </data>
   <data name="Config060_checkHideSameOccursTip" xml:space="preserve">
-    <value>Автоматический выбор агрегированных результатов для перегруппировки и игнорирования фиксации цен.
-Вы можете получить дополнительные результаты, если количество мало.</value>
+    <value>Автоматически объединяет результаты, чтобы уменьшить влияние объявлений с искусственно заниженными ценами.
+Если результатов недостаточно, можно загрузить дополнительные.</value>
   </data>
   <data name="Config061_checkPseudoTip" xml:space="preserve">
-    <value>Автоматический выбор (псевдо) аффикса для каждого поиска.</value>
+    <value>Автоматически выбирает псевдосвойства при каждом поиске.</value>
   </data>
   <data name="Config062_checkSearchTypeTip" xml:space="preserve">
-    <value>Автоматический выбор по базовому типу элемента для каждого поиска.
-Исключения: уникальные и обычные предметы, карты, div-карты, пойманные звери, драгоценные камни, фляги и пророчества.</value>
+    <value>Автоматически включает поиск по базовому типу предмета.
+Исключения: уникальные и обычные предметы, карты, гадальные карты, пойманные звери, камни, флаконы и пророчества.</value>
   </data>
   <data name="Config063_checkTotalDpsTip" xml:space="preserve">
-    <value>Автоматический выбор общего урона в секунду, если поиск основан на оружии.</value>
+    <value>Автоматически выбирает общий урон в секунду при оценке оружия.</value>
   </data>
   <data name="Config064_checkTotalArmourStatsTip" xml:space="preserve">
-    <value>Автоматический выбор общей брони, энергетического щита или уклонения. Только на броне (не на украшениях)</value>
+    <value>Автоматически выбирает итоговые значения брони, энергетического щита или уклонения на предмете. Только для доспехов, не для украшений.</value>
   </data>
   <data name="Config065_checkTotalLifeTip" xml:space="preserve">
-    <value>Автоматический выбор общего показателя жизни при обнаружении дополнительной ценности жизни.
-Отмените выбор всех значений модов жизни! (не уникальные)</value>
+    <value>Автоматически выбирает суммарное здоровье, если на предмете есть прибавка к здоровью.
+При этом снимает выбор с отдельных свойств здоровья. Не применяется к уникальным предметам.</value>
   </data>
   <data name="Config066_checkGlobalEsTip" xml:space="preserve">
-    <value>Автоматический выбор статистики глобального энергетического щита. когда встречается дополнительное значение es.
-Отмените выбор всех значений мода es! (не уникальные)</value>
+    <value>Автоматически выбирает глобальный энергетический щит, если на предмете есть прибавка к нему.
+При этом снимает выбор с отдельных свойств энергетического щита. Не применяется к уникальным предметам.</value>
   </data>
   <data name="Config067_checkTotalResistsTip" xml:space="preserve">
-    <value>Автоматический выбор общего значения сопротивления при обнаружении дополнительного значения сопротивления.
-Отмените выбор всех значений модуля сопротивления! (не уникальные)</value>
+    <value>Автоматически выбирает сумму сопротивлений, если на предмете есть прибавка к сопротивлению.
+При этом снимает выбор с отдельных свойств сопротивлений. Не применяется к уникальным предметам.</value>
   </data>
   <data name="Config068_lbExplicitsTip" xml:space="preserve">
-    <value>Разрешить поиск выбранных явных модов.</value>
+    <value>Позволяет выбирать явные свойства для поиска.</value>
   </data>
   <data name="Config069_checkExplicitsUniquesTip" xml:space="preserve">
-    <value>Автоматический выбор всех модов для каждого поиска (влияет только на карты).</value>
+    <value>Автоматически выбирает все явные свойства уникальных предметов. Для карт выбирает только влияния.</value>
   </data>
   <data name="Config070_checkExplicitsNonUniquesTip" xml:space="preserve">
-    <value>Автоматический выбор всех модов для каждого поиска (влияет только на карты).</value>
+    <value>Автоматически выбирает все явные свойства неуникальных предметов. Для карт выбирает только влияния.</value>
   </data>
   <data name="Config071_checkCraftedTip" xml:space="preserve">
-    <value>Автоматический выбор всех созданных модов.</value>
+    <value>Автоматически выбирает все ремесленные свойства.</value>
   </data>
   <data name="Config072_lbImplicitsTip" xml:space="preserve">
-    <value>Позволяет искать выбранные неявные моды.</value>
+    <value>Позволяет выбирать собственные свойства для поиска.</value>
   </data>
   <data name="Config073_checkImplicitsTip" xml:space="preserve">
-    <value>Автоматический выбор нормальных имплицитов.</value>
+    <value>Автоматически выбирает обычные собственные свойства.</value>
   </data>
   <data name="Config074_checkCorruptionsTip" xml:space="preserve">
-    <value>Автоматический выбор всех последствий коррупции.</value>
+    <value>Автоматически выбирает все собственные свойства от осквернения.</value>
   </data>
   <data name="Config075_checkEnchantsTip" xml:space="preserve">
-    <value>Автоматический выбор всех чар.</value>
+    <value>Автоматически выбирает все зачарования.</value>
   </data>
   <data name="Config076_lbComFeatures" xml:space="preserve">
-    <value>Особенности  :</value>
+    <value>Функции:</value>
   </data>
   <data name="Config077_lbPrice" xml:space="preserve">
     <value>Проверка цены</value>
@@ -366,267 +366,267 @@
     <value>Закрыть окно</value>
   </data>
   <data name="Config081_lbSyndicate" xml:space="preserve">
-    <value>Совет синдиката</value>
+    <value>Таблица Синдиката</value>
   </data>
   <data name="Config082_lbIncursion" xml:space="preserve">
-    <value>Храмовая доска</value>
+    <value>Таблица храма</value>
   </data>
   <data name="Config083_lbAdmin" xml:space="preserve">
-    <value>Запустите Xiletrade с правами админ :</value>
+    <value>Запускайте Xiletrade от имени администратора:</value>
   </data>
   <data name="Config084_lbTcp" xml:space="preserve">
-    <value>Быстрый выход из TCP</value>
+    <value>Быстрый выход (TCP)</value>
   </data>
   <data name="Config085_lbBrowser" xml:space="preserve">
-    <value>Используя ваш браузер :</value>
+    <value>В браузере:</value>
   </data>
   <data name="Config086_lbWiki" xml:space="preserve">
-    <value>Показать в Poe Wiki</value>
+    <value>Показать на PoE Wiki</value>
   </data>
   <data name="Config087_lbNinja" xml:space="preserve">
-    <value>Показать на Poe Ninja</value>
+    <value>Показать на poe.ninja</value>
   </data>
   <data name="Config088_lbLab" xml:space="preserve">
-    <value>Открыть Poe Lab</value>
+    <value>Открыть PoE Lab</value>
   </data>
   <data name="Config089_lbData" xml:space="preserve">
-    <value>Открыть Poe DB</value>
+    <value>Открыть PoEDB</value>
   </data>
   <data name="Config090_lbCustom1" xml:space="preserve">
-    <value>Открыть пользовательскую</value>
+    <value>Открыть свою ссылку</value>
   </data>
   <data name="Config091_lbCustom2" xml:space="preserve">
-    <value>Открыть пользовательскую</value>
+    <value>Открыть свою ссылку</value>
   </data>
   <data name="Config092_lbPriceTip" xml:space="preserve">
-    <value>Отображение окна поиска цен при нажатии на предмет в игре с помощью ярлыка.</value>
+    <value>Открывает окно проверки цены предмета под указателем мыши при нажатии сочетания клавиш в игре.</value>
   </data>
   <data name="Config093_lbBulkExTip" xml:space="preserve">
-    <value>Отображает окно пользовательского поиска, из которого также можно запускать живой поиск.</value>
+    <value>Открывает окно пользовательского поиска, из которого также можно запустить живой поиск.</value>
   </data>
   <data name="Config094_lbSettingsWinTip" xml:space="preserve">
-    <value>Отобразить окно настроек Xiletrade.</value>
+    <value>Открывает окно настроек Xiletrade.</value>
   </data>
   <data name="Config095_lbCloseWinTip" xml:space="preserve">
-    <value>Закройте текущее окно Xiletrade переднего плана.</value>
+    <value>Закрывает активное окно Xiletrade.</value>
   </data>
   <data name="Config096_lbSyndicateTip" xml:space="preserve">
-    <value>Открыть напоминание о синдикате в игре.</value>
+    <value>Открывает справочную таблицу Синдиката поверх игры.</value>
   </data>
   <data name="Config097_lbIncursionTip" xml:space="preserve">
-    <value>Напоминание об открытии храма в игре.</value>
+    <value>Открывает справочную таблицу храма поверх игры.</value>
   </data>
   <data name="Config098_lbTcpTip" xml:space="preserve">
-    <value>Работает только в том случае, если вы запускаете Xiletrade от имени администратора:
-Позволяет быстро отключиться от игры (без использования консоли чата).</value>
+    <value>Работает только при запуске Xiletrade от имени администратора.
+Позволяет быстро отключиться от игры без использования чата.</value>
   </data>
   <data name="Config099_lbWikiTip" xml:space="preserve">
-    <value>Откройте поиск https://pathofexile.gamepedia.com, когда вы нажмете на предмет в игре с помощью ярлыка.</value>
+    <value>Открывает поиск на PoE Wiki для предмета под указателем мыши при нажатии сочетания клавиш в игре.</value>
   </data>
   <data name="Config100_lbNinjaTip" xml:space="preserve">
-    <value>Откройте поиск https://poe.ninja, когда вы нажмете на предмет в игре с помощью ярлыка.</value>
+    <value>Открывает поиск на https://poe.ninja для предмета под указателем мыши при нажатии сочетания клавиш в игре.</value>
   </data>
   <data name="Config101_lbLabTip" xml:space="preserve">
-    <value>Откройте https://www.poelab.com (используется для ежедневных макетов лабиринта).</value>
+    <value>Открывает https://www.poelab.com со схемами ежедневного Лабиринта.</value>
   </data>
   <data name="Config102_lbDataTip" xml:space="preserve">
-    <value>Откройте https://poedb.tw: Полезный веб-сайт, используемый для создания предметов.</value>
+    <value>Открывает https://poedb.tw — справочник для создания и улучшения предметов.</value>
   </data>
   <data name="Config103_lbCustom1Tip" xml:space="preserve">
-    <value>Установите ссылку на свой собственный сайт</value>
+    <value>Задайте собственную ссылку на сайт.</value>
   </data>
   <data name="Config104_lbCustom2Tip" xml:space="preserve">
-    <value>Установите ссылку на свой собственный сайт</value>
+    <value>Задайте собственную ссылку на сайт.</value>
   </data>
   <data name="Config105_lbChatKey" xml:space="preserve">
-    <value>Ярлык для чата</value>
+    <value>Клавиша чата</value>
   </data>
   <data name="Config106_lbHideout" xml:space="preserve">
-    <value>Иди в свое убежище</value>
+    <value>В своё убежище</value>
   </data>
   <data name="Config107_lbResync" xml:space="preserve">
-    <value>Ручная синхро сервером</value>
+    <value>Синхронизация с сервером</value>
   </data>
   <data name="Config108_lbPaste" xml:space="preserve">
-    <value>Вставить шепотом сооб</value>
+    <value>Вставить личное сообщение</value>
   </data>
   <data name="Config109_lbExit" xml:space="preserve">
-    <value>Выход к выбору персонажа</value>
+    <value>К выбору персонажа</value>
   </data>
   <data name="Config110_btnList" xml:space="preserve">
-    <value>Список</value>
+    <value>Список команд</value>
   </data>
   <data name="Config111_lbAction" xml:space="preserve">
-    <value>Действие с последней PM (шепотом) :</value>
+    <value>Действия с последним собеседником:</value>
   </data>
   <data name="Config112_lbJoinTrade" xml:space="preserve">
     <value>Торговый канал</value>
   </data>
   <data name="Config113_lbJoinGlobal" xml:space="preserve">
-    <value>Глобальный</value>
+    <value>Общий канал</value>
   </data>
   <data name="Config114_lbAfk" xml:space="preserve">
-    <value>Вдали от клавиатуры</value>
+    <value>Нет на месте</value>
   </data>
   <data name="Config115_lbAutoReply" xml:space="preserve">
-    <value>Автоответчик</value>
+    <value>Автоответ</value>
   </data>
   <data name="Config116_lbDnd" xml:space="preserve">
-    <value>Не беспокойте</value>
+    <value>Не беспокоить</value>
   </data>
   <data name="Config117_lbActionGroup" xml:space="preserve">
-    <value>Действие с группой :</value>
+    <value>Действия с группой:</value>
   </data>
   <data name="Config118_lbChatKeyTip" xml:space="preserve">
-    <value>Установите горячую клавишу чата, используемую в игре, по умолчанию : ввод</value>
+    <value>Задайте клавишу открытия игрового чата. По умолчанию: Enter.</value>
   </data>
   <data name="Config119_lbHideoutTip" xml:space="preserve">
-    <value>Позвольте вам быстро добраться до вашего убежища.</value>
+    <value>Позволяет быстро переместиться в своё убежище.</value>
   </data>
   <data name="Config120_lbResyncTip" xml:space="preserve">
-    <value>Заставьте ваш игровой клиент повторно синхронизироваться с сервером.</value>
+    <value>Принудительно синхронизирует игровой клиент с сервером.</value>
   </data>
   <data name="Config121_lbPasteTip" xml:space="preserve">
-    <value>Позволяет вставлять в игру (без фокуса окна) ваш торговый чат, скопированный в буфер обмена
-с торгового веб-сайта, поддерживает любой язык.</value>
+    <value>Вставляет в игровой чат торговое сообщение, скопированное с сайта торговли, без переключения на окно игры.
+Поддерживаются сообщения на любом языке.</value>
   </data>
   <data name="Config122_lbExitTip" xml:space="preserve">
-    <value>Позволяет выйти из текущего игрового сеанса и показать выбор персонажа.</value>
+    <value>Завершает текущий игровой сеанс и открывает экран выбора персонажа.</value>
   </data>
   <data name="Config123_btnListTip" xml:space="preserve">
-    <value>Позвольте вам увидеть каждую команду чата подробно.</value>
+    <value>Показывает подробное описание команд чата.</value>
   </data>
   <data name="Config124_lbJoinTradeTip" xml:space="preserve">
-    <value>Позвольте вам присоединиться к вашему любимому каналу торгового чата одним щелчком мыши.</value>
+    <value>Подключает к выбранному каналу торгового чата одним нажатием.</value>
   </data>
   <data name="Config125_lbJoinGlobalTip" xml:space="preserve">
-    <value>Позвольте вам присоединиться к вашему любимому глобальному каналу чата одним щелчком мыши.</value>
+    <value>Подключает к выбранному каналу общего чата одним нажатием.</value>
   </data>
   <data name="Config126_lbAfkTip" xml:space="preserve">
-    <value>Позволяет вам настроить пользовательское сообщение афк.</value>
+    <value>Позволяет задать своё сообщение для режима «Нет на месте».</value>
   </data>
   <data name="Config127_lbAutoReplyTip" xml:space="preserve">
-    <value>Позвольте вам настроить автоответчик.</value>
+    <value>Позволяет задать сообщение автоответа.</value>
   </data>
   <data name="Config128_lbDndTip" xml:space="preserve">
-    <value>Позволяет активировать режим "Не беспокоить" с помощью собственного сообщения.
-Вам нужно использовать /dnd в чате, чтобы отключить его!</value>
+    <value>Включает режим «Не беспокоить» с вашим сообщением.
+Чтобы отключить этот режим, введите /dnd в чате.</value>
   </data>
   <data name="Config129_lbWhisperInviteTip" xml:space="preserve">
-    <value>Позволяет пригласить последнего шепотом человека.</value>
+    <value>Приглашает в группу последнего собеседника из личных сообщений.</value>
   </data>
   <data name="Config130_lbWhisperTradeTip" xml:space="preserve">
-    <value>Позвольте вам торговать с человеком, о котором шептали последним. Используйте его осторожно!</value>
+    <value>Предлагает обмен последнему собеседнику из личных сообщений. Используйте осторожно!</value>
   </data>
   <data name="Config131_lbWhisperWhoisTip" xml:space="preserve">
-    <value>Разрешить /whois последний прошептал.</value>
+    <value>Показывает информацию о последнем собеседнике из личных сообщений с помощью команды /whois.</value>
   </data>
   <data name="Config132_lbWhisperReplyTip" xml:space="preserve">
-    <value>Позвольте вам ответить последнему прошептанному человеку.
-Полезно, чтобы поблагодарить людей или попросить их подождать перед сделкой.</value>
+    <value>Отвечает последнему собеседнику из личных сообщений.
+Удобно, чтобы поблагодарить игрока или попросить его подождать перед обменом.</value>
   </data>
   <data name="Config133_lbGroupInviteTip" xml:space="preserve">
-    <value>Разрешить вам пригласить указанного персонажа в свою группу.</value>
+    <value>Приглашает указанного персонажа в вашу группу.</value>
   </data>
   <data name="Config134_lbGroupKickTip" xml:space="preserve">
-    <value>Разрешить вам выгнать указанного персонажа из вашей группы.</value>
+    <value>Исключает указанного персонажа из вашей группы.</value>
   </data>
   <data name="Config135_lbGroupLeaveTip" xml:space="preserve">
-    <value>Позвольте вам покинуть группу. Он использует функцию /kick, вам нужно установить собственное имя персонажа.</value>
+    <value>Позволяет покинуть группу с помощью команды /kick. Для этого укажите имя своего персонажа.</value>
   </data>
   <data name="Config136_lbHelp1" xml:space="preserve">
-    <value>Вы столкнулись с ошибкой или ненормальным поведением инструмента?</value>
+    <value>Столкнулись с ошибкой или некорректной работой программы?</value>
   </data>
   <data name="Config137_lbHelp2" xml:space="preserve">
     <value>Сообщить о проблеме</value>
   </data>
   <data name="Config138_tbIssues" xml:space="preserve">
-    <value>Убедитесь, что вы предоставили всю информацию, чтобы воспроизвести проблему и найти решение. Для проверки цены: предоставьте данные о товаре (скопируйте информацию о товаре) при открытии выпуска.</value>
+    <value>Опишите, как воспроизвести проблему. Если ошибка связана с проверкой цены, приложите данные предмета: наведите на него указатель в игре и нажмите Ctrl+C.</value>
   </data>
   <data name="Config139_lbHelp3" xml:space="preserve">
-    <value>Вам нравится проект и вы хотите протянуть руку помощи?</value>
+    <value>Вам нравится проект и вы хотите помочь?</value>
   </data>
   <data name="Config140_lbHelp4" xml:space="preserve">
     <value>Пожертвовать любую сумму</value>
   </data>
   <data name="Config141_lbHelp5" xml:space="preserve">
-    <value>Вы можете стать новым покровителем.</value>
+    <value>Вы можете поддерживать проект регулярно.</value>
   </data>
   <data name="Config142_lbHelp6" xml:space="preserve">
-    <value>Что дальше ?</value>
+    <value>Что дальше?</value>
   </data>
   <data name="Config143_tbHelp" xml:space="preserve">
-    <value>Собственно работаю над переводами и новой функцией спасибо хорошим людям, которые поддерживают проект.</value>
+    <value>Сейчас идёт работа над переводами и новой функцией в знак благодарности тем, кто поддерживает проект.</value>
   </data>
   <data name="Config144_btnGithubTip" xml:space="preserve">
-    <value>Откройте управление проблемами Github.</value>
+    <value>Открывает страницу сообщений об ошибках на GitHub.</value>
   </data>
   <data name="Config145_btnDonateTip" xml:space="preserve">
-    <value>Откройте страницу пожертвований Paypal.</value>
+    <value>Открывает страницу пожертвований PayPal.</value>
   </data>
   <data name="Config146_btnLiberapayTip" xml:space="preserve">
-    <value>Открыть сайт liberapay (как у патреона)</value>
+    <value>Открывает Liberapay — сайт для регулярной поддержки проектов.</value>
   </data>
   <data name="Config147_cbLanguageTip" xml:space="preserve">
-    <value>Вы должны сохранить свои настройки, прежде чем они вступят в силу.</value>
+    <value>Чтобы смена языка вступила в силу, сохраните настройки.</value>
   </data>
   <data name="Config148_checkTierMin" xml:space="preserve">
-    <value>Мин. Диапа уров</value>
+    <value>Минимум тира</value>
   </data>
   <data name="Config149_checkTierMinTip" xml:space="preserve">
-    <value>Автоматически устанавливает все значения мода на минимальные значения диапазона уровней
-(ТОЛЬКО для неуникальных предметов).</value>
+    <value>Автоматически задаёт для всех свойств минимальные значения в пределах их тира.
+Только для неуникальных предметов.</value>
   </data>
   <data name="Config150_lblTimeout" xml:space="preserve">
-    <value>Лимит ожидания</value>
+    <value>Время ожидания</value>
   </data>
   <data name="Config151_lblTimeoutTip" xml:space="preserve">
-    <value>Ограничение времени ожидания запроса GGG (торговый/выборочный API)
-в секундах перед отменой.</value>
+    <value>Максимальное время ожидания ответа от торгового API GGG в секундах.
+По истечении этого времени запрос отменяется.</value>
   </data>
   <data name="Config152_lbHelp7" xml:space="preserve">
     <value>Вступить в сообщество</value>
   </data>
   <data name="Config153_btnDiscordTip" xml:space="preserve">
-    <value>Следуйте приглашению на discord.gg.</value>
+    <value>Открывает приглашение на сервер Discord.</value>
   </data>
   <data name="Config154_checkFilter" xml:space="preserve">
-    <value>Обновлять фильтры</value>
+    <value>Автообновление фильтров</value>
   </data>
   <data name="Config155_checkFilterTip" xml:space="preserve">
-    <value>Автоматически обновлять все фильтры, используемые Xiletrade при запуске
-(из репозитория github и официального сайта GGG)</value>
+    <value>Автоматически обновляет все фильтры Xiletrade при запуске.
+Источники: репозиторий GitHub и официальный сайт GGG.</value>
   </data>
   <data name="Config156_checkCtrlWheel" xml:space="preserve">
-    <value>Будет отправлять щелчок левой кнопкой мыши при каждом нажатии колесика мыши с удержанием клавиши CTRL.
-Работает только при активном окне игры POE.</value>
+    <value>Каждый шаг прокрутки колеса мыши с зажатой клавишей Ctrl выполняет щелчок левой кнопкой мыши.
+Работает только при активном окне Path of Exile.</value>
   </data>
   <data name="Config157_lbRegex" xml:space="preserve">
-    <value>Менеджер выражений</value>
+    <value>Регулярные выражения</value>
   </data>
   <data name="Config158_lbRegexTip" xml:space="preserve">
-    <value>Отобразить окно менеджера регулярных выражений Xiletrade.</value>
+    <value>Открывает менеджер регулярных выражений Xiletrade.</value>
   </data>
   <data name="Config159_cbGameConfigTip" xml:space="preserve">
     <value>Выберите версию игры.</value>
   </data>
   <data name="Config160_lbBindMouse" xml:space="preserve">
-    <value>CTRL + колесо мыши:</value>
+    <value>Ctrl + колесо мыши:</value>
   </data>
   <data name="Config161_checkLeftClick" xml:space="preserve">
-    <value>Привязать к левому щелчку</value>
+    <value>Щелчок левой кнопкой</value>
   </data>
   <data name="Config162_checkReducePercentage" xml:space="preserve">
-    <value>Умень мини значе</value>
+    <value>Снижать минимум</value>
   </data>
   <data name="Config163_checkReducePercentageTip" xml:space="preserve">
-    <value>Уменьшите все минимальные значения на 10%, чтобы найти большее сходство с вашим поиском элемента.</value>
+    <value>Уменьшает все минимальные значения на 10%, чтобы находить больше похожих предметов.</value>
   </data>
   <data name="Config164_userInterfaceScale" xml:space="preserve">
     <value>Масштаб интерфейса:</value>
   </data>
   <data name="Config165_userInterfaceScaleTip" xml:space="preserve">
-    <value>Позволяет настраивать уровень масштаба всех окон Xiletrade.</value>
+    <value>Изменяет масштаб всех окон Xiletrade.</value>
   </data>
   <data name="Config166_priceCheckWindow" xml:space="preserve">
     <value>Окно проверки цен:</value>
@@ -635,59 +635,57 @@
     <value>Непрозрачность:</value>
   </data>
   <data name="Config168_opacityTip" xml:space="preserve">
-    <value>Позволяет настраивать уровень непрозрачности окна проверки цен для использования интеллектуального наложения с Path of Exile.</value>
+    <value>Изменяет непрозрачность окна проверки цен, чтобы его было удобнее использовать поверх Path of Exile.</value>
   </data>
   <data name="Config169_autoCloseTip" xml:space="preserve">
-    <value>Позволяет настроить автоматическое закрытие окна проверки цен. Подробности:
-1) Xiletrade необходимо активировать, предварительно щелкнув по окну.
-2) Оно автоматически закроется при повторном щелчке в игровом клиенте.</value>
+    <value>Автоматически закрывает окно проверки цены, когда окно Xiletrade перестаёт быть активным.</value>
   </data>
   <data name="Config170_donate" xml:space="preserve">
-    <value>Все бесплатное и открытое программное обеспечение требует финансовой поддержки, чтобы избежать рекламы. Если вы удовлетворены долгосрочным использованием программного обеспечения, рассмотрите возможность внесения вклада.</value>
+    <value>Бесплатным программам с открытым исходным кодом нужна финансовая поддержка, чтобы обходиться без рекламы. Если вы пользуетесь Xiletrade и довольны им, поддержите проект.</value>
   </data>
   <data name="Config171_discord" xml:space="preserve">
-    <value>Не стесняйтесь присоединяться к серверу Discord по любым вопросам, касающимся использования и разработки программного обеспечения.</value>
+    <value>Присоединяйтесь к серверу Discord, чтобы задать вопросы об использовании и разработке Xiletrade.</value>
   </data>
   <data name="Config172_coe" xml:space="preserve">
-    <value>Импорт в Craft of Exile.</value>
+    <value>Импорт в Craft of Exile</value>
   </data>
   <data name="Config173_coeTip" xml:space="preserve">
-    <value>Импортировать выбранный элемент напрямую в CoE (Craft of Exile)</value>
+    <value>Импортирует выбранный предмет напрямую в CoE (Craft of Exile).</value>
   </data>
   <data name="Config174_hkConflictMessage" xml:space="preserve">
-    <value>Эта горячая клавиша уже зарегистрирована.
-Хотите перезаписать предыдущую?</value>
+    <value>Это сочетание клавиш уже используется.
+Заменить прежнее назначение?</value>
   </data>
   <data name="Config175_hkConflictCaption" xml:space="preserve">
     <value>Обнаружен конфликт!</value>
   </data>
   <data name="Config176_autoUnselect" xml:space="preserve">
-    <value>Авто-снятие :</value>
+    <value>Автоматическое снятие выбора:</value>
   </data>
   <data name="Config177_autoUnselectTip" xml:space="preserve">
-    <value>Позволяет автоматически снимать выбор модификаторов перед поиском, с приоритетом над автоматическим выбором.</value>
+    <value>Автоматически снимает выбор со свойств перед поиском. Имеет приоритет над автоматическим выбором.</value>
   </data>
   <data name="Config178_modifierLevel" xml:space="preserve">
-    <value>мод. ниже ур.</value>
+    <value>Свойства ниже уровня</value>
   </data>
   <data name="Config179_modifierLevelTip" xml:space="preserve">
-    <value>При включении этой опции по умолчанию будут сняты все модификаторы со значением ниже заданного числового значения.</value>
+    <value>Автоматически снимает выбор со свойств, уровень которых ниже указанного. Не применяется к уникальным предметам.</value>
   </data>
   <data name="Config180_totalAttribute" xml:space="preserve">
-    <value>Общие атрибуты</value>
+    <value>Сумма характеристик</value>
   </data>
   <data name="Config181_totalAttributeTip" xml:space="preserve">
-    <value>Автоматически выбирает характеристику «Общие атрибуты», когда обнаружено дополнительное значение атрибута.
-Это снимет выбор со всех значений модификаторов атрибутов (кроме уникальных).</value>
+    <value>Автоматически выбирает сумму характеристик, если на предмете есть прибавка к характеристикам.
+При этом снимает выбор с отдельных свойств характеристик. Не применяется к уникальным предметам.</value>
   </data>
   <data name="Config182_tabExtension" xml:space="preserve">
     <value>Расширение</value>
   </data>
   <data name="Config183_extTagline" xml:space="preserve">
-    <value>Отправляет cookie сессии Path of Exile в Xiletrade одним кликом, без копирования. Нужно для живого поиска и всех функций, требующих входа в аккаунт.</value>
+    <value>Передаёт cookie сеанса Path of Exile в Xiletrade одним нажатием. Нужен для живого поиска и других функций, требующих входа в учётную запись.</value>
   </data>
   <data name="Config184_extInstall" xml:space="preserve">
-    <value>Установка</value>
+    <value>Установить</value>
   </data>
   <data name="Config185_extChromeInfo" xml:space="preserve">
     <value>Также Edge, Brave, Opera…</value>
@@ -708,29 +706,29 @@
     <value>Установите расширение в браузер.</value>
   </data>
   <data name="Config191_extStep2" xml:space="preserve">
-    <value>Войдите на официальный сайт торговли.</value>
+    <value>Войдите в свою учётную запись на официальном сайте торговли.</value>
   </data>
   <data name="Config192_extStep3" xml:space="preserve">
     <value>Нажмите на значок расширения, затем «Отправить» и разрешите браузеру открыть Xiletrade.</value>
   </data>
   <data name="Config193_extPrivacy" xml:space="preserve">
-    <value>Ничего не отправляется в сеть: cookie сессии передаётся только Xiletrade на этом компьютере и хранится в зашифрованном виде.</value>
+    <value>Cookie сеанса передаётся только в Xiletrade на этом компьютере и хранится в зашифрованном виде. В интернет ничего не отправляется.</value>
   </data>
   <data name="Config194_helpTagline" xml:space="preserve">
-    <value>Xiletrade — бесплатный, с открытым кодом и без рекламы. Работает с Path of Exile 1 и 2.
-Он развивается благодаря вашим отзывам и поддержке.</value>
+    <value>Xiletrade — бесплатная программа с открытым исходным кодом и без рекламы для Path of Exile 1 и 2.
+Проект развивается благодаря вашим отзывам и поддержке.</value>
   </data>
   <data name="Config195_helpIssue1" xml:space="preserve">
     <value>Опишите, как воспроизвести проблему.</value>
   </data>
   <data name="Config196_helpIssue2" xml:space="preserve">
-    <value>Проверка цены: приложите предмет (Ctrl+C на нём).</value>
+    <value>Если проблема связана с проверкой цены, приложите данные предмета: наведите на него указатель в игре и нажмите Ctrl+C.</value>
   </data>
   <data name="Config197_helpDonate1" xml:space="preserve">
     <value>Пожертвуйте любую сумму.</value>
   </data>
   <data name="Config198_helpDonate2" xml:space="preserve">
-    <value>Каждый вклад помогает сохранить Xiletrade без рекламы.</value>
+    <value>Ваш вклад помогает проекту обходиться без рекламы.</value>
   </data>
   <data name="Config199_helpDiscord1" xml:space="preserve">
     <value>Задавайте вопросы об использовании Xiletrade.</value>
@@ -739,11 +737,23 @@
     <value>Следите за разработкой и обсуждайте её.</value>
   </data>
   <data name="Config201_extManual" xml:space="preserve">
-    <value>Для опытных пользователей: сессию можно также добавить или удалить вручную в менеджере разработчика.
-Вкладка «Настройка»: отметьте «разра», затем Manager &gt; Authentication.</value>
+    <value>Для опытных пользователей: cookie сеанса можно добавить или удалить вручную в менеджере разработчика.
+На вкладке «Общие» включите «Разработчик», затем выберите Менеджер &gt; Авторизация.</value>
   </data>
   <data name="Config202_helpProject" xml:space="preserve">
     <value>О проекте</value>
+  </data>
+  <data name="Config203_tabApp" xml:space="preserve">
+    <value>Приложение</value>
+  </data>
+  <data name="Config204_installedVersion" xml:space="preserve">
+    <value>Установленная версия</value>
+  </data>
+  <data name="Config205_latestVersion" xml:space="preserve">
+    <value>Последняя известная версия</value>
+  </data>
+  <data name="Config206_versionNotChecked" xml:space="preserve">
+    <value>Ещё не проверено</value>
   </data>
   <data name="General001_Anomalous" xml:space="preserve">
     <value>Аномальный:</value>
@@ -788,7 +798,7 @@
     <value>Псевдо</value>
   </data>
   <data name="General015_Explicit" xml:space="preserve">
-    <value>Cвойство предмета</value>
+    <value>Свойство предмета</value>
   </data>
   <data name="General016_Fractured" xml:space="preserve">
     <value>Расколотый</value>
@@ -972,19 +982,19 @@
     <value>Свойство-префикс/Префикс</value>
   </data>
   <data name="General076_ModifierPrefixCraft" xml:space="preserve">
-    <value>Ремесленное Свойство-префикс</value>
+    <value>Ремесленный префикс/Ремесленное Свойство-префикс</value>
   </data>
   <data name="General077_ModifierSuffix" xml:space="preserve">
     <value>Свойство-суффикс/Суффикс</value>
   </data>
   <data name="General078_ModifierSuffixCraft" xml:space="preserve">
-    <value>Ремесленное Свойство-суффикс</value>
+    <value>Ремесленный суффикс/Ремесленное Свойство-суффикс</value>
   </data>
   <data name="General079_ModifierUnique" xml:space="preserve">
     <value>Уникальное свойство</value>
   </data>
   <data name="General080_UnscalableValue" xml:space="preserve">
-    <value>Немасштабируемая ценность</value>
+    <value>Немасштабируемое значение</value>
   </data>
   <data name="General081_NoRangeValue" xml:space="preserve">
     <value>Значение без диапазона</value>
@@ -1113,7 +1123,7 @@
     <value>Пакты</value>
   </data>
   <data name="General124_SanctumMaxResolve" xml:space="preserve">
-    <value>М решимость</value>
+    <value>Макс. решимость</value>
   </data>
   <data name="General125_Foil" xml:space="preserve">
     <value>Особая</value>
@@ -1143,7 +1153,7 @@
     <value>Редкость</value>
   </data>
   <data name="General135_PackSize" xml:space="preserve">
-    <value>Размер упаковки</value>
+    <value>Размер групп</value>
   </data>
   <data name="General136_ItemQuantity" xml:space="preserve">
     <value>Количество предметов</value>
@@ -1242,10 +1252,10 @@
     <value>Расколотый предмет</value>
   </data>
   <data name="General168_ModifierDesecratedSuffix" xml:space="preserve">
-    <value>Очернённое Суффикс</value>
+    <value>Оскверненный суффикс/Осквернённый суффикс/Очернённое Суффикс/Очерненное Суффикс</value>
   </data>
   <data name="General169_ModifierDesecratedPrefix" xml:space="preserve">
-    <value>Очернённое Префикс</value>
+    <value>Оскверненный префикс/Осквернённый префикс/Очернённое Префикс/Очерненное Префикс</value>
   </data>
   <data name="General170_ModifierEaterImplicit" xml:space="preserve">
     <value>Собственное свойство Пожирателя миров</value>
@@ -1254,10 +1264,10 @@
     <value>Собственное свойство Пламенного экзарха</value>
   </data>
   <data name="General172_ModifierFracturedPrefix" xml:space="preserve">
-    <value>Расколотое Свойство-префикс/Расколотое Префикс</value>
+    <value>Расколотый префикс/Расколотое Свойство-префикс/Расколотое Префикс</value>
   </data>
   <data name="General173_ModifierFracturedSuffix" xml:space="preserve">
-    <value>Расколотое Свойство-суффикс/Расколотое Суффикс</value>
+    <value>Расколотый суффикс/Расколотое Свойство-суффикс/Расколотое Суффикс</value>
   </data>
   <data name="General174_Imbued" xml:space="preserve">
     <value>Встроен</value>
@@ -1350,16 +1360,16 @@
     <value>Улучшение</value>
   </data>
   <data name="General204_CraftedPrefixModifier" xml:space="preserve">
-    <value>Ремесленное Префикс</value>
+    <value>Ремесленный префикс/Ремесленное Префикс</value>
   </data>
   <data name="General205_CraftedSuffixModifier" xml:space="preserve">
-    <value>Ремесленное Суффикс</value>
+    <value>Ремесленный суффикс/Ремесленное Суффикс</value>
   </data>
   <data name="General206_FracturedCraftedPrefixModifier" xml:space="preserve">
-    <value>Расколотое Ремесленное Префикс</value>
+    <value>Расколотый ремесленный префикс/Расколотое Ремесленное Префикс</value>
   </data>
   <data name="General207_FracturedCraftedSuffixModifier" xml:space="preserve">
-    <value>Расколотое Ремесленное Суффикс</value>
+    <value>Расколотый ремесленный суффикс/Расколотое Ремесленное Суффикс</value>
   </data>
   <data name="General208_RunicWard" xml:space="preserve">
     <value>Рунический барьер</value>
@@ -1380,7 +1390,7 @@
     <value>Вырожденный:</value>
   </data>
   <data name="General214_VestigialImplicitModifier" xml:space="preserve">
-    <value>Собственное свойство вояжа</value>
+    <value>Вырожденное собственное свойство/Собственное свойство вояжа</value>
   </data>
   <data name="General215_GoldFound" xml:space="preserve">
     <value>Золота найдено</value>
@@ -1674,7 +1684,7 @@
     <value>Фрагменты</value>
   </data>
   <data name="ItemClass_pinnacleKeys" xml:space="preserve">
-    <value>Древние ключи</value>
+    <value>Верховные ключи</value>
   </data>
   <data name="ItemClass_vaultKeys" xml:space="preserve">
     <value>Ключи от хранилищ</value>
@@ -1708,68 +1718,68 @@
   </data>
   <data name="Main001_PriceSelect" xml:space="preserve">
     <value>Выберите валюты:
-ПОЛУЧАЙ И ОПЛАТИ</value>
+ПОЛУЧАЕТЕ И ПЛАТИТЕ</value>
   </data>
   <data name="Main002_PriceLoaded" xml:space="preserve">
     <value>результаты загружены</value>
   </data>
   <data name="Main003_PriceFetching" xml:space="preserve">
-    <value>получение данных...</value>
+    <value>загрузка данных...</value>
   </data>
   <data name="Main004_PriceRefresh" xml:space="preserve">
     <value>нажмите, чтобы обновить</value>
   </data>
   <data name="Main005_PriceResearch" xml:space="preserve">
-    <value>Исследование ...</value>
+    <value>Поиск...</value>
   </data>
   <data name="Main006_PriceCheck" xml:space="preserve">
-    <value>Проверка цен ...</value>
+    <value>Проверка цены...</value>
   </data>
   <data name="Main007_PriceWaiting" xml:space="preserve">
-    <value>Жду результатов ...</value>
+    <value>Ожидание результатов...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
     <value>Нет результатов.</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
-    <value>проверить массовую вкладку</value>
+    <value>откройте вкладку обмена</value>
   </data>
   <data name="Main010_PriceProcessed" xml:space="preserve">
-    <value>Обработанный</value>
+    <value>Обработано</value>
   </data>
   <data name="Main011_PriceBase" xml:space="preserve">
-    <value>Цена на основе</value>
+    <value>Для расчёта цены:</value>
   </data>
   <data name="Main012_PriceFew" xml:space="preserve">
-    <value>На рынке найдено мало результатов
-Пожалуйста, проверьте подробную вкладку.</value>
+    <value>На рынке найдено мало результатов.
+Откройте вкладку «Подробно».</value>
   </data>
   <data name="Main013_ListName" xml:space="preserve">
-    <value>имя</value>
+    <value>Имя</value>
   </data>
   <data name="Main014_ListStock" xml:space="preserve">
-    <value>Акции</value>
+    <value>В наличии</value>
   </data>
   <data name="Main015_ListCount" xml:space="preserve">
-    <value>счет:</value>
+    <value>Количество:</value>
   </data>
   <data name="Main016_TierNothing" xml:space="preserve">
     <value>нет</value>
   </data>
   <data name="Main017_Results" xml:space="preserve">
-    <value>Полученные результаты</value>
+    <value>Результаты</value>
   </data>
   <data name="Main018_ResultsDisplay" xml:space="preserve">
-    <value>отображается</value>
+    <value>показано</value>
   </data>
   <data name="Main019_ResultsFetched" xml:space="preserve">
-    <value>доставлен</value>
+    <value>загружено</value>
   </data>
   <data name="Main020_ResultsListed" xml:space="preserve">
-    <value>перечисленные</value>
+    <value>в продаже</value>
   </data>
   <data name="Main021_ResultsMatch" xml:space="preserve">
-    <value>Матчи</value>
+    <value>найдено</value>
   </data>
   <data name="Main022_ResultsMin" xml:space="preserve">
     <value>мин</value>
@@ -1781,16 +1791,16 @@
     <value>продажи</value>
   </data>
   <data name="Main025_ResultsAgregate" xml:space="preserve">
-    <value>агрегированные результаты</value>
+    <value>объединено</value>
   </data>
   <data name="Main026_ResultsUnpriced" xml:space="preserve">
-    <value>товары без цены</value>
+    <value>без цены</value>
   </data>
   <data name="Main027_ResultsTotal" xml:space="preserve">
     <value>Всего</value>
   </data>
   <data name="Main028_Error1" xml:space="preserve">
-    <value>Плохая настройка лиги?</value>
+    <value>Проверьте выбранную лигу.</value>
   </data>
   <data name="Main029_Error1bis" xml:space="preserve">
     <value>при получении данных.</value>
@@ -1799,22 +1809,22 @@
     <value>Нет данных</value>
   </data>
   <data name="Main031_Error2bis" xml:space="preserve">
-    <value>связаться с торговым сайтом.</value>
+    <value>при обращении к сайту торговли.</value>
   </data>
   <data name="Main032_cbTotalExchange" xml:space="preserve">
-    <value>Массовый обмен предметами</value>
+    <value>Оптовый обмен предметами</value>
   </data>
   <data name="Main033_Any" xml:space="preserve">
     <value>ЛЮБЫЕ</value>
   </data>
   <data name="Main034_No" xml:space="preserve">
-    <value>Нет</value>
+    <value>НЕТ</value>
   </data>
   <data name="Main035_Yes" xml:space="preserve">
     <value>ДА</value>
   </data>
   <data name="Main036_None" xml:space="preserve">
-    <value>Никто</value>
+    <value>Нет</value>
   </data>
   <data name="Main037_Shaper" xml:space="preserve">
     <value>Создателя</value>
@@ -1835,7 +1845,7 @@
     <value>Вождя</value>
   </data>
   <data name="Main043_Choose" xml:space="preserve">
-    <value>Выберите Валюту</value>
+    <value>Выберите валюту</value>
   </data>
   <data name="Main044_MainCur" xml:space="preserve">
     <value>Основные валюты</value>
@@ -1844,10 +1854,10 @@
     <value>Другие валюты</value>
   </data>
   <data name="Main046_MapFrag" xml:space="preserve">
-    <value>Фрагменты карты</value>
+    <value>Обрывки карт</value>
   </data>
   <data name="Main047_Stones" xml:space="preserve">
-    <value>Камни, Эмблемы</value>
+    <value>Камни, эмблемы</value>
   </data>
   <data name="Main048_Delirium" xml:space="preserve">
     <value>Сферы Делириума</value>
@@ -1865,7 +1875,7 @@
     <value>Скарабеи</value>
   </data>
   <data name="Main053_Fossils" xml:space="preserve">
-    <value>Ископаемые, Резонаторы</value>
+    <value>Ископаемые, резонаторы</value>
   </data>
   <data name="Main054_Essences" xml:space="preserve">
     <value>Сущности</value>
@@ -1883,7 +1893,7 @@
     <value>Рынок</value>
   </data>
   <data name="Main059_lbAffix" xml:space="preserve">
-    <value>прикреплять</value>
+    <value>аффикс</value>
   </data>
   <data name="Main060_lbMod" xml:space="preserve">
     <value>мод</value>
@@ -1892,28 +1902,28 @@
     <value>мин</value>
   </data>
   <data name="Main062_lbCurrent" xml:space="preserve">
-    <value>текущий</value>
+    <value>текущее</value>
   </data>
   <data name="Main063_lbMax" xml:space="preserve">
-    <value>максимум</value>
+    <value>макс</value>
   </data>
   <data name="Main064_lbSelect" xml:space="preserve">
-    <value>Выбрать</value>
+    <value>выбрать</value>
   </data>
   <data name="Main065_tbiLevel" xml:space="preserve">
-    <value>пуровень</value>
+    <value>Ур. предм.</value>
   </data>
   <data name="Main066_tbQuality" xml:space="preserve">
-    <value>Качественный</value>
+    <value>Качество</value>
   </data>
   <data name="Main067_tbSockets" xml:space="preserve">
-    <value>Розетки и ссылки</value>
+    <value>Гнёзда и связи</value>
   </data>
   <data name="Main068_tbArmour" xml:space="preserve">
     <value>Броня</value>
   </data>
   <data name="Main069_tbEnergy" xml:space="preserve">
-    <value>Энергия</value>
+    <value>Энерг. щит</value>
   </data>
   <data name="Main070_tbEvasion" xml:space="preserve">
     <value>Уклонение</value>
@@ -1922,34 +1932,34 @@
     <value>Синтез</value>
   </data>
   <data name="Main072_tbBlight" xml:space="preserve">
-    <value>Испорченный</value>
+    <value>Заражённая</value>
   </data>
   <data name="Main073_tbTotalDps" xml:space="preserve">
-    <value>Общий дпс</value>
+    <value>Общий УВС</value>
   </data>
   <data name="Main074_tbPhysDps" xml:space="preserve">
-    <value>Физ дпс</value>
+    <value>Физ. УВС</value>
   </data>
   <data name="Main075_tbElemDps" xml:space="preserve">
-    <value>Элем дпс</value>
+    <value>УВС стихий</value>
   </data>
   <data name="Main076_tbTotalResist" xml:space="preserve">
-    <value>Полное сопротивление</value>
+    <value>Сумма сопр.</value>
   </data>
   <data name="Main077_tbTotalLife" xml:space="preserve">
-    <value>Общая жизнь</value>
+    <value>Всего здоровья</value>
   </data>
   <data name="Main078_tbGlobalES" xml:space="preserve">
-    <value>Глобальная энергия</value>
+    <value>Глобальный ЭЩ</value>
   </data>
   <data name="Main079_lbInfluence" xml:space="preserve">
     <value>Влияния</value>
   </data>
   <data name="Main080_lbCorrupted" xml:space="preserve">
-    <value>Испорченный</value>
+    <value>Осквернение</value>
   </data>
   <data name="Main081_tbByBase" xml:space="preserve">
-    <value>базе</value>
+    <value>база</value>
   </data>
   <data name="Main082_lbCheckAll" xml:space="preserve">
     <value>все</value>
@@ -1958,7 +1968,7 @@
     <value>Редкость</value>
   </data>
   <data name="Main084_tabItemBasic" xml:space="preserve">
-    <value>Быстрый</value>
+    <value>Кратко</value>
   </data>
   <data name="Main085_tabItemDetailed" xml:space="preserve">
     <value>Подробно</value>
@@ -1970,37 +1980,37 @@
     <value>Цена</value>
   </data>
   <data name="Main088_lblIndexed" xml:space="preserve">
-    <value>Проиндексировано назад</value>
+    <value>Выставлено</value>
   </data>
   <data name="Main089_lblSellers" xml:space="preserve">
     <value>Продавцы</value>
   </data>
   <data name="Main090_tbAggregate" xml:space="preserve">
-    <value>Сводные результаты</value>
+    <value>Объединять результаты</value>
   </data>
   <data name="Main091_fetchResultsDetail" xml:space="preserve">
-    <value>больше результатов</value>
+    <value>загрузить ещё</value>
   </data>
   <data name="Main092_lbGet" xml:space="preserve">
-    <value>получить</value>
+    <value>получаете</value>
   </data>
   <data name="Main093_lbPay" xml:space="preserve">
-    <value>платить</value>
+    <value>платите</value>
   </data>
   <data name="Main094_lbTier" xml:space="preserve">
-    <value>ярус</value>
+    <value>тир</value>
   </data>
   <data name="Main095_getMoreBulk" xml:space="preserve">
-    <value>принести</value>
+    <value>загрузить</value>
   </data>
   <data name="Main096_btnInvert" xml:space="preserve">
-    <value>инвертировать</value>
+    <value>поменять</value>
   </data>
   <data name="Main097_lbMinStock" xml:space="preserve">
-    <value>акции</value>
+    <value>в наличии</value>
   </data>
   <data name="Main098_btnSearch" xml:space="preserve">
-    <value>в браузере</value>
+    <value>В браузере</value>
   </data>
   <data name="Main099_lbDonate" xml:space="preserve">
     <value>Пожертвовать</value>
@@ -2012,90 +2022,90 @@
     <value>Автоматическое закрытие</value>
   </data>
   <data name="Main102_lblGP" xml:space="preserve">
-    <value>ПОЛУЧИТЬ: ОПЛАТИТЬ          Дважды щелкните, чтобы шептать</value>
+    <value>ПОЛУЧАЕТЕ : ПЛАТИТЕ          Двойной щелчок — личное сообщение</value>
   </data>
   <data name="Main103_fetchResultsDetailTip" xml:space="preserve">
-    <value>Позволяет загружать еще 20 результатов, официальный торговый веб-сайт разрешает максимум 100 результатов на запрос (элементы в списке поиска).
-ВНИМАНИЕ при проверке цен на товары: НЕ получайте слишком много результатов за короткое время, чтобы избежать проблем с тайм-аутом.</value>
+    <value>Загружает ещё 20 результатов. Официальный сайт торговли позволяет получить до 100 результатов на запрос поиска предметов.
+Не загружайте слишком много результатов за короткое время, чтобы избежать задержек и ошибок ожидания ответа.</value>
   </data>
   <data name="Main104_cbSameUserTip" xml:space="preserve">
-    <value>Полезно, чтобы избежать фиксаторов цен! После проверки вы можете получить больше результатов вручную, если у вас их недостаточно для понимания.</value>
+    <value>Помогает уменьшить влияние объявлений с искусственно заниженными ценами. Если результатов недостаточно для оценки, загрузите дополнительные вручную.</value>
   </data>
   <data name="Main105_btnNinjaTip" xml:space="preserve">
-    <value>Будьте осторожны, цены на POE Ninja не учитывают моды.
-Щелкните, чтобы показать подробности на веб-сайте.</value>
+    <value>Цены на poe.ninja не учитывают свойства предмета.
+Нажмите, чтобы открыть подробности на сайте.</value>
   </data>
   <data name="Main106_btnWikiTip" xml:space="preserve">
-    <value>Показать информацию, относящуюся к этому элементу, в POE Wiki.</value>
+    <value>Показывает информацию об этом предмете на PoE Wiki.</value>
   </data>
   <data name="Main107_btnSearchTip" xml:space="preserve">
-    <value>Откройте поиск в браузере и закройте это окно.</value>
+    <value>Открывает поиск в браузере и закрывает это окно.</value>
   </data>
   <data name="Main108_btnDonateTip" xml:space="preserve">
-    <value>Вы можете внести свой вклад в проект, используя PayPal.</value>
+    <value>Поддержите проект с помощью PayPal.</value>
   </data>
   <data name="Main109_btnCloseTip" xml:space="preserve">
-    <value>Закройте окно поиска.</value>
+    <value>Закрывает окно поиска.</value>
   </data>
   <data name="Main110_cbBaseTip" xml:space="preserve">
-    <value>Разрешить поиск по базовому элементу, если установлен флажок
-или по категории товара, только если флажок не установлен.</value>
+    <value>Если включено, поиск выполняется по базовому типу предмета.
+Если выключено — только по категории предмета.</value>
   </data>
   <data name="Main111_sliderModsTip" xml:space="preserve">
-    <value>Позвольте вам скользить для процентных значений.
-Дважды щелкните, чтобы добавить или удалить значения.</value>
+    <value>Перемещайте ползунок, чтобы менять значения в процентах.
+Двойной щелчок добавляет или убирает значения.</value>
   </data>
   <data name="Main112_cbAllCheckTip" xml:space="preserve">
-    <value>Разрешить вам установить ИЛИ снять отметку со всех модов.</value>
+    <value>Выбирает все свойства или снимает выбор со всех свойств.</value>
   </data>
   <data name="Main113_getMoreBulkTip" xml:space="preserve">
-    <value>Позволяет загружать еще 20 результатов, официальный торговый сайт допускает максимум 200 результатов на запрос (массовый обмен предметами).
-ВНИМАНИЕ при проверке курсов валют: НЕ извлекайте слишком много результатов за короткое время, чтобы избежать проблем с тайм-аутом.</value>
+    <value>Загружает ещё 20 результатов. Официальный сайт торговли позволяет получить до 200 результатов на запрос оптового обмена.
+Не загружайте слишком много результатов за короткое время, чтобы избежать задержек и ошибок ожидания ответа.</value>
   </data>
   <data name="Main114_tbMinStockTip" xml:space="preserve">
-    <value>Установите минимальный запас продавца.</value>
+    <value>Задаёт минимальное количество товара в наличии у продавца.</value>
   </data>
   <data name="Main115_btnInvertTip" xml:space="preserve">
-    <value>Инвертируйте валюту получить и платить.</value>
+    <value>Меняет местами получаемую и отдаваемую валюту.</value>
   </data>
   <data name="Main116_Keywords" xml:space="preserve">
-    <value>Добавьте сюда ключевые слова и нажмите клавишу ввода.</value>
+    <value>Введите ключевые слова и нажмите Enter.</value>
   </data>
   <data name="Main117_Starting" xml:space="preserve">
-    <value>Пуск ...</value>
+    <value>Запуск...</value>
   </data>
   <data name="Main118_Closing" xml:space="preserve">
-    <value>Ошибка загрузки файлов данных. Закрытие приложения ...</value>
+    <value>Ошибка загрузки файлов данных. Закрытие приложения...</value>
   </data>
   <data name="Main119_Update" xml:space="preserve">
-    <value>Вышла новая версия Xiletrade, обновить сейчас ?</value>
+    <value>Вышла новая версия Xiletrade. Обновить сейчас?</value>
   </data>
   <data name="Main120_About1" xml:space="preserve">
-    <value>XileTrade - это бесплатный инструмент, который расширяет возможности торговли POE без какой-либо автоматизации.</value>
+    <value>Xiletrade — бесплатная программа, которая упрощает торговлю в Path of Exile без автоматизации игровых действий.</value>
   </data>
   <data name="Main121_About2" xml:space="preserve">
-    <value>ВНИМАНИЕ: эта программа была разработана бесплатно, и чтобы она работала, ее необходимо поддерживать.</value>
+    <value>Программа разработана на безвозмездной основе и нуждается в постоянной поддержке.</value>
   </data>
   <data name="Main122_About3" xml:space="preserve">
-    <value>ВАША ПОМОЩЬ нужна. Если вам нравится программа и вы хотите больше возможностей, вы можете воплотить ее в жизнь, внося свой вклад.</value>
+    <value>Если вам нравится Xiletrade и вы хотите больше возможностей, поддержите развитие проекта.</value>
   </data>
   <data name="Main123_About4" xml:space="preserve">
-    <value>Первое использование: чтобы настроить или закрыть программу, щелкните правой кнопкой мыши значок на панели задач.</value>
+    <value>Чтобы настроить или закрыть программу, нажмите правой кнопкой мыши на значок Xiletrade в области уведомлений.</value>
   </data>
   <data name="Main124_WikiFail" xml:space="preserve">
-    <value>Не удалось установить ссылку на poe wiki.</value>
+    <value>Не удалось открыть PoE Wiki.</value>
   </data>
   <data name="Main125_NinjaFail" xml:space="preserve">
-    <value>Не удалось установить ссылку на poe ninja.</value>
+    <value>Не удалось открыть poe.ninja.</value>
   </data>
   <data name="Main126_PaypalFail" xml:space="preserve">
-    <value>Не удалось перенаправить на сайт Paypal.</value>
+    <value>Не удалось открыть сайт PayPal.</value>
   </data>
   <data name="Main127_ServerFail" xml:space="preserve">
-    <value>Сервер не может быть подключен прямо сейчас.</value>
+    <value>Сейчас не удаётся подключиться к серверу.</value>
   </data>
   <data name="Main128_Popup" xml:space="preserve">
-    <value>Удерживайте здесь, чтобы переместить, закройте изображение при нажатии.</value>
+    <value>Удерживайте здесь, чтобы переместить изображение. Щелчок закрывает его.</value>
   </data>
   <data name="Main129_Second" xml:space="preserve">
     <value>секунда</value>
@@ -2134,26 +2144,26 @@
     <value>года</value>
   </data>
   <data name="Main141_ResultsSingle" xml:space="preserve">
-    <value>единая цена</value>
+    <value>одна цена</value>
   </data>
   <data name="Main142_cbBaseTip" xml:space="preserve">
-    <value>Проверено: позволяет выполнять поиск по базе товаров.
-Не отмечен: позволяет искать по категории товара.</value>
+    <value>Включено: поиск по базовому типу предмета.
+Выключено: поиск по категории предмета.</value>
   </data>
   <data name="Main143_sliderModsTip" xml:space="preserve">
-    <value>Позволяет скользить по процентному значению. Дважды щелкните, чтобы добавить или удалить значения.</value>
+    <value>Перемещайте ползунок, чтобы менять значения в процентах. Двойной щелчок добавляет или убирает значения.</value>
   </data>
   <data name="Main144_cbAllCheckTip" xml:space="preserve">
-    <value>Позволяет установить ИЛИ снять отметку со всех модов.</value>
+    <value>Выбирает все свойства или снимает выбор со всех свойств.</value>
   </data>
   <data name="Main145_lbAlternate" xml:space="preserve">
-    <value>Тип</value>
+    <value>Тип камня</value>
   </data>
   <data name="Main146_TrayAbout" xml:space="preserve">
-    <value>относительно</value>
+    <value>О программе</value>
   </data>
   <data name="Main147_TraySettings" xml:space="preserve">
-    <value>настройки</value>
+    <value>Настройки</value>
   </data>
   <data name="Main148_TrayClose" xml:space="preserve">
     <value>Закрыть</value>
@@ -2162,13 +2172,13 @@
     <value>Обломки и осколки</value>
   </data>
   <data name="Main150_expandOptionsTip" xml:space="preserve">
-    <value>Позволяет изменять параметры пользовательского интерфейса. Сверните меню, чтобы сохранить настройки.</value>
+    <value>Позволяет изменить параметры интерфейса. Сверните меню, чтобы сохранить настройки.</value>
   </data>
   <data name="Main151_cbAutocloseTip" xml:space="preserve">
-    <value>Позволяет автоматически закрывать окно проверки цены, когда Xiletrade теряет фокус.</value>
+    <value>Автоматически закрывает окно проверки цены, когда окно Xiletrade перестаёт быть активным.</value>
   </data>
   <data name="Main152_slideOpacityTip" xml:space="preserve">
-    <value>Позволяет вручную настраивать непрозрачность окна Xiletrade.</value>
+    <value>Позволяет вручную настроить непрозрачность окна Xiletrade.</value>
   </data>
   <data name="Main153_lastSearch" xml:space="preserve">
     <value>последний поиск</value>
@@ -2177,149 +2187,155 @@
     <value>Накопленный опыт</value>
   </data>
   <data name="Main155_tbMod" xml:space="preserve">
-    <value>Свойств</value>
+    <value>Свойства</value>
   </data>
   <data name="Main156_tbModTip" xml:space="preserve">
-    <value>Свойств</value>
+    <value>Общее количество свойств</value>
   </data>
   <data name="Main157_Prefix" xml:space="preserve">
-    <value>Префик</value>
+    <value>Префикс</value>
   </data>
   <data name="Main158_Suffix" xml:space="preserve">
-    <value>Суффик</value>
+    <value>Суффикс</value>
   </data>
   <data name="Main159_tbEmptyMod" xml:space="preserve">
-    <value>Пустые</value>
+    <value>Свободно</value>
   </data>
   <data name="Main160_tbCraftedMod" xml:space="preserve">
-    <value>Ремесл</value>
+    <value>Ремесл.</value>
   </data>
   <data name="Main161_tbPrefixTip" xml:space="preserve">
-    <value>Свойств-префиксов</value>
+    <value>Количество префиксов</value>
   </data>
   <data name="Main162_tbSuffixTip" xml:space="preserve">
-    <value>Свойств-суффиксов</value>
+    <value>Количество суффиксов</value>
   </data>
   <data name="Main163_tbEmptyModTip" xml:space="preserve">
-    <value>Пустые свойства</value>
+    <value>Количество свободных свойств</value>
   </data>
   <data name="Main164_tbEmptyPrefixTip" xml:space="preserve">
-    <value>Пустые свойства-префиксы</value>
+    <value>Количество свободных префиксов</value>
   </data>
   <data name="Main165_tbEmptySuffixTip" xml:space="preserve">
-    <value>Пустые свойства-суффиксы</value>
+    <value>Количество свободных суффиксов</value>
   </data>
   <data name="Main166_tbCraftedModTip" xml:space="preserve">
     <value>Ремесленные свойства</value>
   </data>
   <data name="Main167_tbCraftedPrefixTip" xml:space="preserve">
-    <value>Ремесленных свойств-префиксов</value>
+    <value>Количество ремесленных префиксов</value>
   </data>
   <data name="Main168_tbCraftedSuffixTip" xml:space="preserve">
-    <value>Ремесленных свойств-суффиксов</value>
+    <value>Количество ремесленных суффиксов</value>
   </data>
   <data name="Main169_btnModifiers1" xml:space="preserve">
-    <value>Свойств</value>
+    <value>Свойства</value>
   </data>
   <data name="Main170_btnModifiersTip1" xml:space="preserve">
-    <value>Позволяет вам установить (минимальный и максимальный) модификаторы: всего, пусто, обработано.</value>
+    <value>Задаёт минимальное и максимальное количество свойств: общее, свободное и ремесленное.</value>
   </data>
   <data name="Main171_btnModifiers2" xml:space="preserve">
-    <value>Статис</value>
+    <value>Параметры</value>
   </data>
   <data name="Main172_btnModifiersTip2" xml:space="preserve">
-    <value>Позволяют вам устанавливать различную статистику.</value>
+    <value>Позволяет задать дополнительные параметры предмета.</value>
   </data>
   <data name="Main173_lbConditions" xml:space="preserve">
     <value>Условия</value>
   </data>
   <data name="Main174_cbFreePrefix" xml:space="preserve">
-    <value>Пустые пре</value>
+    <value>Своб. префикс</value>
   </data>
   <data name="Main175_cbFreePrefixTip" xml:space="preserve">
-    <value>У товара должен быть хотя бы 1 свободный префикс.</value>
+    <value>У предмета должен быть хотя бы один свободный префикс.</value>
   </data>
   <data name="Main176_cbFreeSuffix" xml:space="preserve">
-    <value>Пустые суф</value>
+    <value>Своб. суффикс</value>
   </data>
   <data name="Main177_cbFreeSuffixTip" xml:space="preserve">
-    <value>У предмета должен быть хотя бы 1 свободный суффикс.</value>
+    <value>У предмета должен быть хотя бы один свободный суффикс.</value>
   </data>
   <data name="Main178_Prophecies" xml:space="preserve">
     <value>Пророчества</value>
   </data>
   <data name="Main179_UniqueMaps" xml:space="preserve">
-    <value>Карты (уникал)</value>
+    <value>Уникальные карты</value>
   </data>
   <data name="Main180_tbModSet" xml:space="preserve">
-    <value>значения мода</value>
+    <value>Значения свойств</value>
   </data>
   <data name="Main181_btnTierValTip" xml:space="preserve">
-    <value>Установите все значения мода на минимальные значения диапазона уровней.</value>
+    <value>Задаёт для всех свойств минимальные значения в пределах их тира.</value>
   </data>
   <data name="Main182_btnCurrentValTip" xml:space="preserve">
-    <value>Установите все значения мода на текущие значения.
-Второй щелчок, чтобы загрузить или выгрузить все значения.</value>
+    <value>Задаёт текущие значения всех свойств предмета.
+Повторное нажатие добавляет или убирает все значения.</value>
   </data>
   <data name="Main183_real" xml:space="preserve">
-    <value>насто</value>
+    <value>Текущ.</value>
   </data>
   <data name="Main184_rateLimit" xml:space="preserve">
     <value>Достигнут лимит запросов! Пожалуйста, подождите</value>
   </data>
   <data name="Main185_btnDbTip" xml:space="preserve">
-    <value>Просмотреть все моды, связанные с этим базовым элементом, на PoEDB.</value>
+    <value>Показывает все свойства этого базового типа предмета на PoEDB.</value>
   </data>
   <data name="Main186_Expedition" xml:space="preserve">
     <value>Валюта Экспедиции</value>
   </data>
   <data name="Main187_Fatalerror" xml:space="preserve">
-    <value>Фатальная ошибка</value>
+    <value>Критическая ошибка</value>
   </data>
   <data name="Main188_Alreadystarted" xml:space="preserve">
     <value>Приложение уже запущено.</value>
   </data>
   <data name="Main189_Duplicateexecute" xml:space="preserve">
-    <value>Двойное исполнение</value>
+    <value>Повторный запуск</value>
   </data>
   <data name="Main190_FiltersOk" xml:space="preserve">
-    <value>Данные по лигам и фильтрам теперь обновлены.</value>
+    <value>Данные о лигах и фильтрах обновлены.</value>
   </data>
   <data name="Main191_FiltersKo" xml:space="preserve">
-    <value>Некоторые фильтры нельзя получить с официального сайта.</value>
+    <value>Не удалось загрузить некоторые фильтры с официального сайта.</value>
   </data>
   <data name="Main192_DownloadOk" xml:space="preserve">
-    <value>Скачивание завершено</value>
+    <value>Загрузка завершена</value>
   </data>
   <data name="Main193_DownloadKo" xml:space="preserve">
-    <value>Скачать незавершенную</value>
+    <value>Загрузка не завершена</value>
   </data>
   <data name="Main194_DblClicWhisp" xml:space="preserve">
-    <value>Дважды щелкните, чтобы шептать</value>
+    <value>Двойной щелчок — личное сообщение</value>
   </data>
   <data name="Main195_Ratio" xml:space="preserve">
-    <value>Пропорции</value>
+    <value>Соотношение</value>
   </data>
   <data name="Main196_TaintedCurrency" xml:space="preserve">
-    <value>Испорченная валюта</value>
+    <value>Порочная валюта</value>
   </data>
   <data name="Main197_EldritchCurrency" xml:space="preserve">
     <value>Мистическая валюта</value>
   </data>
   <data name="Main198_ScoutingReports" xml:space="preserve">
-    <value>Доклады разведки</value>
+    <value>Отчёты разведки</value>
   </data>
   <data name="Main199_CheckUpdate" xml:space="preserve">
-    <value>Проверить обновлений...</value>
+    <value>Проверить обновления...</value>
   </data>
   <data name="Main200_SentinelCurrency" xml:space="preserve">
     <value>Валюта Дозора</value>
   </data>
   <data name="Main201_PoedbFail" xml:space="preserve">
-    <value>Не удалось установить ссылку на poedb.</value>
+    <value>Не удалось открыть PoEDB.</value>
+  </data>
+  <data name="Main202_AddList" xml:space="preserve">
+    <value>Добавить в список</value>
   </data>
   <data name="Main203_Reset" xml:space="preserve">
-    <value>умолчанию</value>
+    <value>сбросить</value>
+  </data>
+  <data name="Main204_ShopTip" xml:space="preserve">
+    <value>Дважды щёлкните по записи, чтобы удалить её.</value>
   </data>
   <data name="Main205_CurrencySelection" xml:space="preserve">
     <value>выбор валюты</value>
@@ -2337,24 +2353,24 @@
     <value>Цвета</value>
   </data>
   <data name="Main210_cbSocketColorsTip" xml:space="preserve">
-    <value>Элемент должен иметь одинаковые цвета сокетов.</value>
+    <value>Цвета гнёзд должны совпадать с цветами на проверяемом предмете.</value>
   </data>
   <data name="Main211_AncestorCurrency" xml:space="preserve">
     <value>Валюта Предков</value>
   </data>
   <data name="Main212_Sanctum" xml:space="preserve">
-    <value>Святилища</value>
+    <value>Святилище</value>
   </data>
   <data name="Main213_Crucible" xml:space="preserve">
     <value>Валюта Горнила</value>
   </data>
   <data name="Main214_tbChaosDiv" xml:space="preserve">
-    <value>хаоса божественные</value>
+    <value>Хаос / Божеств.</value>
     <comment>Chaos or Divine</comment>
   </data>
   <data name="Main215_ChaosDivTip" xml:space="preserve">
-    <value>Позволяет проверять цены только в Хаосе или Божественных сферах.
-Буду игнорировать продажи, оцененные в других валютах.</value>
+    <value>Учитывает только цены в сферах хаоса или божественных сферах.
+Объявления с ценами в других валютах игнорируются.</value>
   </data>
   <data name="Main216_BossMaps" xml:space="preserve">
     <value>Карты боссов</value>
@@ -2378,22 +2394,22 @@
     <value>Скарабеи</value>
   </data>
   <data name="Main223_DivCard" xml:space="preserve">
-    <value>Гадание</value>
+    <value>Гадальные карты</value>
   </data>
   <data name="Main224_btnPercentVal" xml:space="preserve">
     <value>80%</value>
   </data>
   <data name="Main225_btnPercentValTip" xml:space="preserve">
-    <value>Установите все минимальные значения на 80% от текущих значений.
-Это может помочь найти больше результатов.</value>
+    <value>Задаёт все минимальные значения равными 80% от текущих.
+Это помогает найти больше результатов.</value>
   </data>
   <data name="Main226_ExaltTip" xml:space="preserve">
-    <value>Позволяет проверять цены только в Возвышенных Сферах.
-Будет игнорировать продажи, оцененные в других валютах.</value>
+    <value>Учитывает только цены в сферах возвышения.
+Объявления с ценами в других валютах игнорируются.</value>
   </data>
   <data name="Main231_SliderToolTip" xml:space="preserve">
-    <value>Левый щелчок: перетащить значение.
-Правый щелчок: установить минимальное или максимальное значение.</value>
+    <value>Левая кнопка мыши: перетащить значение.
+Правая кнопка мыши: выбрать минимальное или максимальное значение.</value>
   </data>
   <data name="Main232_tbMinMax" xml:space="preserve">
     <value>мин / макс</value>
@@ -2402,101 +2418,101 @@
     <value>Вы можете вручную установить минимальное и максимальное значения.</value>
   </data>
   <data name="Main234_btnCoETip" xml:space="preserve">
-    <value>Просмотреть объект на Craft of Exile.</value>
+    <value>Показывает предмет на Craft of Exile.</value>
   </data>
   <data name="Main235_AbyssalBones" xml:space="preserve">
-    <value>Abyssal Bones</value>
+    <value>Кости Бездны</value>
   </data>
   <data name="Main236_Delirium" xml:space="preserve">
     <value>Делириум</value>
   </data>
   <data name="Main237_UncutGems" xml:space="preserve">
-    <value>Uncut Gems</value>
+    <value>Неогранённые камни</value>
   </data>
   <data name="Main238_LineageGems" xml:space="preserve">
-    <value>Lineage Support Gems</value>
+    <value>Династические камни поддержки</value>
   </data>
   <data name="Main239_ChaosOnlyTip" xml:space="preserve">
-    <value>Позволяет проверять цены только в Сферах Хаоса.
-Продажи с ценами в других валютах будут игнорироваться.</value>
+    <value>Учитывает только цены в сферах хаоса.
+Объявления с ценами в других валютах игнорируются.</value>
   </data>
   <data name="Main240_AsyncMarket" xml:space="preserve">
-    <value>Асинхронный рынок (по умолчанию)</value>
+    <value>Мгновенный выкуп (по умолчанию)</value>
   </data>
   <data name="Main241_AsyncMarketTip" xml:space="preserve">
-    <value>Позволяет проверять цены на товары, используя рынок мгновенной покупки по умолчанию.
-Вы по-прежнему можете использовать список рынков в верхней части окна.</value>
+    <value>По умолчанию проверяет цены на рынке мгновенного выкупа.
+Рынок можно изменить в списке в верхней части окна.</value>
   </data>
   <data name="Main242_NotAuthenticated" xml:space="preserve">
-    <value>Пользователь не аутентифицирован.</value>
+    <value>Вход не выполнен</value>
   </data>
   <data name="Main243_AuthenticateTip" xml:space="preserve">
-    <value>Вы можете аутентифицировать Xiletrade в Path of Exile, нажав здесь.</value>
+    <value>Нажмите, чтобы связать Xiletrade с вашей учётной записью Path of Exile.</value>
   </data>
   <data name="Main244_Identified" xml:space="preserve">
-    <value>Опознанный</value>
+    <value>Опознано</value>
   </data>
   <data name="Main245_SearchPreset" xml:space="preserve">
-    <value>Поиск или выбор предустановки</value>
+    <value>Найти или выбрать шаблон</value>
   </data>
   <data name="Main246_CustomSearchTitle" xml:space="preserve">
-    <value>Упрощённый или предопределённый поиск</value>
+    <value>Упрощённый поиск или поиск по шаблону</value>
   </data>
   <data name="Main247_CustomSearch" xml:space="preserve">
     <value>Пользовательский поиск</value>
   </data>
   <data name="Main248_CustomSearchTip" xml:space="preserve">
-    <value>Введите запрос и нажмите Enter или нажмите на строку результатов.</value>
+    <value>Введите запрос и нажмите Enter или строку результата.</value>
   </data>
   <data name="Main249_SelectPreset" xml:space="preserve">
-    <value>Выбрать предустановку</value>
+    <value>Выбрать шаблон</value>
   </data>
   <data name="Main250_SearchItem" xml:space="preserve">
     <value>Поиск предметов...</value>
   </data>
   <data name="Main251_AddStatFilter" xml:space="preserve">
-    <value>+ Добавить фильтр статистики</value>
+    <value>+ Добавить свойство</value>
   </data>
   <data name="Main252_FastInputs" xml:space="preserve">
     <value>Быстрый ввод с клавиатуры</value>
   </data>
   <data name="Main253_FastInputsTip" xml:space="preserve">
-    <value>Позволяет использовать быстрый ввод с клавиатуры с короткими задержками при использовании функций, использующих внутриигровой чат и системный буфер обмена (требуется хорошая настройка).
-Отключите, если это нарушает работу функции проверки цен.</value>
+    <value>Ускоряет ввод с клавиатуры, сокращая задержки в функциях, которые используют игровой чат и буфер обмена. Требуется подходящая настройка.
+Отключите, если проверка цен перестала работать.</value>
   </data>
   <data name="Main254_twiceCorrupted" xml:space="preserve">
     <value>Дважды осквернено</value>
   </data>
   <data name="Main255_currencyHistory" xml:space="preserve">
-    <value>Истори</value>
+    <value>История</value>
   </data>
   <data name="Main256_unmanagedMissing" xml:space="preserve">
-    <value>Отсутствует</value>
+    <value>Нет данных</value>
   </data>
   <data name="Main257_unmanagedMissingFull" xml:space="preserve">
-    <value>Валюта отсутствует в истории (низкая цена)
-или в настоящее время не управляется</value>
+    <value>Валюта отсутствует в истории из-за низкой цены
+или пока не поддерживается.</value>
   </data>
   <data name="Main258_Unrevealed" xml:space="preserve">
     <value>Нераскрыто</value>
   </data>
   <data name="Main259_SelectDesiredUnique" xml:space="preserve">
-    <value>Выберите нужный уникальный элемент</value>
+    <value>Выберите нужный уникальный предмет</value>
   </data>
   <data name="Main260_BuyoutPrice" xml:space="preserve">
-    <value>Цена выкупа :</value>
+    <value>Цена выкупа:</value>
   </data>
   <data name="Main261_ExaltDivTip" xml:space="preserve">
-    <value>Позволяет проверять цены только в Возвышенных или Божественных сферах.
-Будет игнорировать продажи, оцененные в других валютах.</value>
+    <value>Учитывает только цены в сферах возвышения или божественных сферах.
+Объявления с ценами в других валютах игнорируются.</value>
   </data>
   <data name="Main262_DivineOnlyTip" xml:space="preserve">
-    <value>Позволяет проверять цены только в Божественных сферах.
-Продажи с ценами в других валютах будут игнорироваться.</value>
+    <value>Учитывает только цены в божественных сферах.
+Объявления с ценами в других валютах игнорируются.</value>
   </data>
   <data name="Main263_AllCurrenciesTip" xml:space="preserve">
-    <value>Позволяет проверять цены во всех валютах.
-Ни одна продажа не будет игнорироваться.</value>
+    <value>Учитывает цены во всех валютах.
+Объявления не исключаются по валюте.</value>
   </data>
   <data name="Main264_SearchCategory" xml:space="preserve">
     <value>Категория предмета</value>
@@ -2517,25 +2533,25 @@
     <value>Количество</value>
   </data>
   <data name="Main270_StatGroupCountTip" xml:space="preserve">
-    <value>Предмет должен иметь количество свойств этой группы между минимумом и максимумом</value>
+    <value>Количество свойств этой группы на предмете должно быть в пределах заданных минимального и максимального значений.</value>
   </data>
   <data name="Main271_AddStatGroup" xml:space="preserve">
-    <value>+ Группа свойств</value>
+    <value>+ Добавить группу</value>
   </data>
   <data name="Main272_AddPreset" xml:space="preserve">
-    <value>+ Пресет</value>
+    <value>+ Добавить шаблон</value>
   </data>
   <data name="Main273_UpdatePreset" xml:space="preserve">
     <value>Обновить</value>
   </data>
   <data name="Main274_PresetName" xml:space="preserve">
-    <value>Название предустановки</value>
+    <value>Название шаблона</value>
   </data>
   <data name="Main275_DeletePreset" xml:space="preserve">
     <value>Удалить</value>
   </data>
   <data name="Main276_DeletePresetConfirm" xml:space="preserve">
-    <value>Удалить предустановку «{0}»?</value>
+    <value>Удалить шаблон «{0}»?</value>
   </data>
   <data name="Main277_Damage" xml:space="preserve">
     <value>Урон</value>
@@ -2562,25 +2578,25 @@
     <value>Фильтры карт</value>
   </data>
   <data name="Main285_EndgameFilters" xml:space="preserve">
-    <value>Фильтры эндгейма</value>
+    <value>Фильтры высокоуровневого контента</value>
   </data>
   <data name="Main286_Miscellaneous" xml:space="preserve">
     <value>Разное</value>
   </data>
   <data name="Main287_ImportPresets" xml:space="preserve">
-    <value>Импорт предустановок поиска</value>
+    <value>Импортировать шаблоны поиска</value>
   </data>
   <data name="Main288_ExportPresets" xml:space="preserve">
-    <value>Экспорт предустановок поиска</value>
+    <value>Экспортировать шаблоны поиска</value>
   </data>
   <data name="Main289_SearchPresets" xml:space="preserve">
-    <value>Предустановки поиска</value>
+    <value>Шаблоны поиска</value>
   </data>
   <data name="Main290_PresetsImported" xml:space="preserve">
-    <value>Импортировано предустановок: {0}.</value>
+    <value>Импортировано шаблонов: {0}.</value>
   </data>
   <data name="Main291_PresetsUpdated" xml:space="preserve">
-    <value>Предустановки поиска обновлены для совместимости с текущими фильтрами:</value>
+    <value>Шаблоны поиска обновлены для совместимости с текущими фильтрами:</value>
   </data>
   <data name="Main292_PresetStatReplaced" xml:space="preserve">
     <value>{0}: {1} заменено на {2}</value>
@@ -2589,10 +2605,10 @@
     <value>{0}: {1} удалено</value>
   </data>
   <data name="Main294_NoPresetFound" xml:space="preserve">
-    <value>Предустановки поиска не найдены.</value>
+    <value>Шаблоны поиска не найдены.</value>
   </data>
   <data name="Main295_PresetsExported" xml:space="preserve">
-    <value>Экспортировано предустановок: {0}.</value>
+    <value>Экспортировано шаблонов: {0}.</value>
   </data>
   <data name="Main296_LiveSearch" xml:space="preserve">
     <value>Живой поиск</value>
@@ -2601,7 +2617,7 @@
     <value>Живой</value>
   </data>
   <data name="Main298_LiveNoSession" xml:space="preserve">
-    <value>Живой поиск отклонён: нужен действительный cookie сессии (Настройки &gt; Расширение).</value>
+    <value>Для живого поиска нужен действующий cookie сеанса (Настройки &gt; Расширение).</value>
   </data>
   <data name="Main299_LiveNotStarted" xml:space="preserve">
     <value>Не удалось запустить живой поиск.</value>
@@ -2613,7 +2629,7 @@
     <value>Живой поиск остановлен: соединение потеряно.</value>
   </data>
   <data name="Main304_LiveTip" xml:space="preserve">
-    <value>Уведомляет о новых предметах, подходящих под критерии (нужен cookie сессии).</value>
+    <value>Уведомляет о новых предметах, соответствующих условиям поиска. Требуется cookie сеанса.</value>
   </data>
   <data name="Main305_LivePause" xml:space="preserve">
     <value>Приостановить живой поиск</value>
@@ -2628,7 +2644,7 @@
     <value>Искать</value>
   </data>
   <data name="Main309_LiveNoCriteria" xml:space="preserve">
-    <value>Добавьте хотя бы один критерий (предмет, категория, фильтр или свойство), чтобы начать живой поиск.</value>
+    <value>Задайте хотя бы одно условие (предмет, категорию, фильтр или свойство), чтобы запустить живой поиск.</value>
   </data>
   <data name="Main310_TravelToHideout" xml:space="preserve">
     <value>Перейти в убежище</value>
@@ -2649,13 +2665,13 @@
     <value>Остановить все живые поиски</value>
   </data>
   <data name="Main316_LiveFetchLimit" xml:space="preserve">
-    <value>Живой поиск: лимит торгового API почти исчерпан</value>
+    <value>Живой поиск: почти достигнут лимит запросов к торговому API</value>
   </data>
   <data name="Main317_PriceCheckIn" xml:space="preserve">
     <value>Проверка цены будет доступна через {0} с</value>
   </data>
   <data name="Main318_LiveTooBroadPaused" xml:space="preserve">
-    <value>Живой поиск приостановлен: более {0} новых предметов за минуту, уточните поиск или возобновите его.</value>
+    <value>Живой поиск приостановлен: за минуту найдено более {0} новых предметов. Уточните условия или возобновите поиск.</value>
   </data>
   <data name="Main319_LiveTime" xml:space="preserve">
     <value>Время</value>
@@ -2673,41 +2689,41 @@
     <value>Добро пожаловать в Xiletrade</value>
   </data>
   <data name="Start002_lblSelect" xml:space="preserve">
-    <value>Выберите язык, используемый в игре и Xiletrade :</value>
+    <value>Выберите язык, используемый в игре и Xiletrade:</value>
   </data>
   <data name="Start003_tbMessage1" xml:space="preserve">
-    <value>XileTrade - это бесплатный инструмент, который расширяет возможности торговли на Path of Exile. Это позволяет быстро находить цены на ваши товары.
+    <value>Xiletrade — бесплатная программа, которая упрощает торговлю в Path of Exile и помогает быстро оценивать предметы.
 
-Эта программа была разработана бесплатно, и для ее работы необходимо поддерживать ее. Если вам нравится программа и / или вы хотите больше возможностей, рассмотрите возможность участия.</value>
+Программа разработана на безвозмездной основе и нуждается в постоянной поддержке. Если вам нравится Xiletrade и вы хотите больше возможностей, поддержите развитие проекта.</value>
   </data>
   <data name="Start004_btnClose" xml:space="preserve">
     <value>Закрыть</value>
   </data>
   <data name="Start005_btnCloseTip" xml:space="preserve">
-    <value>Закройте это сообщение. Вы можете отключить его в настройках конфигурации.</value>
+    <value>Закрывает это сообщение. Его показ можно отключить в настройках.</value>
   </data>
   <data name="Start006_cbLanguageTip" xml:space="preserve">
     <value>Глобальные серверы: английский, французский, испанский, португальский, немецкий, русский, корейский, тайский.
-Сервер Tencent: упрощенный китайский.
+Сервер Tencent: упрощённый китайский.
 Сервер Garena: традиционный китайский.</value>
   </data>
   <data name="Update001_NewVersion" xml:space="preserve">
-    <value>Есть новая версия</value>
+    <value>Доступна новая версия</value>
   </data>
   <data name="Update002_Available" xml:space="preserve">
-    <value>доступный. Вы используете версию</value>
+    <value>доступна. Вы используете версию</value>
   </data>
   <data name="Update003_Required" xml:space="preserve">
-    <value>Это обязательное обновление. Нажмите Ok, чтобы начать обновление приложения.</value>
+    <value>Это обязательное обновление. Нажмите OK, чтобы начать обновление приложения.</value>
   </data>
   <data name="Update004_Want" xml:space="preserve">
     <value>Хотите обновить приложение сейчас?</value>
   </data>
   <data name="Update005_NoUpdate" xml:space="preserve">
-    <value>Обновление недоступно, попробуйте позже.</value>
+    <value>Доступных обновлений нет. Повторите проверку позже.</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>Возникла проблема с доступом к серверу обновлений. Пожалуйста, проверьте подключение к Интернету и повторите попытку позже.</value>
+    <value>Пожалуйста, повторите попытку позже.</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>Доступно обновление</value>
@@ -2716,7 +2732,7 @@
     <value>Нет доступных обновлений</value>
   </data>
   <data name="Update009_TitleError" xml:space="preserve">
-    <value>Ошибка проверки обновления</value>
+    <value>Не удалось проверить наличие обновлений</value>
   </data>
   <data name="Update010_Update" xml:space="preserve">
     <value>Обновить</value>
@@ -2725,22 +2741,22 @@
     <value>Пропустить</value>
   </data>
   <data name="Whisper001_lblAccount" xml:space="preserve">
-    <value>Шепотом :</value>
+    <value>Сообщение для:</value>
   </data>
   <data name="Whisper002_lblGet" xml:space="preserve">
     <value>Вы получаете</value>
   </data>
   <data name="Whisper003_lblPay" xml:space="preserve">
-    <value>ты платишь</value>
+    <value>Вы платите</value>
   </data>
   <data name="Whisper004_lblSt" xml:space="preserve">
-    <value>акции</value>
+    <value>В наличии</value>
   </data>
   <data name="Whisper005_btnSend" xml:space="preserve">
-    <value>послать</value>
+    <value>Отправить</value>
   </data>
   <data name="Whisper006_btnCancel" xml:space="preserve">
-    <value>отменить</value>
+    <value>Отмена</value>
   </data>
   <data name="KeysConverter001_Enter" xml:space="preserve">
     <value>Enter</value>
@@ -2767,7 +2783,7 @@
     <comment>{Locked=!fr,de,it,es,zh-Hant; "Insert"}</comment>
   </data>
   <data name="KeysConverter007_Home" xml:space="preserve">
-    <value>Домой</value>
+    <value>Home</value>
   </data>
   <data name="KeysConverter008_Delete" xml:space="preserve">
     <value>Del</value>
@@ -2779,7 +2795,7 @@
     <value>PgUp</value>
   </data>
   <data name="KeysConverter011_Back" xml:space="preserve">
-    <value>Назад</value>
+    <value>Backspace</value>
   </data>
   <data name="KeysConverter012_None" xml:space="preserve">
     <value>(нет)</value>
@@ -2788,16 +2804,16 @@
     <value>Значение ресурса '{0}' не найдено.</value>
   </data>
   <data name="KeysConverter014_InvalidKeyCombination" xml:space="preserve">
-    <value>Комбинация клавиш недействительна.</value>
+    <value>Недопустимое сочетание клавиш.</value>
   </data>
   <data name="Error001_CannotOpenSearch" xml:space="preserve">
-    <value>Не удалось открыть поиск в браузере : 
+    <value>Не удалось открыть поиск в браузере:
 	</value>
     <comment>Unable to open search in the browser : 
 	</comment>
   </data>
   <data name="Error002_CannotTravel" xml:space="preserve">
-    <value>Невозможно переместиться в убежище</value>
+    <value>Не удалось переместиться в убежище</value>
     <comment>Cannot travel to hideout</comment>
   </data>
   <data name="Error003_EmptySettings" xml:space="preserve">
@@ -2817,7 +2833,7 @@
     <comment>Error updating price</comment>
   </data>
   <data name="Error007_XSaveConfig" xml:space="preserve">
-    <value>Ошибка при сохранении конфигурации</value>
+    <value>Ошибка при сохранении настроек</value>
     <comment>Error saving the configuration</comment>
   </data>
   <data name="Error008_XFetch" xml:space="preserve">
@@ -2861,7 +2877,7 @@
     <comment>JSON serialization error</comment>
   </data>
   <data name="Error018_XReqAuth" xml:space="preserve">
-    <value>Для этой функции требуется аутентификация</value>
+    <value>Для этой функции необходимо войти в учётную запись</value>
     <comment>This feature requires authentication</comment>
   </data>
   <data name="Error019_XInvalid" xml:space="preserve">
@@ -2873,15 +2889,15 @@
     <comment>Xiletrade update check failed</comment>
   </data>
   <data name="Error021_XErrorCode" xml:space="preserve">
-    <value>КОД ОШИБКИ : </value>
+    <value>Код ошибки: </value>
     <comment>ERROR Code : </comment>
   </data>
   <data name="Error022_XClipboard" xml:space="preserve">
-    <value>Ошибка доступа к буферу обмена : </value>
+    <value>Ошибка доступа к буферу обмена: </value>
     <comment>Clipboard access error : </comment>
   </data>
   <data name="Error023_XClipboardRegex" xml:space="preserve">
-    <value>Ошибка доступа к буферу обмена (regex)</value>
+    <value>Ошибка доступа к буферу обмена (регулярное выражение)</value>
     <comment>Clipboard access error (regex)</comment>
   </data>
   <data name="Error024_XSaveFile" xml:space="preserve">
@@ -2889,7 +2905,7 @@
     <comment>File cannot be saved</comment>
   </data>
   <data name="Error025_XRedirection" xml:space="preserve">
-    <value>Переадресация не удалась</value>
+    <value>Не удалось выполнить перенаправление</value>
     <comment>The redirection failed</comment>
   </data>
   <data name="Error026_XUpdate" xml:space="preserve">
@@ -2905,7 +2921,7 @@
     <comment>Can not load app settings</comment>
   </data>
   <data name="Error029_XCurrencyHistory" xml:space="preserve">
-    <value>Не удалось загрузить историю валют</value>
+    <value>Не удалось загрузить историю курсов валют</value>
     <comment>Can not load currency history</comment>
   </data>
   <data name="Error030_XNinjaLeague" xml:space="preserve">
@@ -2913,7 +2929,7 @@
     <comment>Can not load leagues list from poe.ninja</comment>
   </data>
   <data name="Error031_ShutdownShortly" xml:space="preserve">
-    <value>Xiletrade будет закрыт в ближайшее время.</value>
+    <value>Xiletrade скоро завершит работу.</value>
     <comment>Xiletrade will shutdown shortly.</comment>
   </data>
   <data name="Error032_XFailedLaunch" xml:space="preserve">
@@ -2933,16 +2949,336 @@
 Ничего не отправляется автоматически: перед отправкой вы можете проверить и отредактировать отчёт.</value>
   </data>
   <data name="Error036_TravelNoToken" xml:space="preserve">
-    <value>Ваш cookie сессии отсутствует или устарел!
+    <value>Cookie сеанса отсутствует или срок его действия истёк!
 
-Отправьте его одним кликом с помощью расширения браузера Xiletrade Sync: Настройки &gt; Расширение.</value>
+Передайте его одним нажатием через расширение браузера Xiletrade Sync: Настройки &gt; Расширение.</value>
   </data>
   <data name="Error037_TravelAccount" xml:space="preserve">
-    <value>Ваша учётная запись правильно подключена?</value>
+    <value>Проверьте, правильно ли подключена учётная запись.</value>
   </data>
   <data name="Error038_TravelSession" xml:space="preserve">
-    <value>Ваш cookie сессии, вероятно, отсутствует или устарел!
+    <value>Возможно, cookie сеанса отсутствует или срок его действия истёк!
 
-Отправьте его заново с помощью расширения браузера Xiletrade Sync: Настройки &gt; Расширение.</value>
+Передайте его повторно через расширение браузера Xiletrade Sync: Настройки &gt; Расширение.</value>
+  </data>
+  <data name="Config207_Manager" xml:space="preserve">
+    <value>Менеджер</value>
+  </data>
+  <data name="Config208_ManagerTip" xml:space="preserve">
+    <value>Открыть менеджер ресурсов</value>
+  </data>
+  <data name="Config209_UpdateAllTip" xml:space="preserve">
+    <value>Обновить все фильтры</value>
+  </data>
+  <data name="Config210_DeveloperModeTip" xml:space="preserve">
+    <value>Режим разработчика: проверка цен без запуска Path of Exile.</value>
+  </data>
+  <data name="Config211_GatewayTip" xml:space="preserve">
+    <value>Необязательно: после выбора языка выберите торговый шлюз.</value>
+  </data>
+  <data name="Config212_SelectionBehaviors" xml:space="preserve">
+    <value>Правила выбора</value>
+  </data>
+  <data name="Config213_Invite" xml:space="preserve">
+    <value>Пригласить</value>
+  </data>
+  <data name="Config214_Trade" xml:space="preserve">
+    <value>Торговать</value>
+  </data>
+  <data name="Config215_Reply" xml:space="preserve">
+    <value>Ответить: </value>
+  </data>
+  <data name="Config216_Whois" xml:space="preserve">
+    <value>О персонаже</value>
+  </data>
+  <data name="Config217_Kick" xml:space="preserve">
+    <value>Исключить</value>
+  </data>
+  <data name="Config218_Leave" xml:space="preserve">
+    <value>Покинуть группу</value>
+  </data>
+  <data name="Editor001_Title" xml:space="preserve">
+    <value>Менеджер ресурсов Xiletrade</value>
+  </data>
+  <data name="Editor002_TestNotification" xml:space="preserve">
+    <value>Проверить уведомление</value>
+  </data>
+  <data name="Editor003_Test" xml:space="preserve">
+    <value>Проверить</value>
+  </data>
+  <data name="Editor004_Introduction" xml:space="preserve">
+    <value>Здесь можно просматривать и изменять файлы ресурсов Xiletrade.</value>
+  </data>
+  <data name="Editor005_SaveChanges" xml:space="preserve">
+    <value>Сохранить изменения</value>
+  </data>
+  <data name="Editor006_SaveTip" xml:space="preserve">
+    <value>Сохранить изменения файла Parse.json</value>
+  </data>
+  <data name="Editor007_Undo" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="Editor008_UndoTip" xml:space="preserve">
+    <value>Восстановить предыдущее состояние</value>
+  </data>
+  <data name="Editor009_WebsiteFilter" xml:space="preserve">
+    <value>Фильтр сайта:</value>
+  </data>
+  <data name="Editor010_ItemInstructions" xml:space="preserve">
+    <value>Данные предмета: нажмите CTRL + ALT + C над предметом в игре и вставьте текст на вкладке «Блокнот».</value>
+  </data>
+  <data name="Editor011_RuleInstructions" xml:space="preserve">
+    <value>Правило замены: equals (весь текст свойства) / contains (часть текста свойства).</value>
+  </data>
+  <data name="Editor012_CaseSensitive" xml:space="preserve">
+    <value>Примечание: все записи и значения чувствительны к регистру!</value>
+  </data>
+  <data name="Editor013_ModParsing" xml:space="preserve">
+    <value>Разбор свойств</value>
+  </data>
+  <data name="Editor014_ParsingInstructions" xml:space="preserve">
+    <value>Для распознавания некоторых свойств нужны ручные правила разбора, сопоставляющие их с текстом фильтров торгового сайта.</value>
+  </data>
+  <data name="Editor015_ParsingWarning" xml:space="preserve">
+    <value>Меняйте значения, только если уверены: неверные записи могут нарушить работу программы. Автообновления перезаписывают все изменения.</value>
+  </data>
+  <data name="Editor016_ContributeInstructions" xml:space="preserve">
+    <value>Чтобы добавить верное правило разбора для вашего языка в программу, создайте обращение на GitHub и приложите JSON-файл.</value>
+  </data>
+  <data name="Editor017_EditingFile" xml:space="preserve">
+    <value>Редактируемый файл:</value>
+  </data>
+  <data name="Editor018_Stats" xml:space="preserve">
+    <value>Характеристики</value>
+  </data>
+  <data name="Editor019_ReplaceRule" xml:space="preserve">
+    <value>Правило замены</value>
+  </data>
+  <data name="Editor020_OldValue" xml:space="preserve">
+    <value>Старое значение</value>
+  </data>
+  <data name="Editor021_NewValue" xml:space="preserve">
+    <value>Новое значение</value>
+  </data>
+  <data name="Editor022_DangerousMods" xml:space="preserve">
+    <value>Опасные свойства карт</value>
+  </data>
+  <data name="Editor023_StatInstructions" xml:space="preserve">
+    <value>Для определения свойств используется только поле «Характеристика».</value>
+  </data>
+  <data name="Editor024_Stat" xml:space="preserve">
+    <value>Характеристика</value>
+  </data>
+  <data name="Editor025_ModText" xml:space="preserve">
+    <value>Текст свойства</value>
+  </data>
+  <data name="Editor026_HighlightedMods" xml:space="preserve">
+    <value>Выделенные свойства</value>
+  </data>
+  <data name="Editor027_Resources" xml:space="preserve">
+    <value>Ресурсы</value>
+  </data>
+  <data name="Editor028_ComingSoon" xml:space="preserve">
+    <value>Скоро появится</value>
+  </data>
+  <data name="Editor029_Name" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="Editor030_StringValue" xml:space="preserve">
+    <value>Текстовое значение</value>
+  </data>
+  <data name="Editor031_Notepad" xml:space="preserve">
+    <value>Блокнот</value>
+  </data>
+  <data name="Editor032_FilterSearch" xml:space="preserve">
+    <value>Поиск в фильтрах</value>
+  </data>
+  <data name="Editor033_SearchEntry" xml:space="preserve">
+    <value>Поисковый запрос:</value>
+  </data>
+  <data name="Editor034_Search" xml:space="preserve">
+    <value>Найти</value>
+  </data>
+  <data name="Editor035_SearchModsTip" xml:space="preserve">
+    <value>Поиск свойств</value>
+  </data>
+  <data name="Editor036_Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Editor037_ModIdentifier" xml:space="preserve">
+    <value>Идентификатор свойства</value>
+  </data>
+  <data name="Editor038_DuplicateMods" xml:space="preserve">
+    <value>Повторяющиеся свойства</value>
+  </data>
+  <data name="Editor039_ShowDuplicates" xml:space="preserve">
+    <value>Показать повторяющиеся свойства фильтров</value>
+  </data>
+  <data name="Editor040_Constant" xml:space="preserve">
+    <value>Константа</value>
+  </data>
+  <data name="Editor041_Authentication" xml:space="preserve">
+    <value>Авторизация</value>
+  </data>
+  <data name="Editor042_AdvancedOnly" xml:space="preserve">
+    <value>ТОЛЬКО ДЛЯ ОПЫТНЫХ ПОЛЬЗОВАТЕЛЕЙ</value>
+  </data>
+  <data name="Editor043_SensitiveCookies" xml:space="preserve">
+    <value>ФАЙЛЫ COOKIE СЕАНСА — КОНФИДЕНЦИАЛЬНЫЕ ДАННЫЕ</value>
+  </data>
+  <data name="Editor044_AuthenticationOptional" xml:space="preserve">
+    <value>Для использования Xiletrade авторизация не обязательна.</value>
+  </data>
+  <data name="Editor045_AuthenticationSetup" xml:space="preserve">
+    <value>Чтобы пользоваться функциями с авторизацией, настройте и поддерживайте её самостоятельно.</value>
+  </data>
+  <data name="Editor046_TokenInstructions" xml:space="preserve">
+    <value>Введите POESESSID, чтобы создать токен, или удалите все сохранённые токены с компьютера. Это не авторизация OAuth.</value>
+  </data>
+  <data name="Editor047_CreateToken" xml:space="preserve">
+    <value>Создать токен</value>
+  </data>
+  <data name="Editor048_RemoveToken" xml:space="preserve">
+    <value>Удалить токен</value>
+  </data>
+  <data name="Editor049_TokenApplied" xml:space="preserve">
+    <value>Изменения сеанса применяются сразу.</value>
+  </data>
+  <data name="Editor050_CookieStorage" xml:space="preserve">
+    <value>Cookie хранится на вашем устройстве в виде зашифрованного токена и используется только для авторизации последующих торговых запросов к GGG.</value>
+  </data>
+  <data name="Editor051_Information" xml:space="preserve">
+    <value>Для справки:</value>
+  </data>
+  <data name="Editor052_CookieExplanation" xml:space="preserve">
+    <value>POESESSID — cookie сеанса браузера, создаваемый при входе на сайт GGG. По нему сайт определяет ваш сеанс.</value>
+  </data>
+  <data name="Editor053_CookieExpiry" xml:space="preserve">
+    <value>Cookie истекает и меняется, когда GGG просит войти снова. При необходимости обновляйте его здесь вручную.</value>
+  </data>
+  <data name="Editor054_NoBrowser" xml:space="preserve">
+    <value>В Xiletrade нет встроенного браузера для этой процедуры.</value>
+  </data>
+  <data name="Editor055_TestOAuth" xml:space="preserve">
+    <value>Проверить запрос OAuth</value>
+  </data>
+  <data name="Editor056_TokenValid" xml:space="preserve">
+    <value>Введён действительный токен.</value>
+  </data>
+  <data name="Editor057_TokenInvalid" xml:space="preserve">
+    <value>Введён недействительный токен.</value>
+  </data>
+  <data name="Editor058_TokenValidation" xml:space="preserve">
+    <value>Проверка токена</value>
+  </data>
+  <data name="Editor059_OAuthRemoved" xml:space="preserve">
+    <value>Токен OAuth удалён.</value>
+  </data>
+  <data name="Editor060_CookieRemoved" xml:space="preserve">
+    <value>Cookie сеанса удалён.</value>
+  </data>
+  <data name="Editor061_AllTokensRemoved" xml:space="preserve">
+    <value>Все токены удалены с вашего устройства.
+{0}{1}</value>
+  </data>
+  <data name="Editor062_TokenRemoval" xml:space="preserve">
+    <value>Удаление токенов</value>
+  </data>
+  <data name="Ui001_TradeDataUnavailable" xml:space="preserve">
+    <value>Не удалось получить данные с официального торгового сайта.</value>
+  </data>
+  <data name="Ui002_Website" xml:space="preserve">
+    <value>Сайт {0}</value>
+  </data>
+  <data name="Ui003_NoUpdateAsset" xml:space="preserve">
+    <value>Файл обновления не найден.</value>
+  </data>
+  <data name="Ui004_UpdateExecutableMissing" xml:space="preserve">
+    <value>Обновление распаковано, но файл .exe не найден.</value>
+  </data>
+  <data name="Ui005_ChangelogTip" xml:space="preserve">
+    <value>Показать историю изменений Xiletrade</value>
+  </data>
+  <data name="Ui006_VolumePerHour" xml:space="preserve">
+    <value>Объём / час</value>
+  </data>
+  <data name="Ui007_TestMessage" xml:space="preserve">
+    <value>Проверить сообщение</value>
+  </data>
+  <data name="Regex001_Add" xml:space="preserve">
+    <value>Добавить</value>
+  </data>
+  <data name="Regex002_AddTip" xml:space="preserve">
+    <value>Добавить новое регулярное выражение в менеджер</value>
+  </data>
+  <data name="Regex003_WebsiteTip" xml:space="preserve">
+    <value>Открыть Path of Regex для создания регулярного выражения.</value>
+  </data>
+  <data name="Regex004_CloseTip" xml:space="preserve">
+    <value>Закрыть менеджер регулярных выражений</value>
+  </data>
+  <data name="Regex005_Expression" xml:space="preserve">
+    <value>Регулярное выражение</value>
+  </data>
+  <data name="Regex006_Copy" xml:space="preserve">
+    <value>Копировать</value>
+  </data>
+  <data name="Regex007_CopyTip" xml:space="preserve">
+    <value>Сначала откройте тайник, затем нажмите, чтобы вставить регулярное выражение в строку поиска.</value>
+  </data>
+  <data name="Regex008_LengthTip" xml:space="preserve">
+    <value>Не более 248 символов</value>
+  </data>
+  <data name="Regex009_RemoveTip" xml:space="preserve">
+    <value>Удалить выбранное регулярное выражение</value>
+  </data>
+  <data name="Grammar001_CountedWordForms" xml:space="preserve">
+    <value>результат||а|ов|результаты
+совпадени|е|я|й
+предмет||а|ов|предметы
+секунд|а|ы|
+минут|а|ы|
+час||а|ов|часы
+д|ень|ня|ней|дни
+месяц||а|ев|месяцы
+|год|года|лет|годы
+префикс||а|ов|префиксы
+суффикс||а|ов|суффиксы</value>
+    <comment>Известные формы счётных слов: основа|окончание для 1|окончание для 2–4|окончание для 5–20|дополнительные формы слова. Неизвестные слова не изменяются.</comment>
+  </data>
+  <data name="Ui008_ProtocolCaption" xml:space="preserve">
+    <value>Обработчик протокола</value>
+  </data>
+  <data name="Ui009_UnknownProtocolUrl" xml:space="preserve">
+    <value>Неизвестный URL протокола: {0}</value>
+  </data>
+  <data name="Ui010_InvalidSessionCookie" xml:space="preserve">
+    <value>Расширение браузера отправило недействительный cookie сеанса.</value>
+  </data>
+  <data name="Ui011_SessionCookieCurrent" xml:space="preserve">
+    <value>Cookie сеанса уже актуален.</value>
+  </data>
+  <data name="Ui012_ReplaceSessionCookie" xml:space="preserve">
+    <value>Заменить сохранённый cookie сеанса на полученный из браузера?</value>
+  </data>
+  <data name="Ui013_SessionCookieNotSaved" xml:space="preserve">
+    <value>Не удалось сохранить cookie сеанса, полученный из браузера.</value>
+  </data>
+  <data name="Ui014_SessionCookieReceived" xml:space="preserve">
+    <value>Cookie сеанса получен из браузера.</value>
+  </data>
+  <data name="Ui015_TokenLoadError" xml:space="preserve">
+    <value>Ошибка загрузки токена</value>
+  </data>
+  <data name="Ui016_TokenSaveError" xml:space="preserve">
+    <value>Ошибка сохранения токена</value>
+  </data>
+  <data name="Ui017_ClipboardToolMissing" xml:space="preserve">
+    <value>Буфер обмена недоступен: пакет «{0}» не установлен.
+Установите его с помощью менеджера пакетов (например: sudo apt install {0}).</value>
+  </data>
+  <data name="Ui018_X11Unavailable" xml:space="preserve">
+    <value>Глобальные горячие клавиши недоступны: дисплей X11 не найден.
+Для Xiletrade нужен сеанс X11 или XWayland (переменная DISPLAY должна быть задана).</value>
   </data>
 </root>

@@ -121,7 +121,7 @@
     <value>การตั้งค่า XileTrade</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>บันทึกและปิด</value>
+    <value>บันทึก</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>โหลดค่าเริ่มต้น</value>
@@ -739,10 +739,22 @@
   </data>
   <data name="Config201_extManual" xml:space="preserve">
     <value>สำหรับผู้ใช้ขั้นสูง: คุณยังสามารถเพิ่มหรือลบเซสชันด้วยตนเองได้ในตัวจัดการนักพัฒนา
-แท็บการตั้งค่าทั่วไป: ทำเครื่องหมาย "นักพัฒนา" แล้วไปที่ Manager &gt; Authentication</value>
+แท็บการตั้งค่าทั่วไป: ทำเครื่องหมาย "นักพัฒนา" แล้วไปที่ ตัวจัดการ &gt; การยืนยันตัวตน</value>
   </data>
   <data name="Config202_helpProject" xml:space="preserve">
     <value>โปรเจกต์</value>
+  </data>
+  <data name="Config203_tabApp" xml:space="preserve">
+    <value>แอป</value>
+  </data>
+  <data name="Config204_installedVersion" xml:space="preserve">
+    <value>เวอร์ชันที่ติดตั้ง</value>
+  </data>
+  <data name="Config205_latestVersion" xml:space="preserve">
+    <value>เวอร์ชันล่าสุดที่ทราบ</value>
+  </data>
+  <data name="Config206_versionNotChecked" xml:space="preserve">
+    <value>ยังไม่ได้ตรวจสอบ</value>
   </data>
   <data name="General001_Anomalous" xml:space="preserve">
     <value>Anomalous</value>
@@ -2328,8 +2340,14 @@
   <data name="Main201_PoedbFail" xml:space="preserve">
     <value>ลิงก์ไปยัง poedb ไม่สำเร็จ</value>
   </data>
+  <data name="Main202_AddList" xml:space="preserve">
+    <value>เพิ่มในรายการ</value>
+  </data>
   <data name="Main203_Reset" xml:space="preserve">
     <value>รีเซ็ต</value>
+  </data>
+  <data name="Main204_ShopTip" xml:space="preserve">
+    <value>ดับเบิลคลิกรายการเพื่อลบ</value>
   </data>
   <data name="Main205_CurrencySelection" xml:space="preserve">
     <value>การเลือกสกุลเงิน</value>
@@ -2717,7 +2735,7 @@
     <value>ไม่มีการอัปเดต โปรดลองอีกครั้งในภายหลัง</value>
   </data>
   <data name="Update006_Error" xml:space="preserve">
-    <value>มีปัญหาในการเข้าถึงเซิร์ฟเวอร์การอัพเดท โปรดตรวจสอบการเชื่อมต่ออินเทอร์เน็ตของคุณและลองอีกครั้งในภายหลัง</value>
+    <value>โปรดลองอีกครั้งในภายหลัง</value>
   </data>
   <data name="Update007_TitleAvailable" xml:space="preserve">
     <value>อัพเดทพร้อมใช้งาน</value>
@@ -2906,5 +2924,314 @@
     <value>คุกกี้เซสชันของคุณอาจไม่มีหรือหมดอายุแล้ว!
 
 ส่งใหม่อีกครั้งด้วยส่วนขยายเบราว์เซอร์ Xiletrade Sync: การตั้งค่า &gt; ส่วนขยาย</value>
+  </data>
+  <data name="Config207_Manager" xml:space="preserve">
+    <value>ตัวจัดการ</value>
+  </data>
+  <data name="Config208_ManagerTip" xml:space="preserve">
+    <value>เปิดหน้าต่างตัวจัดการทรัพยากร</value>
+  </data>
+  <data name="Config209_UpdateAllTip" xml:space="preserve">
+    <value>อัปเดตตัวกรองทั้งหมด</value>
+  </data>
+  <data name="Config210_DeveloperModeTip" xml:space="preserve">
+    <value>โหมดนักพัฒนา: ตรวจสอบราคาโดยไม่ต้องเปิด Path of Exile</value>
+  </data>
+  <data name="Config211_GatewayTip" xml:space="preserve">
+    <value>ไม่บังคับ: เลือกเกตเวย์การค้าหลังจากเลือกภาษา</value>
+  </data>
+  <data name="Config212_SelectionBehaviors" xml:space="preserve">
+    <value>ลักษณะการเลือก</value>
+  </data>
+  <data name="Config213_Invite" xml:space="preserve">
+    <value>เชิญ</value>
+  </data>
+  <data name="Config214_Trade" xml:space="preserve">
+    <value>แลกเปลี่ยน</value>
+  </data>
+  <data name="Config215_Reply" xml:space="preserve">
+    <value>ตอบกลับ: </value>
+  </data>
+  <data name="Config216_Whois" xml:space="preserve">
+    <value>ข้อมูลตัวละคร</value>
+  </data>
+  <data name="Config217_Kick" xml:space="preserve">
+    <value>นำออกจากปาร์ตี้</value>
+  </data>
+  <data name="Config218_Leave" xml:space="preserve">
+    <value>ออกจากปาร์ตี้</value>
+  </data>
+  <data name="Editor001_Title" xml:space="preserve">
+    <value>ตัวจัดการทรัพยากร Xiletrade</value>
+  </data>
+  <data name="Editor002_TestNotification" xml:space="preserve">
+    <value>ทดสอบการแจ้งเตือน</value>
+  </data>
+  <data name="Editor003_Test" xml:space="preserve">
+    <value>ทดสอบ</value>
+  </data>
+  <data name="Editor004_Introduction" xml:space="preserve">
+    <value>ส่วนนี้ใช้ดูและแก้ไขไฟล์ทรัพยากรที่ Xiletrade ใช้งาน</value>
+  </data>
+  <data name="Editor005_SaveChanges" xml:space="preserve">
+    <value>บันทึกการเปลี่ยนแปลง</value>
+  </data>
+  <data name="Editor006_SaveTip" xml:space="preserve">
+    <value>บันทึกการเปลี่ยนแปลงไฟล์: Parse.json</value>
+  </data>
+  <data name="Editor007_Undo" xml:space="preserve">
+    <value>เลิกทำ</value>
+  </data>
+  <data name="Editor008_UndoTip" xml:space="preserve">
+    <value>คืนค่าสถานะก่อนหน้า</value>
+  </data>
+  <data name="Editor009_WebsiteFilter" xml:space="preserve">
+    <value>ตัวกรองเว็บไซต์:</value>
+  </data>
+  <data name="Editor010_ItemInstructions" xml:space="preserve">
+    <value>ข้อมูลไอเทม: กด CTRL + ALT + C ขณะชี้ไอเทมในเกม แล้ววางข้อความในแท็บสมุดบันทึก</value>
+  </data>
+  <data name="Editor011_RuleInstructions" xml:space="preserve">
+    <value>กฎการแทนที่: equals (ข้อความม็อดทั้งหมด) / contains (ข้อความม็อดบางส่วน)</value>
+  </data>
+  <data name="Editor012_CaseSensitive" xml:space="preserve">
+    <value>หมายเหตุ: ทุกรายการแยกตัวพิมพ์เล็กและตัวพิมพ์ใหญ่!</value>
+  </data>
+  <data name="Editor013_ModParsing" xml:space="preserve">
+    <value>การแยกวิเคราะห์ม็อด</value>
+  </data>
+  <data name="Editor014_ParsingInstructions" xml:space="preserve">
+    <value>ม็อดบางอย่างต้องใช้กฎการแยกวิเคราะห์ด้วยตนเองเพื่อให้ตรงกับข้อความตัวกรองบนเว็บไซต์การค้า</value>
+  </data>
+  <data name="Editor015_ParsingWarning" xml:space="preserve">
+    <value>เปลี่ยนค่าเมื่อมั่นใจเท่านั้น รายการที่ผิดอาจทำให้โปรแกรมทำงานผิดพลาด การอัปเดตอัตโนมัติจะเขียนทับการเปลี่ยนแปลงทั้งหมด</value>
+  </data>
+  <data name="Editor016_ContributeInstructions" xml:space="preserve">
+    <value>หากต้องการส่งกฎการแยกวิเคราะห์ที่ถูกต้องสำหรับภาษาของคุณ ให้เปิดประเด็นบน GitHub และแนบไฟล์ JSON</value>
+  </data>
+  <data name="Editor017_EditingFile" xml:space="preserve">
+    <value>ไฟล์ที่กำลังแก้ไข:</value>
+  </data>
+  <data name="Editor018_Stats" xml:space="preserve">
+    <value>ค่าสถานะ</value>
+  </data>
+  <data name="Editor019_ReplaceRule" xml:space="preserve">
+    <value>กฎการแทนที่</value>
+  </data>
+  <data name="Editor020_OldValue" xml:space="preserve">
+    <value>ค่าเดิม</value>
+  </data>
+  <data name="Editor021_NewValue" xml:space="preserve">
+    <value>ค่าใหม่</value>
+  </data>
+  <data name="Editor022_DangerousMods" xml:space="preserve">
+    <value>ม็อดแผนที่อันตราย</value>
+  </data>
+  <data name="Editor023_StatInstructions" xml:space="preserve">
+    <value>ใช้เฉพาะช่องค่าสถานะเพื่อระบุม็อด</value>
+  </data>
+  <data name="Editor024_Stat" xml:space="preserve">
+    <value>ค่าสถานะ</value>
+  </data>
+  <data name="Editor025_ModText" xml:space="preserve">
+    <value>ข้อความม็อด</value>
+  </data>
+  <data name="Editor026_HighlightedMods" xml:space="preserve">
+    <value>ม็อดที่ไฮไลต์</value>
+  </data>
+  <data name="Editor027_Resources" xml:space="preserve">
+    <value>ทรัพยากร</value>
+  </data>
+  <data name="Editor028_ComingSoon" xml:space="preserve">
+    <value>เร็ว ๆ นี้</value>
+  </data>
+  <data name="Editor029_Name" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="Editor030_StringValue" xml:space="preserve">
+    <value>ค่าข้อความ</value>
+  </data>
+  <data name="Editor031_Notepad" xml:space="preserve">
+    <value>สมุดบันทึก</value>
+  </data>
+  <data name="Editor032_FilterSearch" xml:space="preserve">
+    <value>ค้นหาตัวกรอง</value>
+  </data>
+  <data name="Editor033_SearchEntry" xml:space="preserve">
+    <value>คำค้นหา:</value>
+  </data>
+  <data name="Editor034_Search" xml:space="preserve">
+    <value>ค้นหา</value>
+  </data>
+  <data name="Editor035_SearchModsTip" xml:space="preserve">
+    <value>ค้นหาม็อด</value>
+  </data>
+  <data name="Editor036_Type" xml:space="preserve">
+    <value>ประเภท</value>
+  </data>
+  <data name="Editor037_ModIdentifier" xml:space="preserve">
+    <value>รหัสม็อด</value>
+  </data>
+  <data name="Editor038_DuplicateMods" xml:space="preserve">
+    <value>ม็อดซ้ำ</value>
+  </data>
+  <data name="Editor039_ShowDuplicates" xml:space="preserve">
+    <value>แสดงม็อดตัวกรองที่ซ้ำกัน</value>
+  </data>
+  <data name="Editor040_Constant" xml:space="preserve">
+    <value>ค่าคงที่</value>
+  </data>
+  <data name="Editor041_Authentication" xml:space="preserve">
+    <value>การยืนยันตัวตน</value>
+  </data>
+  <data name="Editor042_AdvancedOnly" xml:space="preserve">
+    <value>สำหรับผู้ใช้ขั้นสูงเท่านั้น</value>
+  </data>
+  <data name="Editor043_SensitiveCookies" xml:space="preserve">
+    <value>คุกกี้เซสชันเป็นข้อมูลที่ละเอียดอ่อน</value>
+  </data>
+  <data name="Editor044_AuthenticationOptional" xml:space="preserve">
+    <value>ไม่จำเป็นต้องยืนยันตัวตนเพื่อใช้ Xiletrade</value>
+  </data>
+  <data name="Editor045_AuthenticationSetup" xml:space="preserve">
+    <value>หากต้องการใช้ฟีเจอร์ที่ต้องยืนยันตัวตน คุณต้องตั้งค่าและจัดการด้วยตนเอง</value>
+  </data>
+  <data name="Editor046_TokenInstructions" xml:space="preserve">
+    <value>ป้อน POESESSID เพื่อสร้างโทเค็น หรือลบโทเค็นทั้งหมดที่บันทึกในคอมพิวเตอร์นี้ วิธีนี้ไม่ใช่การอนุญาตผ่าน OAuth</value>
+  </data>
+  <data name="Editor047_CreateToken" xml:space="preserve">
+    <value>สร้างโทเค็น</value>
+  </data>
+  <data name="Editor048_RemoveToken" xml:space="preserve">
+    <value>ลบโทเค็น</value>
+  </data>
+  <data name="Editor049_TokenApplied" xml:space="preserve">
+    <value>การเปลี่ยนแปลงเซสชันมีผลทันที</value>
+  </data>
+  <data name="Editor050_CookieStorage" xml:space="preserve">
+    <value>คุกกี้ถูกเก็บในอุปกรณ์เป็นโทเค็นที่เข้ารหัส และใช้ยืนยันตัวตนสำหรับคำขอการค้า GGG ในอนาคตเท่านั้น</value>
+  </data>
+  <data name="Editor051_Information" xml:space="preserve">
+    <value>ข้อมูลเพิ่มเติม:</value>
+  </data>
+  <data name="Editor052_CookieExplanation" xml:space="preserve">
+    <value>POESESSID คือคุกกี้เซสชันของเบราว์เซอร์ที่สร้างเมื่อเข้าสู่ระบบเว็บไซต์ GGG เพื่อให้เว็บไซต์ระบุเซสชันของคุณได้</value>
+  </data>
+  <data name="Editor053_CookieExpiry" xml:space="preserve">
+    <value>คุกกี้จะหมดอายุและเปลี่ยนเมื่อ GGG ขอให้เข้าสู่ระบบอีกครั้ง โปรดอัปเดตที่นี่ด้วยตนเองเมื่อจำเป็น</value>
+  </data>
+  <data name="Editor054_NoBrowser" xml:space="preserve">
+    <value>Xiletrade ไม่มีเบราว์เซอร์ในตัวสำหรับขั้นตอนนี้</value>
+  </data>
+  <data name="Editor055_TestOAuth" xml:space="preserve">
+    <value>ทดสอบคำขอ OAuth</value>
+  </data>
+  <data name="Editor056_TokenValid" xml:space="preserve">
+    <value>โทเค็นที่ป้อนถูกต้อง</value>
+  </data>
+  <data name="Editor057_TokenInvalid" xml:space="preserve">
+    <value>โทเค็นที่ป้อนไม่ถูกต้อง</value>
+  </data>
+  <data name="Editor058_TokenValidation" xml:space="preserve">
+    <value>การตรวจสอบโทเค็น</value>
+  </data>
+  <data name="Editor059_OAuthRemoved" xml:space="preserve">
+    <value>ลบโทเค็น OAuth แล้ว</value>
+  </data>
+  <data name="Editor060_CookieRemoved" xml:space="preserve">
+    <value>ลบคุกกี้เซสชันแล้ว</value>
+  </data>
+  <data name="Editor061_AllTokensRemoved" xml:space="preserve">
+    <value>ลบโทเค็นทั้งหมดจากอุปกรณ์ของคุณแล้ว
+{0}{1}</value>
+  </data>
+  <data name="Editor062_TokenRemoval" xml:space="preserve">
+    <value>การลบโทเค็น</value>
+  </data>
+  <data name="Ui001_TradeDataUnavailable" xml:space="preserve">
+    <value>ไม่สามารถดึงข้อมูลจากเว็บไซต์การค้าอย่างเป็นทางการได้</value>
+  </data>
+  <data name="Ui002_Website" xml:space="preserve">
+    <value>เว็บไซต์ {0}</value>
+  </data>
+  <data name="Ui003_NoUpdateAsset" xml:space="preserve">
+    <value>ไม่พบไฟล์อัปเดต</value>
+  </data>
+  <data name="Ui004_UpdateExecutableMissing" xml:space="preserve">
+    <value>แยกไฟล์อัปเดตแล้ว แต่ไม่พบไฟล์ .exe</value>
+  </data>
+  <data name="Ui005_ChangelogTip" xml:space="preserve">
+    <value>แสดงบันทึกการเปลี่ยนแปลง Xiletrade</value>
+  </data>
+  <data name="Ui006_VolumePerHour" xml:space="preserve">
+    <value>ปริมาณ / ชั่วโมง</value>
+  </data>
+  <data name="Ui007_TestMessage" xml:space="preserve">
+    <value>ทดสอบข้อความ</value>
+  </data>
+  <data name="Regex001_Add" xml:space="preserve">
+    <value>เพิ่ม</value>
+  </data>
+  <data name="Regex002_AddTip" xml:space="preserve">
+    <value>เพิ่มนิพจน์ปรกติใหม่ลงในตัวจัดการ</value>
+  </data>
+  <data name="Regex003_WebsiteTip" xml:space="preserve">
+    <value>เปิด Path of Regex เพื่อสร้างนิพจน์ปรกติของคุณเอง</value>
+  </data>
+  <data name="Regex004_CloseTip" xml:space="preserve">
+    <value>ปิดตัวจัดการนิพจน์ปรกติ</value>
+  </data>
+  <data name="Regex005_Expression" xml:space="preserve">
+    <value>นิพจน์ปรกติ</value>
+  </data>
+  <data name="Regex006_Copy" xml:space="preserve">
+    <value>คัดลอก</value>
+  </data>
+  <data name="Regex007_CopyTip" xml:space="preserve">
+    <value>เปิดคลังเก็บของก่อน แล้วคลิกเพื่อวางนิพจน์ปรกติลงในช่องไฮไลต์</value>
+  </data>
+  <data name="Regex008_LengthTip" xml:space="preserve">
+    <value>สูงสุด 248 ตัวอักษร</value>
+  </data>
+  <data name="Regex009_RemoveTip" xml:space="preserve">
+    <value>ลบนิพจน์ปรกติที่เลือก</value>
+  </data>
+  <data name="Grammar001_CountedWordForms" xml:space="preserve">
+    <value>[]</value>
+  </data>
+  <data name="Ui008_ProtocolCaption" xml:space="preserve">
+    <value>ตัวจัดการโพรโทคอล</value>
+  </data>
+  <data name="Ui009_UnknownProtocolUrl" xml:space="preserve">
+    <value>URL โพรโทคอลที่ไม่รู้จัก: {0}</value>
+  </data>
+  <data name="Ui010_InvalidSessionCookie" xml:space="preserve">
+    <value>ส่วนขยายเบราว์เซอร์ส่งคุกกี้เซสชันที่ไม่ถูกต้อง</value>
+  </data>
+  <data name="Ui011_SessionCookieCurrent" xml:space="preserve">
+    <value>คุกกี้เซสชันเป็นปัจจุบันแล้ว</value>
+  </data>
+  <data name="Ui012_ReplaceSessionCookie" xml:space="preserve">
+    <value>แทนที่คุกกี้เซสชันที่บันทึกไว้ด้วยคุกกี้ที่ส่งจากเบราว์เซอร์หรือไม่?</value>
+  </data>
+  <data name="Ui013_SessionCookieNotSaved" xml:space="preserve">
+    <value>ไม่สามารถบันทึกคุกกี้เซสชันที่ส่งจากเบราว์เซอร์ได้</value>
+  </data>
+  <data name="Ui014_SessionCookieReceived" xml:space="preserve">
+    <value>ได้รับคุกกี้เซสชันจากเบราว์เซอร์แล้ว</value>
+  </data>
+  <data name="Ui015_TokenLoadError" xml:space="preserve">
+    <value>เกิดข้อผิดพลาดในการโหลดโทเค็น</value>
+  </data>
+  <data name="Ui016_TokenSaveError" xml:space="preserve">
+    <value>เกิดข้อผิดพลาดในการบันทึกโทเค็น</value>
+  </data>
+  <data name="Ui017_ClipboardToolMissing" xml:space="preserve">
+    <value>ไม่สามารถใช้คลิปบอร์ดได้ เนื่องจากยังไม่ได้ติดตั้งแพ็กเกจ '{0}'
+ติดตั้งด้วยตัวจัดการแพ็กเกจ (เช่น sudo apt install {0})</value>
+  </data>
+  <data name="Ui018_X11Unavailable" xml:space="preserve">
+    <value>ไม่สามารถใช้ปุ่มลัดส่วนกลางได้ เนื่องจากไม่พบจอแสดงผล X11
+Xiletrade ต้องใช้เซสชัน X11 หรือ XWayland (ต้องตั้งค่าตัวแปร DISPLAY)</value>
   </data>
 </root>

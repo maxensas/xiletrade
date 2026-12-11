@@ -7,7 +7,7 @@
         xmlns:live="clr-namespace:Xiletrade.Library.ViewModels.Live;assembly=Xiletrade.Library"
         xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
         mc:Ignorable="d" d:DataContext="{d:DesignInstance Type=live:LiveOverlayViewModel}"
-        Title="Xiletrade live search" SizeToContent="WidthAndHeight" WindowStyle="None" ResizeMode="NoResize"
+        Title="{ext:Localization Main296_LiveSearch}" SizeToContent="WidthAndHeight" WindowStyle="None" ResizeMode="NoResize"
         AllowsTransparency="True" Background="Transparent" Topmost="True" ShowInTaskbar="False" ShowActivated="False"
         WindowStartupLocation="Manual"
         Visibility="{Binding IsDisplayed, Converter={StaticResource bool2VisibilityConverter}}">

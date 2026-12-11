@@ -53,7 +53,7 @@
     <PackageReference Include="Raffinert.FuzzySharp" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Data\**">
+    <Content Include="Data\**" Exclude="Data\Config.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

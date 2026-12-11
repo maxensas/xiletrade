@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:view="clr-namespace:Xiletrade.UI.WPF.Views"
         xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
-        mc:Ignorable="d" SizeToContent="WidthAndHeight" Title="PopupWindow" WindowStyle="None"
+        mc:Ignorable="d" SizeToContent="WidthAndHeight" Title="Xiletrade" WindowStyle="None"
         ResizeMode="NoResize" Topmost="True" WindowStartupLocation="CenterScreen" ShowActivated="False" Background="Transparent">
     <Border BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="1">
         <Image Name="imgJpg" Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center" MinHeight="100" MinWidth="100" ToolTip="{ext:Localization Main128_Popup}">

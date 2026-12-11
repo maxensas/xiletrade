@@ -1,7 +1,10 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using Microsoft.Extensions.Logging;
 using System.Text;
+using System.Threading.Tasks;
+using Xiletrade.Library.Models.Application.Notification;
 using Xiletrade.Library.Services;
 using Xiletrade.Library.Services.Interface;
 using Xiletrade.Library.Shared;
@@ -19,6 +22,7 @@ public sealed partial class TaskBarViewModel : ViewModelBase
     private readonly IAutoUpdaterService _updater;
     private readonly IViewManager _view;
     private readonly MainViewModel _vm;
+    private readonly IUIService _ui;
 
     [ObservableProperty]
     private bool authenticated;
@@ -31,7 +35,7 @@ public sealed partial class TaskBarViewModel : ViewModelBase
 
     public TaskBarViewModel(ILogger<TaskBarViewModel> logger, ITokenService token,
         IMessageAdapterService message, IViewManager view, 
-        IAutoUpdaterService updater, DataManagerService dm, MainViewModel vm)
+        IAutoUpdaterService updater, DataManagerService dm, MainViewModel vm, IUIService ui)
     {
         _message = message;
         _token = token;
@@ -39,9 +43,12 @@ public sealed partial class TaskBarViewModel : ViewModelBase
         _updater = updater;
         _dm = dm;
         _vm = vm;
+        _ui = ui;
 
         notifyName = "Xiletrade " + Common.GetFileVersion();
 
+        WeakReferenceMessenger.Default.Register<TaskBarViewModel, TokensChangedMessage>(this,
+            static (vm, _) => vm._ui.Invoke(vm.RefreshAuthenticationState));
         RefreshAuthenticationState();
 
 #if DEBUG
@@ -52,7 +59,8 @@ public sealed partial class TaskBarViewModel : ViewModelBase
     [RelayCommand]
     private void OpenAbout(object commandParameter)
     {
-        StringBuilder sb = new("Version: ");
+        StringBuilder sb = new(Resources.Resources.Config204_installedVersion);
+        sb.Append(": ");
         sb.Append(Common.GetFileVersion()).AppendLine().AppendLine()
             .Append(Resources.Resources.Main120_About1).AppendLine().AppendLine()
             .Append(Resources.Resources.Main121_About2).AppendLine().AppendLine()
@@ -61,7 +69,7 @@ public sealed partial class TaskBarViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private void CheckUpdate(object commandParameter) => _updater.CheckForUpdateAsync(manualCheck: true);
+    private Task CheckUpdate() => _updater.CheckForUpdateAsync(manualCheck: true);
 
     [RelayCommand]
     private void OpenConfig(object commandParameter) => _view.ShowConfigView();
@@ -90,8 +98,6 @@ public sealed partial class TaskBarViewModel : ViewModelBase
 
     public void RefreshAuthenticationState()
     {
-        _token.LoadTokens();
-
         Authenticated = _token.CacheToken is not null;
         Authentication = !string.IsNullOrEmpty(_dm.Config.Options.Secret);
     }

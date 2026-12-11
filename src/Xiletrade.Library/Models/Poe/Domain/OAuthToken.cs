@@ -7,6 +7,7 @@ public sealed class OAuthToken
     public string AccessToken { get; set; }
     //internal string RefreshToken { get; set; }
     public DateTimeOffset ExpiresAt { get; set; }
+    public bool HasKnownExpiry { get; set; }
 
     public OAuthToken()
     {

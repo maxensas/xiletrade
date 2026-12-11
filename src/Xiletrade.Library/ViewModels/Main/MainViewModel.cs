@@ -240,7 +240,7 @@ public sealed partial class MainViewModel : ViewModelBase
             var message = type is UrlType.PoeDb ? Resources.Resources.Main201_PoedbFail
             : type is UrlType.PoeWiki ? Resources.Resources.Main124_WikiFail
             : type is UrlType.Ninja ? Resources.Resources.Main125_NinjaFail
-            : type is UrlType.CraftOfExile ? "Craft of Exile website"
+            : type is UrlType.CraftOfExile ? string.Format(Resources.Resources.Ui002_Website, "Craft of Exile")
             : string.Empty;
 
             _message.Show(message, Resources.Resources.Error025_XRedirection, MessageStatus.Warning);

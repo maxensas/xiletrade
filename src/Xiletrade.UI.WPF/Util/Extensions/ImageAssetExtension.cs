@@ -6,7 +6,7 @@ namespace Xiletrade.UI.WPF.Util.Extensions;
 
 public class ImageAssetExtension : MarkupExtension
 {
-    private static readonly string pack = "pack://application:,,,/Xiletrade;component/Assets/Png/";
+    private static readonly string pack = "pack://application:,,,/Xiletrade;component/Assets/";
 
     public string Path { get; set; }
 
@@ -22,17 +22,15 @@ public class ImageAssetExtension : MarkupExtension
         if (string.IsNullOrEmpty(Path))
             return null;
 
-        var bmp = new BitmapImage();
 
-        bmp.BeginInit();
-        bmp.UriSource = new Uri($"{pack}{Path}", UriKind.Absolute);
-        bmp.CacheOption = BitmapCacheOption.OnLoad;
-        bmp.CreateOptions = BitmapCreateOptions.None;
-        bmp.EndInit();
+        var bitmap = new BitmapImage();
+        bitmap.BeginInit();
+        bitmap.UriSource = new Uri($"{pack}{Path}", UriKind.Absolute);
+        bitmap.CacheOption = BitmapCacheOption.OnLoad;
+        bitmap.EndInit();
+        if (bitmap.CanFreeze)
+            bitmap.Freeze();
 
-        if (bmp.CanFreeze)
-            bmp.Freeze();
-
-        return bmp;
+        return bitmap;
     }
 }

@@ -1,9 +1,12 @@
 ﻿using Microsoft.Extensions.Logging;
+using CommunityToolkit.Mvvm.Messaging;
 using System;
+using System.Globalization;
 using System.IO;
 using System.Security.Cryptography;
-using System.Text;
+using System.Threading;
 using System.Web;
+using Xiletrade.Library.Models.Application.Notification;
 using Xiletrade.Library.Models.Poe.Domain;
 using Xiletrade.Library.Services.Interface;
 using Xiletrade.Library.Shared;
@@ -18,14 +21,25 @@ public class TokenService : ITokenService
 {
     private readonly IMessageAdapterService _message;
     private readonly DataManagerService _dm;
+    private readonly TokenStorage _storage;
+    private readonly Lock _gate = new();
     public OAuthToken CacheToken { get; private set; }
     public OAuthToken CustomToken { get; private set; }
 
     public TokenService(ILogger<TokenService> logger, IMessageAdapterService message, 
         DataManagerService dm)
+        : this(logger, message, dm, Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+            Common.GetAppName(), Common.GetHash(Environment.UserName)))
+    {
+    }
+
+    internal TokenService(ILogger<TokenService> logger, IMessageAdapterService message,
+        DataManagerService dm, string storageFolder)
     {
         _message = message;
         _dm = dm;
+        _storage = new(storageFolder);
         // loaded with the service : the services depending on it (trade client of NetService : session cookie)
         // are created before the task bar refreshes the authentication state
         LoadTokens();
@@ -36,21 +50,75 @@ public class TokenService : ITokenService
     }
     public void ClearTokens()
     {
-        TokenStorage.DeleteTokens();
-        CacheToken = null;
-        CustomToken = null;
+        var changed = false;
+        try
+        {
+            lock (_gate)
+            {
+                changed = DeleteStoredToken(useCustom: false);
+                changed |= DeleteStoredToken(useCustom: true);
+                _storage.DeleteEmptyFolder();
+            }
+        }
+        finally
+        {
+            if (changed)
+            {
+                WeakReferenceMessenger.Default.Send(new TokensChangedMessage());
+            }
+        }
+    }
+
+    public bool DeleteToken(bool useCustom)
+    {
+        try
+        {
+            lock (_gate)
+            {
+                if (!DeleteStoredToken(useCustom))
+                {
+                    return false;
+                }
+                _storage.DeleteEmptyFolder();
+            }
+        }
+        catch (Exception ex)
+        {
+            _message.Show(ex.GetFormated(), Resources.Resources.Editor062_TokenRemoval, MessageStatus.Error);
+            return false;
+        }
+        WeakReferenceMessenger.Default.Send(new TokensChangedMessage());
+        return true;
+    }
+
+    private bool DeleteStoredToken(bool useCustom)
+    {
+        var removedFromDisk = _storage.DeleteToken(useCustom);
+        var token = useCustom ? CustomToken : CacheToken;
+        if (useCustom)
+        {
+            CustomToken = null;
+        }
+        else
+        {
+            CacheToken = null;
+        }
+        return removedFromDisk || token is not null;
     }
 
     public void LoadTokens()
     {
         try
         {
-            CacheToken = TokenStorage.LoadToken(_dm);
-            CustomToken = TokenStorage.LoadToken(_dm, useCustom: true);
+            lock (_gate)
+            {
+                CacheToken = _storage.LoadToken(_dm);
+                CustomToken = _storage.LoadToken(_dm, useCustom: true);
+            }
         }
         catch (Exception ex)
         {
-            _message.Show(ex.GetFormated(), "LoadToken error", MessageStatus.Error);
+            _message.Show(ex.GetFormated(), Resources.Resources.Ui015_TokenLoadError, MessageStatus.Error);
         }
     }
 
@@ -63,22 +131,26 @@ public class TokenService : ITokenService
         }
         try
         {
-            TokenStorage.SaveToken(_dm, token, useCustom);
-            if (useCustom)
+            lock (_gate)
             {
-                CustomToken = token;
+                _storage.SaveToken(_dm, token, useCustom);
+                if (useCustom)
+                {
+                    CustomToken = token;
+                }
+                else
+                {
+                    CacheToken = token;
+                }
             }
-            else
-            {
-                CacheToken = token;
-            }
-            return true;
         }
         catch (Exception ex) 
         {
-            _message.Show(ex.GetFormated(), "SaveToken error", MessageStatus.Error);
+            _message.Show(ex.GetFormated(), Resources.Resources.Ui016_TokenSaveError, MessageStatus.Error);
+            return false;
         }
-        return false;
+        WeakReferenceMessenger.Default.Send(new TokensChangedMessage());
+        return true;
     }
 
     public bool TryGetToken(out string token, bool useCustom = false)
@@ -102,11 +174,19 @@ public class TokenService : ITokenService
             && query.Contain("access_token") && query.Contain("expires_in"))
         {
             var token = queryParams["access_token"];
-            if (int.TryParse(queryParams["expires_in"], out var expireInDays))
+            if (string.IsNullOrEmpty(token))
             {
-                return new(token, expireInDays);
+                return null;
             }
-            return new(token, 2592000);
+            const int fallbackLifetimeInSeconds = 2592000;
+            var hasKnownExpiry = int.TryParse(queryParams["expires_in"], NumberStyles.None,
+                CultureInfo.InvariantCulture, out var expiresInSeconds);
+            return new()
+            {
+                AccessToken = token,
+                ExpiresAt = DateTimeOffset.UtcNow.AddSeconds(hasKnownExpiry ? expiresInSeconds : fallbackLifetimeInSeconds),
+                HasKnownExpiry = hasKnownExpiry
+            };
         }
         return null;
     }
@@ -120,118 +200,108 @@ public class TokenService : ITokenService
         return new(valString, 2592000);
     }
 
-    private static class TokenStorage
+    private sealed class TokenStorage(string appFolder)
     {
-        private static readonly string AppFolder = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData)
-            , Common.GetAppName() , Common.GetHash(Environment.UserName));
-        private static readonly string TokenPath = Path.Combine(AppFolder, Common.GetHash(Environment.UserName));
-        private static readonly string CustomTokenPath = Path.Combine(AppFolder, Common.GetHash(Environment.UserName + Environment.MachineName));
-        private static readonly string KeyPath = Path.Combine(AppFolder, Common.GetHash(Environment.MachineName));
-        
-        private static string GetPath(bool useCustom) => useCustom ? CustomTokenPath : TokenPath;
+        private readonly string _tokenPath = Path.Combine(appFolder, Common.GetHash(Environment.UserName));
+        private readonly string _customTokenPath = Path.Combine(appFolder, Common.GetHash(Environment.UserName + Environment.MachineName));
+        private readonly string _keyPath = Path.Combine(appFolder, Common.GetHash(Environment.MachineName));
 
-        internal static OAuthToken LoadToken(DataManagerService dm, bool useCustom = false)
+        private string GetPath(bool useCustom) => useCustom ? _customTokenPath : _tokenPath;
+
+        internal OAuthToken LoadToken(DataManagerService dm, bool useCustom = false)
         {
+            var path = GetPath(useCustom);
+            if (!File.Exists(path)) return null;
+
+            var key = GetOrCreateKey();
+            var allBytes = File.ReadAllBytes(path);
+
+            using var aes = Aes.Create();
+            aes.Key = key;
+            aes.IV = allBytes[..16];
+
+            using var decryptor = aes.CreateDecryptor();
+            var cipherBytes = allBytes[16..];
+            var plainBytes = decryptor.TransformFinalBlock(cipherBytes, 0, cipherBytes.Length);
+
+            var token = dm.Json.Deserialize<OAuthToken>(plainBytes);
+            if (token is not null && token.IsExpired())
+            {
+                DeleteToken(useCustom);
+                DeleteEmptyFolder();
+                return null;
+            }
+            return token;
+        }
+
+        internal void SaveToken(DataManagerService dm, OAuthToken token, bool useCustom)
+        {
+            Directory.CreateDirectory(appFolder);
+            var plainBytes = dm.Json.SerializeToUtf8<OAuthToken>(token);
+
+            using var aes = Aes.Create();
+            aes.Key = GetOrCreateKey();
+            aes.GenerateIV();
+
+            using var encryptor = aes.CreateEncryptor();
+            var cipherBytes = encryptor.TransformFinalBlock(plainBytes, 0, plainBytes.Length);
+
+            var path = GetPath(useCustom);
+            var tempPath = path + ".tmp";
             try
             {
-                var path = GetPath(useCustom);
-                if (!File.Exists(path)) return null;
-
-                var key = GetOrCreateKey();
-                var allBytes = File.ReadAllBytes(path);
-
-                using var aes = Aes.Create();
-                aes.Key = key;
-                aes.IV = allBytes[..16];
-
-                var decryptor = aes.CreateDecryptor();
-                var cipherBytes = allBytes[16..];
-                var plainBytes = decryptor.TransformFinalBlock(cipherBytes, 0, cipherBytes.Length);
-                
-                var token = dm.Json.Deserialize<OAuthToken>(plainBytes);
-                if (token is not null && token.IsExpired())
+                using (var stream = new FileStream(tempPath, FileMode.Create, FileAccess.Write))
                 {
-                    DeleteToken(useCustom);
-                    return null;
+                    stream.Write(aes.IV);
+                    stream.Write(cipherBytes);
                 }
-                return token;
+                File.Move(tempPath, path, overwrite: true);
             }
-            catch (Exception)
+            finally
             {
-                throw;
+                File.Delete(tempPath);
             }
         }
 
-        internal static void SaveToken(DataManagerService dm, OAuthToken token, bool useCustom = false)
+        internal bool DeleteToken(bool useCustom)
         {
+            if (!Directory.Exists(appFolder))
+            {
+                return false;
+            }
+            var path = GetPath(useCustom);
+            var existed = File.Exists(path);
+            File.Delete(path);
+            return existed;
+        }
+
+        internal void DeleteEmptyFolder()
+        {
+            if (File.Exists(_tokenPath) || File.Exists(_customTokenPath) || !Directory.Exists(appFolder))
+            {
+                return;
+            }
             try
             {
-                EnsureAppFolder();
-
-                var plainBytes = dm.Json.SerializeToUtf8<OAuthToken>(token);
-
-                var key = GetOrCreateKey();
-                using var aes = Aes.Create();
-                aes.Key = key;
-                aes.GenerateIV();
-
-                var encryptor = aes.CreateEncryptor();
-                var cipherBytes = encryptor.TransformFinalBlock(plainBytes, 0, plainBytes.Length);
-
-                var path = GetPath(useCustom);
-                using var fs = new FileStream(path, FileMode.Create, FileAccess.Write);
-                fs.Write(aes.IV, 0, aes.IV.Length);
-                fs.Write(cipherBytes, 0, cipherBytes.Length);
+                Directory.Delete(appFolder, recursive: true);
             }
-            catch (Exception)
+            catch (IOException)
             {
-                throw;
+                // Cleanup can be retried after both token files have been removed.
+            }
+            catch (UnauthorizedAccessException)
+            {
+                // Cleanup can be retried after both token files have been removed.
             }
         }
 
-        internal static void DeleteTokens()
+        private byte[] GetOrCreateKey()
         {
-            if (Directory.Exists(AppFolder))
-                Directory.Delete(AppFolder, recursive: true);
-        }
+            if (File.Exists(_keyPath))
+                return File.ReadAllBytes(_keyPath);
 
-        internal static void DeleteToken(bool isCustomToken = false)
-        {
-            if (!Directory.Exists(AppFolder))
-            {
-                return;
-            }
-            var cleanAll = File.Exists(GetPath(isCustomToken)) && !File.Exists(GetPath(!isCustomToken));
-            if (cleanAll)
-            {
-                Directory.Delete(AppFolder, recursive: true);
-                return;
-            }
-
-            var path = GetPath(isCustomToken);
-            if (File.Exists(path))
-            {
-                File.Delete(path);
-            }
-        }
-
-        private static void EnsureAppFolder()
-        {
-            if (!Directory.Exists(AppFolder))
-                Directory.CreateDirectory(AppFolder);
-        }
-
-        private static byte[] GetOrCreateKey()
-        {
-            if (File.Exists(KeyPath))
-                return File.ReadAllBytes(KeyPath);
-
-            using var rng = RandomNumberGenerator.Create();
-            var key = new byte[32]; // 256 bits
-            rng.GetBytes(key);
-
-            File.WriteAllBytes(KeyPath, key);
+            var key = RandomNumberGenerator.GetBytes(32);
+            File.WriteAllBytes(_keyPath, key);
             return key;
         }
     }

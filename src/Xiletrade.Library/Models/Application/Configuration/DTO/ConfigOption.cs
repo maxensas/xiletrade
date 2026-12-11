@@ -106,6 +106,13 @@ public sealed class ConfigOption
     [JsonPropertyName("disable_startup_message")]
     public bool DisableStartupMessage { get; set; } = false;
 
+    // Existing configs have no marker and are already configured.
+    [JsonPropertyName("welcome_setup_pending")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool WelcomeSetupPending { get; set; }
+
+    internal bool ShowWelcomeAtStartup => WelcomeSetupPending && !DisableStartupMessage;
+
     [JsonPropertyName("hide_same_occurs")]
     public bool HideSameOccurs { get; set; } = false;
 

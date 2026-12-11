@@ -73,6 +73,10 @@ public class ViewManager : IViewManager
 
     public bool IsVisibleMainView() => MainWindow is not null && MainWindow.IsVisible;
 
+    public bool IsVisibleConfigView() => _configView is { IsVisible: true };
+
+    public bool IsVisibleAuxiliaryView() => FindVisibleAuxiliaryView() is not null;
+
     public void CloseMainView()
     {
         if (IsVisibleMainView()) MainWindow.Close();
@@ -89,6 +93,15 @@ public class ViewManager : IViewManager
     public void ShowConfigView()
     {
         CloseMainView();
+        if (_configView is Window { IsVisible: true } window)
+        {
+            if (window.WindowState == WindowState.Minimized)
+            {
+                window.WindowState = WindowState.Normal;
+            }
+            window.Activate();
+            return;
+        }
         _configView?.Close();
         _configView = ConfigView;
         _configView.Show();
@@ -186,14 +199,10 @@ public class ViewManager : IViewManager
 
     public void CloseOpenedView(ConfigShortcut shortcut)
     {
-        foreach (var win in Strings.WindowName.XiletradeWindowList)
+        if (FindVisibleAuxiliaryView() is { } window)
         {
-            var findHwnd = Native.FindWindow(null, win);
-            if (findHwnd != nint.Zero)
-            {
-                Native.SendMessage(findHwnd, Native.WM_CLOSE, nint.Zero, nint.Zero);
-                return;
-            }
+            window.Close();
+            return;
         }
         if (IsVisibleMainView())
         {
@@ -209,5 +218,24 @@ public class ViewManager : IViewManager
         {
             Native.SendMessage(findPoeHwnd, Native.WM_KEYUP, new nint(shortcut.Keycode), nint.Zero);
         }
+    }
+
+    private static Window FindVisibleAuxiliaryView()
+    {
+        if (Application.Current is not { } application)
+        {
+            return null;
+        }
+
+        var windows = application.Windows;
+        foreach (var name in Strings.WindowName.XiletradeWindowList)
+        {
+            foreach (Window window in windows)
+            {
+                if (window.IsVisible && window.Name == name)
+                    return window;
+            }
+        }
+        return null;
     }
 }

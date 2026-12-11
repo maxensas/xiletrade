@@ -6,7 +6,8 @@
         xmlns:ic="clr-namespace:Xiletrade.Updater.Util.Command"
         x:Class="Xiletrade.Updater.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Icon="/Assets/app-icon.ico" Title="Xiletrade updater" RequestedThemeVariant="Dark"
+        x:CompileBindings="True"
+        Icon="/Assets/app-icon.ico" Title="{Binding WindowTitle}" RequestedThemeVariant="Dark"
         WindowStartupLocation="CenterScreen" CanResize="False">
     <i:Interaction.Behaviors>
         <ic:WindowOpenedCommandBehavior Command="{Binding LaunchCommand}" />

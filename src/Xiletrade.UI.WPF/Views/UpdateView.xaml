@@ -7,7 +7,7 @@
         xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
         xmlns:view="clr-namespace:Xiletrade.UI.WPF.Views"
         xmlns:md="http://schemas.lepo.co/wpfui/2022/xaml/markdown"
-        mc:Ignorable="d" Title="Update Available" Height="550" Width="890"
+        mc:Ignorable="d" Title="{ext:Localization Update007_TitleAvailable}" Height="550" Width="890"
         d:DataContext="{d:DesignInstance Type=t:UpdateViewModel}"
         WindowStartupLocation="CenterScreen" FontSize="12" 
         ResizeMode="NoResize" WindowStyle="None" 
