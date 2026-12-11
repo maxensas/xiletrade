@@ -145,7 +145,7 @@ internal sealed class JsonDataTwoFactory : JsonDataFactoryBase<JsonDataTwo>
         var rarityEn = GetEnglishRarity(xItem.Rarity);
         var isRarity = rarityEn.Length > 0 && rarityEn is not Strings.Word.any;
 
-        var category = item.Flag.GetItemCategoryApi();
+        var category = item.Flag.GetItemCategoryApi(item.IsPoe2);
         var isCategory = category.Length > 0;
 
         if (!(isRarity || isCategory || xItem.Quality.Enable || (xItem.Lvl.Enable && !item.Flag.Gem.IsGem)))

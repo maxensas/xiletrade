@@ -128,7 +128,7 @@ public sealed record ItemFlag
     /// Get item category used for trade api.
     /// </summary>
     /// <returns></returns>
-    internal string GetItemCategoryApi()
+    internal string GetItemCategoryApi(bool isPoe2 = false)
     {
         return
             //weapon
@@ -138,7 +138,7 @@ public sealed record ItemFlag
             : Weapon.OneHandAxes ? "weapon.oneaxe" : Weapon.OneHandMaces ? "weapon.onemace"
             : Weapon.TwoHandAxes ? "weapon.twoaxe" : Weapon.TwoHandMaces ? "weapon.twomace"
             : Weapon.TwoHandSwords ? "weapon.twosword" : Weapon.Claws ? "weapon.claw"
-            : Weapon.RuneDaggers ? "weapon.runedagger" : Weapon.Daggers ? "weapon.basedagger"
+            : Weapon.RuneDaggers ? "weapon.runedagger" : Weapon.Daggers ? (isPoe2 ? "weapon.dagger" : "weapon.basedagger")
             : Weapon.Bows ? "weapon.bow" : Weapon.FishingRods ? "weapon.rod" : Weapon.Crossbows ? "weapon.crossbow"
             : Weapon.Traps ? "weapon.trap" : Weapon.Flails ? "weapon.flail" : Weapon.Talismans ? "weapon.talisman" 
             : Weapon.IsWeapon ? "weapon" 
