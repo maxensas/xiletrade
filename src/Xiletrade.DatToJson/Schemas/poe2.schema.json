@@ -20,7 +20,7 @@
     },
     {
       "name": "baseitemtypes",
-      "rowLength": 360,
+      "rowLength": 365,
       "key": "Id",
       "columns": [
         {
