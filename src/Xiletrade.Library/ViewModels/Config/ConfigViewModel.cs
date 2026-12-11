@@ -154,7 +154,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Poe Wiki website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "PoE Wiki"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -168,7 +168,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Github website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "GitHub"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -194,7 +194,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Chrome Web Store website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "Chrome Web Store"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -207,7 +207,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Firefox Add-ons website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "Firefox Add-ons"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -221,7 +221,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Discord.gg website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "Discord.gg"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 
@@ -235,7 +235,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
         }
         catch (Exception)
         {
-            _message.Show("Liberapay website", Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
+            _message.Show(string.Format(Resources.Resources.Ui002_Website, "Liberapay"), Resources.Resources.Error025_XRedirection, MessageStatus.Warning);
         }
     }
 

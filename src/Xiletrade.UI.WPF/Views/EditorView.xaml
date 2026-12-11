@@ -1,5 +1,6 @@
 ﻿<view:ViewBase x:Class="Xiletrade.UI.WPF.Views.EditorView"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:t="clr-namespace:Xiletrade.Library.ViewModels.Editor;assembly=Xiletrade.Library"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -7,7 +8,7 @@
         xmlns:view="clr-namespace:Xiletrade.UI.WPF.Views"
         d:DataContext="{d:DesignInstance Type=t:EditorViewModel}"
         mc:Ignorable="d" WindowStartupLocation="CenterScreen" FontFamily="Malgun Gothic" FontSize="12" SizeToContent="WidthAndHeight"
-        Title="Xiletrade Resources Manager" Background="Transparent" Opacity="1" RenderTransformOrigin="0.5,0.5" >
+        Title="{ext:Localization Editor001_Title}" Background="Transparent" Opacity="1" RenderTransformOrigin="0.5,0.5" >
     <view:ViewBase.RenderTransform>
         <TransformGroup>
             <ScaleTransform x:Name="WindowScaleTransform"/>
@@ -51,18 +52,20 @@
     <Border Width="1600" Height="800" VerticalAlignment="Top" Margin="0,0,0,0" Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="1">
         <Grid>
             <!-- temp -->
-            <Button Content="Test notif" ToolTip="Test" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="600,30,0,0" Width="90" Height="27" FontWeight="Bold" Command="{Binding TestNotifCommand}" />
-            <TextBlock Text="This area provides read and write access to resource files used by Xiletrade." Foreground="{StaticResource ThemeFirstForegroundBrush}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="40,30,0,0" FontFamily="Consolas" FontWeight="Bold" FontSize="20"/>
-            <Button Content="Save changes" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,85,0,0" Width="122" Height="26" FontSize="14" ToolTip="Save file changes : Parse.json" Command="{Binding SaveChangesCommand}"/>
-            <Button Content="Undo" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,125,0,0" Width="122" Height="26" FontSize="14" ToolTip="Restore previous state" Command="{Binding InitVmCommand}"/>
-            <TextBlock Text="Website filter :" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,80,0,0" FontFamily="Consolas" FontSize="14"/>
+            <Button Content="{ext:Localization Editor002_TestNotification}" ToolTip="{ext:Localization Editor003_Test}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,125,20,0" MinWidth="90" Padding="12,4" FontWeight="Bold" Command="{Binding TestNotifCommand}" />
+            <TextBlock Text="{ext:Localization Editor004_Introduction}" Foreground="{StaticResource ThemeFirstForegroundBrush}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="40,30,0,0" FontFamily="Consolas" FontWeight="Bold" FontSize="20"/>
+            <Button HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,73,0,0" Width="122" Height="48" Padding="4,2" FontSize="14" ToolTip="{ext:Localization Editor006_SaveTip}" Command="{Binding SaveChangesCommand}">
+                <TextBlock Text="{ext:Localization Editor005_SaveChanges}" TextWrapping="Wrap" TextAlignment="Center" Width="110"/>
+            </Button>
+            <Button Content="{ext:Localization Editor007_Undo}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,125,0,0" Width="122" Height="26" FontSize="14" ToolTip="{ext:Localization Editor008_UndoTip}" Command="{Binding InitVmCommand}"/>
+            <TextBlock Text="{ext:Localization Editor009_WebsiteFilter}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,80,0,0" FontFamily="Consolas" FontSize="14"/>
             <TextBlock Text="{Binding FilterLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,80,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
-            <TextBlock Text="Get item infos :  CTRL + ALT + C on an item in game and paste it on the notepad tab." Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,100,0,0" FontFamily="Consolas" FontSize="14"/>
-            <TextBlock Text="Replace rule :    equals (full mod string) / contains (only part of string in mod)" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,120,0,0" FontFamily="Consolas" FontSize="14"/>
-            <TextBlock Text="Note :            All records and entries are case sensitive !" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,140,0,0" FontFamily="Consolas" FontSize="14"/>
+            <TextBlock Text="{ext:Localization Editor010_ItemInstructions}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,100,0,0" FontFamily="Consolas" FontSize="14"/>
+            <TextBlock Text="{ext:Localization Editor011_RuleInstructions}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,120,0,0" FontFamily="Consolas" FontSize="14"/>
+            <TextBlock Text="{ext:Localization Editor012_CaseSensitive}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,140,0,0" FontFamily="Consolas" FontSize="14"/>
 
             <TabControl HorizontalAlignment="Left" VerticalAlignment="Top" BorderBrush="#FF333333" Margin="20,180,0,10" MinWidth="1050" BorderThickness="1 1 1 1" >
-                <TabItem Header="Mod parsing" Margin="0,1,0,-1" FontFamily="{StaticResource LithosProRegular}">
+                <TabItem Header="{ext:Localization Editor013_ModParsing}" Margin="0,1,0,-1" FontFamily="{StaticResource LithosProRegular}">
                     <TabItem.Style>
                         <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
                             <Style.Triggers>
@@ -79,19 +82,19 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock Text="In order for the software to detect mods of each item, it is sometimes necessary to manually parse them in order to match the correct string used by the trade website filter." FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
-                        <TextBlock Text="Be careful : do not modify values if you are not sure, bad records can degrade software operation. Auto-updates will overwrite all changes." FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,70,0,0"/>
-                        <TextBlock Text="If you manage to parse a new mod correctly in your language, you can create a new issue with your JSON file on Github in order to changes become permanent." FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,90,0,0"/>
+                        <TextBlock Text="{ext:Localization Editor014_ParsingInstructions}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
+                        <TextBlock Text="{ext:Localization Editor015_ParsingWarning}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,70,0,0"/>
+                        <TextBlock Text="{ext:Localization Editor016_ContributeInstructions}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,90,0,0"/>
 
-                        <TextBlock Text="Editing file :" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
+                        <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
                         <TextBlock Text="{Binding ParserLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,120,0,0" AutoGenerateColumns="False" ItemsSource="{Binding Parser}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Stats" Binding="{Binding Stat}" Width="80" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Replace rule" Binding="{Binding Replace}" Width="100" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Old value" Binding="{Binding Old}" Width="650" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="New value" Binding="{Binding New}" Width="650" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor018_Stats}" Binding="{Binding Stat}" Width="80" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor019_ReplaceRule}" Binding="{Binding Replace}" Width="100" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor020_OldValue}" Binding="{Binding Old}" Width="650" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor021_NewValue}" Binding="{Binding New}" Width="650" FontFamily="Consolas"/>
                             </DataGrid.Columns>
                             <!--
                 <DataGrid.RowDetailsTemplate>
@@ -109,7 +112,7 @@
                         </DataGrid>
                     </Grid>
                 </TabItem>
-                <TabItem Header="Dangerous map mods" Margin="5,1,-5,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
+                <TabItem Header="{ext:Localization Editor022_DangerousMods}" Margin="5,1,-5,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
                     <TabItem.Style>
                         <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
                             <Style.Triggers>
@@ -126,19 +129,19 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock Text="Editing file :" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
+                        <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
                         <TextBlock Text="{Binding ConfigLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
-                        <TextBlock Text="Only Stat field is used to catch mods." FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
+                        <TextBlock Text="{ext:Localization Editor023_StatInstructions}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
 
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,80,0,0" AutoGenerateColumns="False" ItemsSource="{Binding DangerousMods}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Stat" Binding="{Binding Id}" Width="150" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Mod text" Binding="{Binding Text}" Width="750" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor024_Stat}" Binding="{Binding Id}" Width="150" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor025_ModText}" Binding="{Binding Text}" Width="750" FontFamily="Consolas"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </TabItem>
-                <TabItem Header="Highlighted mods" Margin="10,1,-10,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
+                <TabItem Header="{ext:Localization Editor026_HighlightedMods}" Margin="10,1,-10,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
                     <TabItem.Style>
                         <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
                             <Style.Triggers>
@@ -155,19 +158,19 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock Text="Editing file :" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
+                        <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
                         <TextBlock Text="{Binding ConfigLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
-                        <TextBlock Text="Only Stat field is used to catch mods." FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
+                        <TextBlock Text="{ext:Localization Editor023_StatInstructions}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
 
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,80,0,0" AutoGenerateColumns="False" ItemsSource="{Binding RareMods}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Stat" Binding="{Binding Id}" Width="150" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Mod text" Binding="{Binding Text}" Width="750" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor024_Stat}" Binding="{Binding Id}" Width="150" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor025_ModText}" Binding="{Binding Text}" Width="750" FontFamily="Consolas"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </TabItem>
-                <TabItem Header="Resources" Margin="15,1,-15,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Collapsed">
+                <TabItem Header="{ext:Localization Editor027_Resources}" Margin="15,1,-15,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Collapsed">
                     <TabItem.Style>
                         <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
                             <Style.Triggers>
@@ -184,16 +187,16 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock Text="Coming soon" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
+                        <TextBlock Text="{ext:Localization Editor028_ComingSoon}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,40,0,0" AutoGenerateColumns="False" ItemsSource="{Binding }">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Name" Binding="{Binding }" Width="150" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="String value" Binding="{Binding }" Width="750" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor029_Name}" Binding="{Binding }" Width="150" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor030_StringValue}" Binding="{Binding }" Width="750" FontFamily="Consolas"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </TabItem>
-                <TabItem Header="Notepad" Margin="70,1,-70,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
+                <TabItem Header="{ext:Localization Editor031_Notepad}" Margin="70,1,-70,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
                     <TabItem.Style>
                         <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
                             <Style.Triggers>
@@ -213,7 +216,7 @@
                         <TextBox Text="" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,5,5,5" FontFamily="Consolas" FontSize="14" Width="900" Height="1200" TextAlignment="Left" VerticalContentAlignment="Top" AcceptsReturn="True" ScrollViewer.CanContentScroll="True"/>
                     </Grid>
                 </TabItem>
-                <TabItem Header="Filter research" Margin="75,1,-75,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
+                <TabItem Header="{ext:Localization Editor032_FilterSearch}" Margin="75,1,-75,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
                     <TabItem.Style>
                         <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
                             <Style.Triggers>
@@ -230,24 +233,24 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock Text="Research entry : " Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,25,0,0" FontFamily="Consolas" FontSize="14"/>
+                        <TextBlock Text="{ext:Localization Editor033_SearchEntry}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,25,0,0" FontFamily="Consolas" FontSize="14"/>
                         <TextBox Text="{Binding SearchField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" VerticalAlignment="Top" Height="25" Width="600" Margin="150,22,0,0" FontFamily="Consolas">
                             <TextBox.InputBindings>
                                 <KeyBinding Key="Return" Command="{Binding SearchFilterCommand}" />
                             </TextBox.InputBindings>
                         </TextBox>
-                        <Button Content="Go" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="780,22,0,0" Width="122" Height="26" FontSize="14" ToolTip="Search for mods" Command="{Binding SearchFilterCommand}"/>
+                        <Button Content="{ext:Localization Editor034_Search}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="780,22,0,0" Width="122" Height="26" FontSize="14" ToolTip="{ext:Localization Editor035_SearchModsTip}" Command="{Binding SearchFilterCommand}"/>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,70,0,0" AutoGenerateColumns="False" ItemsSource="{Binding Filter}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Width="50" Binding="{Binding Num}" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Type" Width="80" Binding="{Binding Type}" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Mod Identifier" Width="220" Binding="{Binding Id}" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Text mod" Width="850" Binding="{Binding Text}" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor036_Type}" Width="80" Binding="{Binding Type}" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor037_ModIdentifier}" Width="220" Binding="{Binding Id}" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor025_ModText}" Width="850" Binding="{Binding Text}" FontFamily="Consolas"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </TabItem>
-                <TabItem Header="Duplicate mods" Margin="75,1,-75,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
+                <TabItem Header="{ext:Localization Editor038_DuplicateMods}" Margin="75,1,-75,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
                     <TabItem.Style>
                         <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
                             <Style.Triggers>
@@ -264,19 +267,19 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <Button Content="Show duplicate filter mods" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="50,22,0,0" Width="255" Height="26" FontSize="14" ToolTip="Search for mods" Command="{Binding ShowDuplicatesCommand}"/>
+                        <Button Content="{ext:Localization Editor039_ShowDuplicates}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="50,22,0,0" MinWidth="255" Padding="12,4" FontSize="14" ToolTip="{ext:Localization Editor035_SearchModsTip}" Command="{Binding ShowDuplicatesCommand}"/>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,70,0,0" AutoGenerateColumns="False" ItemsSource="{Binding Duplicate}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Width="50" Binding="{Binding Num}" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Type" Width="80" Binding="{Binding Type}" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Mod Identifier" Width="220" Binding="{Binding Id}" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Const" Width="200" Binding="{Binding Constant}" FontFamily="Consolas"/>
-                                <DataGridTextColumn Header="Text mod" Width="850" Binding="{Binding Text}" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor036_Type}" Width="80" Binding="{Binding Type}" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor037_ModIdentifier}" Width="220" Binding="{Binding Id}" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor040_Constant}" Width="200" Binding="{Binding Constant}" FontFamily="Consolas"/>
+                                <DataGridTextColumn Header="{ext:Localization Editor025_ModText}" Width="850" Binding="{Binding Text}" FontFamily="Consolas"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </Grid>
                 </TabItem>
-                <TabItem Header="Authentication" Margin="75,1,-75,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
+                <TabItem Header="{ext:Localization Editor041_Authentication}" Margin="75,1,-75,-1" FontFamily="{StaticResource LithosProRegular}" Visibility="Visible">
                     <TabItem.Style>
                         <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
                             <Style.Triggers>
@@ -293,24 +296,24 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Text="ADVANCED USERS ONLY" Foreground="Red" FontWeight="Bold" FontSize="20" Margin="0,20,0,0"/>
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="SESSION COOKIES ARE SENSITIVE DATA" Margin="20,60,0,0" Foreground="Yellow"/>
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="Remember that it is not essential to be authenticated when using Xiletrade." Margin="20,80,0,0" />
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="If you wish to have access to associated features, you need to set it up and manage yourself !" Margin="20,100,0,0" />
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="You can enter your POSSESID to create a token or remove all registered tokens from your computer. This is not a 0Auth authorization" Margin="20,160,0,0" />
+                        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Top" Text="{ext:Localization Editor042_AdvancedOnly}" Foreground="Red" FontWeight="Bold" FontSize="20" Margin="0,20,0,0"/>
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor043_SensitiveCookies}" Margin="20,60,0,0" Foreground="Yellow"/>
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor044_AuthenticationOptional}" Margin="20,80,0,0" />
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor045_AuthenticationSetup}" Margin="20,100,0,0" />
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor046_TokenInstructions}" Margin="20,160,0,0" />
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,180,0,0">
-                            <TextBlock Text="POSSESID :" VerticalAlignment="Center" Foreground="{StaticResource BlueForegroundBrush}" FontWeight="Bold"/>
+                            <TextBlock Text="POESESSID:" VerticalAlignment="Center" Foreground="{StaticResource BlueForegroundBrush}" FontWeight="Bold"/>
                             <TextBox Margin="10,0,0,0" Width="300" Height="20" Text="{Binding PoeSessId}"/>
-                            <Button Margin="10,0,0,0" Content="Create token" FontWeight="Bold" Command="{Binding AddPoeIdCommand}"/>
-                            <Button Margin="10,0,0,0" Content="Remove token" FontWeight="Bold" Command="{Binding RemovePoeIdCommand}"/>
-                            <TextBlock Margin="10,0,0,0" Text="You need to restart Xiletrade to take effect." VerticalAlignment="Center" Foreground="Yellow"/>
+                            <Button Margin="10,0,0,0" Content="{ext:Localization Editor047_CreateToken}" FontWeight="Bold" Command="{Binding AddPoeIdCommand}"/>
+                            <Button Margin="10,0,0,0" Content="{ext:Localization Editor048_RemoveToken}" FontWeight="Bold" Command="{Binding RemovePoeIdCommand}"/>
+                            <TextBlock Margin="10,0,0,0" Text="{ext:Localization Editor049_TokenApplied}" VerticalAlignment="Center" Foreground="Yellow"/>
                         </StackPanel>
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="The cookie is stored on your device as an encrypted token and enable authentication state for all your next GGG trade requests. It is not used in any other context." Margin="20,220,0,0" />
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" Text="For your information :" Margin="20,280,0,0" />
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="POSSESID is a session cookie value from your browser when you log in to the GGG website which lets the site know who you are." Margin="20,300,0,0" />
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="It is supposed to expire and be updated when GGG authentication server asks you to log in again. So you have to update it manually here when necessary." Margin="20,320,0,0" />
-                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="Xiletrade does not intend to use an integrated browser to facilitate the process." Margin="20,340,0,0" />
-                        <Button Content="Test 0Auth request" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="900,75,0,0" Width="132" Height="26" FontSize="14" ToolTip="Test button" Visibility="Collapsed" d:Visibility="Visible"/>
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor050_CookieStorage}" Margin="20,220,0,0" />
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" FontWeight="Bold" Text="{ext:Localization Editor051_Information}" Margin="20,280,0,0" />
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor052_CookieExplanation}" Margin="20,300,0,0" />
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor053_CookieExpiry}" Margin="20,320,0,0" />
+                        <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor054_NoBrowser}" Margin="20,340,0,0" />
+                        <Button Content="{ext:Localization Editor055_TestOAuth}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="900,75,0,0" Width="132" Height="26" FontSize="14" ToolTip="{ext:Localization Editor003_Test}" Visibility="Collapsed" d:Visibility="Visible"/>
                     </Grid>
                 </TabItem>
             </TabControl>

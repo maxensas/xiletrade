@@ -50,7 +50,7 @@ public class TokenService : ITokenService
         }
         catch (Exception ex)
         {
-            _message.Show(ex.GetFormated(), "LoadToken error", MessageStatus.Error);
+            _message.Show(ex.GetFormated(), Resources.Resources.Ui015_TokenLoadError, MessageStatus.Error);
         }
     }
 
@@ -76,7 +76,7 @@ public class TokenService : ITokenService
         }
         catch (Exception ex) 
         {
-            _message.Show(ex.GetFormated(), "SaveToken error", MessageStatus.Error);
+            _message.Show(ex.GetFormated(), Resources.Resources.Ui016_TokenSaveError, MessageStatus.Error);
         }
         return false;
     }

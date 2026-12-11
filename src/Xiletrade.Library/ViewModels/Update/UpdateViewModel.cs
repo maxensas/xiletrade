@@ -65,13 +65,13 @@ public sealed partial class UpdateViewModel(IUpdateDownloader downloader,
     {
         if (_downloader.DownloadPath is null || archiveFile is null)
         {
-            _message.Show("No update asset found.", Resources.Resources.Error004_XError, MessageStatus.Error);
+            _message.Show(Resources.Resources.Ui003_NoUpdateAsset, Resources.Resources.Error004_XError, MessageStatus.Error);
             return;
         }
         var exe = Directory.GetFiles(_downloader.DownloadPath, _downloader.ListUpdaterFiles[0], SearchOption.AllDirectories).FirstOrDefault();
         if (exe is null)
         {
-            _message.Show("Update extracted, but no .exe found.", Resources.Resources.Error004_XError, MessageStatus.Warning);
+            _message.Show(Resources.Resources.Ui004_UpdateExecutableMissing, Resources.Resources.Error004_XError, MessageStatus.Warning);
             return;
         }
 

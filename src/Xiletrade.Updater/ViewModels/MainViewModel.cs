@@ -12,12 +12,12 @@ using SharpCompress.Archives.SevenZip;
 using SharpCompress.Common;
 using Avalonia.Controls.ApplicationLifetimes;
 using MsBox.Avalonia.Enums;
-using MsBox.Avalonia;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using System.Threading.Tasks;
 using System.Linq;
 using Xiletrade.Updater.Util;
+using Xiletrade.Updater.Localization;
 
 namespace Xiletrade.Updater.ViewModels;
 
@@ -34,7 +34,6 @@ public partial class MainViewModel : ViewModelBase
     private static readonly List<(string Source, string Target)> _movedFiles = new();
     private static readonly List<string> _removedFolders = new();
     private static readonly StringBuilder _logBuilder = new();
-    private static readonly string _extracting = "Extracting {0}";
     // presets of the custom search in the configuration : "search_presets" > "custom_search" (user presets)
     private const string SEARCH_PRESETS = "search_presets";
     private const string CUSTOM_SEARCH = "custom_search";
@@ -45,7 +44,9 @@ public partial class MainViewModel : ViewModelBase
         : new() { "Update.exe", "av_libglesv2.dll", "libHarfBuzzSharp.dll", "libSkiaSharp.dll" };
 
     [ObservableProperty]
-    private string installText = "Extracting files...";
+    private string installText = UpdaterLocalization.Current.Get("ExtractingFiles");
+
+    public string WindowTitle => UpdaterLocalization.Current.Get("WindowTitle");
 
     [ObservableProperty]
     private string currentFile = string.Empty;
@@ -87,12 +88,10 @@ public partial class MainViewModel : ViewModelBase
 
         if (args.Length < 4)
         {
-            InstallText = "No files extracted.";
+            InstallText = UpdaterLocalization.Current.Get("NoFilesExtracted");
             ProgressB = 100;
-            var box = MessageBoxManager
-                .GetMessageBoxStandard("Application launched with missing arguments",
-                _logBuilder.ToString(), ButtonEnum.Ok, Icon.Info);
-            var result = await box.ShowAsync();
+            await UpdaterDialog.ShowAsync(UpdaterLocalization.Current.Get("MissingArgumentsTitle"),
+                UpdaterLocalization.Current.Get("MissingArgumentsMessage"), Icon.Info);
             CloseApplication();
             return;
         }
@@ -111,7 +110,7 @@ public partial class MainViewModel : ViewModelBase
                         _logBuilder.AppendLine("Waiting for application process to exit...");
 
                         ProgressB = 0;
-                        CurrentFile = "Waiting for application to exit...";
+                        CurrentFile = UpdaterLocalization.Current.Get("WaitingForExit");
                         process.WaitForExit();
                     }
                 }
@@ -135,10 +134,8 @@ public partial class MainViewModel : ViewModelBase
             var dirName = new DirectoryInfo(Directory.GetCurrentDirectory()).Name;
             if (!dirName.Equals("Xiletrade"))
             {
-                var box = MessageBoxManager
-                .GetMessageBoxStandard("Bad installation folder name",
-                "The installation folder must be named 'Xiletrade' in order to update the application properly", ButtonEnum.Ok, Icon.Info);
-                var result = await box.ShowAsync();
+                await UpdaterDialog.ShowAsync(UpdaterLocalization.Current.Get("BadFolderTitle"),
+                    UpdaterLocalization.Current.Get("BadFolderMessage"), Icon.Info);
                 return;
             }
 
@@ -158,7 +155,7 @@ public partial class MainViewModel : ViewModelBase
                 try
                 {
                     LoadConfig();
-                    CurrentFile = "Moving the current version aside...";
+                    CurrentFile = UpdaterLocalization.Current.Get("MovingCurrentVersion");
                     if (!BackupInstallFolder(folder, backup))
                     {
                         await HandleMissingRightsAsync(executablePath, args);
@@ -182,7 +179,7 @@ public partial class MainViewModel : ViewModelBase
                                 return;
                             }
                             var readerStr = reader.Entry.ToString();
-                            CurrentFile = string.Format(_extracting, readerStr);
+                            CurrentFile = UpdaterLocalization.Current.Format("ExtractingFile", readerStr);
                             //_listFilesToSkip.Contains(file.Name)
                             // if (readerStr is not null && Path.GetFileName(readerStr).Equals(Path.GetFileName(args[0])))
                             if (readerStr is not null && _listFilesToSkip.Contains(Path.GetFileName(readerStr)))
@@ -212,8 +209,7 @@ public partial class MainViewModel : ViewModelBase
                     _logBuilder.AppendLine();
                     _logBuilder.AppendLine(exception.ToString());
 
-                    var box = MessageBoxManager.GetMessageBoxStandard(exception.GetType().ToString(), exception.Message, ButtonEnum.Ok, Icon.Error);
-                    var result = await box.ShowAsync();
+                    await UpdaterDialog.ShowAsync(UpdaterLocalization.Current.Get("UpdateFailed"), exception.Message, Icon.Error);
                 }
                 finally
                 {
@@ -240,7 +236,7 @@ public partial class MainViewModel : ViewModelBase
         {
             if (!token.IsCancellationRequested)
             {
-                InstallText = @"Finished";
+                InstallText = UpdaterLocalization.Current.Get("Finished");
                 ProgressB = 100;
                 try
                 {
@@ -288,8 +284,7 @@ public partial class MainViewModel : ViewModelBase
                     _logBuilder.AppendLine();
                     _logBuilder.AppendLine(exception.ToString());
 
-                    var box = MessageBoxManager.GetMessageBoxStandard(exception.GetType().ToString(), exception.Message, ButtonEnum.Ok, Icon.Error);
-                    var result = await box.ShowAsync();
+                    await UpdaterDialog.ShowAsync(UpdaterLocalization.Current.Get("UpdateFailed"), exception.Message, Icon.Error);
                 }
             }
         }
@@ -298,8 +293,7 @@ public partial class MainViewModel : ViewModelBase
             _logBuilder.AppendLine();
             _logBuilder.AppendLine(exception.ToString());
 
-            var box = MessageBoxManager.GetMessageBoxStandard(exception.GetType().ToString(), exception.Message, ButtonEnum.Ok, Icon.Error);
-            var result = await box.ShowAsync();
+            await UpdaterDialog.ShowAsync(UpdaterLocalization.Current.Get("UpdateFailed"), exception.Message, Icon.Error);
         }
         finally
         {
@@ -532,10 +526,8 @@ public partial class MainViewModel : ViewModelBase
             return;
         }
         _logBuilder.AppendLine("Update cancelled, nothing modified.");
-        var box = MessageBoxManager.GetMessageBoxStandard("Update cancelled",
-            "Administrator rights are required to update the installation folder. Nothing has been modified.",
-            ButtonEnum.Ok, Icon.Error);
-        await box.ShowAsync();
+        await UpdaterDialog.ShowAsync(UpdaterLocalization.Current.Get("UpdateCancelled"),
+            UpdaterLocalization.Current.Get("AdministratorRightsRequired"), Icon.Error);
         try
         {
             ProcessStartInfo startInfo = new(executablePath);

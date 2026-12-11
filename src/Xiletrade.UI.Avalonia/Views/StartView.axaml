@@ -1,12 +1,13 @@
 ﻿<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.StartView"
         xmlns="https://github.com/avaloniaui"
+        xmlns:res="clr-namespace:Xiletrade.Library.Resources;assembly=Xiletrade.Library"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:view="clr-namespace:Xiletrade.UI.Avalonia.Views" 
         xmlns:u="clr-namespace:Xiletrade.UI.Avalonia.Util"
         xmlns:t="clr-namespace:Xiletrade.Library.ViewModels.Start;assembly=Xiletrade.Library"
         x:DataType="t:StartViewModel"
         Topmost="True" SizeToContent="WidthAndHeight" WindowStartupLocation="CenterScreen" 
-        CanResize="False" WindowDecorations="None" Title="StartWindow">
+        CanResize="False" WindowDecorations="None" Title="{x:Static res:Resources.Start001_lblWelcome}">
     <Border Height="304" Width="500" Background="{StaticResource Gradient}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="1">
       <Border.RenderTransform>
           <ScaleTransform ScaleX="{Binding ViewScale}" ScaleY="{Binding ViewScale}"/>

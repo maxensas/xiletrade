@@ -14,8 +14,8 @@ namespace Xiletrade.Library.Services;
 /// </remarks>
 internal sealed class ProtocolUrlHandler
 {
-    private const string Caption = "Protocol Handler";
-    private const string SessionCaption = "Token validation";
+    private static string Caption => Resources.Resources.Ui008_ProtocolCaption;
+    private static string SessionCaption => Resources.Resources.Editor058_TokenValidation;
 
     private readonly IMessageAdapterService _message;
     private readonly ITokenService _token;
@@ -35,7 +35,7 @@ internal sealed class ProtocolUrlHandler
     {
         if (!Uri.TryCreate(url, UriKind.Absolute, out var uri))
         {
-            _message.Show($"Unknown protocol URL: {url}", Caption, MessageStatus.Error);
+            _message.Show(string.Format(Resources.Resources.Ui009_UnknownProtocolUrl, url), Caption, MessageStatus.Error);
             return;
         }
         if (uri.Host is "oauth")
@@ -48,7 +48,7 @@ internal sealed class ProtocolUrlHandler
             InitSession(GetQueryValue(uri.Query, "id"));
             return;
         }
-        _message.Show($"Unknown protocol URL: {url}", Caption, MessageStatus.Error);
+        _message.Show(string.Format(Resources.Resources.Ui009_UnknownProtocolUrl, url), Caption, MessageStatus.Error);
     }
 
     /// <summary>
@@ -58,7 +58,7 @@ internal sealed class ProtocolUrlHandler
     {
         if (!RegexUtil.MD5().IsMatch(id))
         {
-            _message.Show("The browser extension sent an invalid session cookie.", SessionCaption, MessageStatus.Error);
+            _message.Show(Resources.Resources.Ui010_InvalidSessionCookie, SessionCaption, MessageStatus.Error);
             return;
         }
 
@@ -67,11 +67,11 @@ internal sealed class ProtocolUrlHandler
         {
             if (id.Equals(current, StringComparison.OrdinalIgnoreCase))
             {
-                _message.Show("Session cookie already up to date.", SessionCaption, MessageStatus.Information);
+                _message.Show(Resources.Resources.Ui011_SessionCookieCurrent, SessionCaption, MessageStatus.Information);
                 return;
             }
             // any web page can open a protocol URL : the replacement of a session is confirmed by the user
-            if (!_message.ShowResult("Replace the saved session cookie by the one sent from your browser ?",
+            if (!_message.ShowResult(Resources.Resources.Ui012_ReplaceSessionCookie,
                 SessionCaption, MessageStatus.Warning, yesNo: true))
             {
                 return;
@@ -80,12 +80,12 @@ internal sealed class ProtocolUrlHandler
 
         if (!_token.TryInitToken(id, useCustom: true))
         {
-            _message.Show("The session cookie sent from your browser could not be saved.", SessionCaption, MessageStatus.Error);
+            _message.Show(Resources.Resources.Ui013_SessionCookieNotSaved, SessionCaption, MessageStatus.Error);
             return;
         }
         // the trade client takes the new session at once (cookie), no restart
         _net.InitTradeClient(_dm.Config.Options.TimeoutTradeApi);
-        _message.Show("Session cookie received from your browser.", SessionCaption, MessageStatus.Information);
+        _message.Show(Resources.Resources.Ui014_SessionCookieReceived, SessionCaption, MessageStatus.Information);
     }
 
     /// <summary>

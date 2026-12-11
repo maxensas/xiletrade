@@ -589,7 +589,7 @@
                                         <KeyBinding Key="Return" Command="{Binding AddPresetCommand}" CommandParameter="none"/>
                                     </TextBox.InputBindings>
                                 </TextBox>
-                                <Button Margin="4,0,0,0" Content="OK" Cursor="Hand" Focusable="False" Template="{StaticResource SearchActionButton}" Command="{Binding AddPresetCommand}"/>
+                                <Button Margin="4,0,0,0" Content="{ext:Localization Config002_btnSave}" Cursor="Hand" Focusable="False" Template="{StaticResource SearchActionButton}" Command="{Binding AddPresetCommand}"/>
                             </StackPanel>
                         </Border>
                     </Popup>

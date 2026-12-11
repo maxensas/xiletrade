@@ -112,7 +112,7 @@
                             <oxy:PlotView Margin="0,20,0,0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Height="190" Width="450" Background="Transparent" d:BorderBrush="Blue" d:BorderThickness="2"
                                           Model="{Binding Converter={StaticResource ninjaPairToOxyPlotConverter}}"/>
                             <StackPanel Margin="35,28,0,0" Height="30" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Panel.ZIndex="-1">
-                                <Viewbox Margin="0,-6,8,0" Width="30" Height="30" ToolTip="Volume / Hour">
+                                <Viewbox Margin="0,-6,8,0" Width="30" Height="30" ToolTip="{ext:Localization Ui006_VolumePerHour}">
                                     <Path Data="{StaticResource CoinsStackGeometry}" Stroke="Goldenrod" StrokeThickness="3" StrokeLineJoin="Round"/>
                                 </Viewbox>
                                 <TextBlock FontSize="16" Margin="0,6,5,0" Text="{Binding VolumePrimaryValue, Converter={StaticResource doubleFormatStringConverter}}" d:Text="115"/>

@@ -72,18 +72,18 @@ public sealed partial class AdditionalKeysViewModel : ViewModelBase
         chatCommandFirst = new(key, message, vm, string.Empty, string.Empty, initList: true);
         chatCommandSecond = new(key, message, vm, string.Empty, string.Empty, initList: true);
         chatCommandThird = new(key, message, vm, string.Empty, string.Empty, initList: true);
-        inviteLast = new(key, message, vm, "Invite", Resources.Resources.Config129_lbWhisperInviteTip);
-        tradeLast = new(key, message, vm, "Trade", Resources.Resources.Config130_lbWhisperTradeTip);
-        whoisLast = new(key, message, vm, "Whois", Resources.Resources.Config131_lbWhisperWhoisTip);
-        replyLast = new(key, message, vm, "Reply : ", Resources.Resources.Config132_lbWhisperReplyTip);
+        inviteLast = new(key, message, vm, Resources.Resources.Config213_Invite, Resources.Resources.Config129_lbWhisperInviteTip);
+        tradeLast = new(key, message, vm, Resources.Resources.Config214_Trade, Resources.Resources.Config130_lbWhisperTradeTip);
+        whoisLast = new(key, message, vm, Resources.Resources.Config216_Whois, Resources.Resources.Config131_lbWhisperWhoisTip);
+        replyLast = new(key, message, vm, Resources.Resources.Config215_Reply, Resources.Resources.Config132_lbWhisperReplyTip);
         tradeChan = new(key, message, vm, Resources.Resources.Config112_lbJoinTrade, Resources.Resources.Config124_lbJoinTradeTip);
         globalChan = new(key, message, vm, Resources.Resources.Config113_lbJoinGlobal, Resources.Resources.Config125_lbJoinGlobalTip);
         setAfk = new(key, message, vm, Resources.Resources.Config114_lbAfk, Resources.Resources.Config126_lbAfkTip);
         setAutoReply = new(key, message, vm, Resources.Resources.Config115_lbAutoReply, Resources.Resources.Config127_lbAutoReplyTip);
         setDnd = new(key, message, vm, Resources.Resources.Config116_lbDnd, Resources.Resources.Config128_lbDndTip);
-        partyInvite = new(key, message, vm, "Invite", Resources.Resources.Config133_lbGroupInviteTip);
-        partyKick = new(key, message, vm, "Kick", Resources.Resources.Config134_lbGroupKickTip);
-        partyLeave = new(key, message, vm, "Leave", Resources.Resources.Config135_lbGroupLeaveTip);
+        partyInvite = new(key, message, vm, Resources.Resources.Config213_Invite, Resources.Resources.Config133_lbGroupInviteTip);
+        partyKick = new(key, message, vm, Resources.Resources.Config217_Kick, Resources.Resources.Config134_lbGroupKickTip);
+        partyLeave = new(key, message, vm, Resources.Resources.Config218_Leave, Resources.Resources.Config135_lbGroupLeaveTip);
 
         for (int i = 0; i < vm.Config.ChatCommands.Length; i++)
         {

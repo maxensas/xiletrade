@@ -23,7 +23,7 @@
             <Rectangle HorizontalAlignment="Left" Height="28" Stroke="White" StrokeThickness="2" VerticalAlignment="Center" Width="2" Margin="35,0,0,0"/>
         </Grid>
         <StackPanel Margin="7,2,0,0" Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left">
-            <Button Height="22" Width="22" Margin="0,-2,0,0" Command="{Binding OpenXiletradeChangelogCommand}" ToolTip="Show Xiletrade changelog" Cursor="Hand">
+            <Button Height="22" Width="22" Margin="0,-2,0,0" Command="{Binding OpenXiletradeChangelogCommand}" ToolTip="{ext:Localization Ui005_ChangelogTip}" Cursor="Hand">
                 <Image HorizontalAlignment="Left" VerticalAlignment="Top" Source="{StaticResource ImgLogo}"/>
             </Button>
             <ComboBox HorizontalAlignment="Left" Margin="5,2,0,0" VerticalAlignment="Top" Height="20" Width="122" RenderTransformOrigin="0.594,-0.439" Tag="combobox" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" FontSize="10"

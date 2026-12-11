@@ -10,9 +10,22 @@
              mc:Ignorable="d" Height="26" Width="283"
              d:DataContext="{d:DesignInstance Type=t:HotkeyViewModel}">
     <Grid HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="">
-        <TextBlock Margin="138,2,0,0" d:Text="Feature text" Text="{Binding Text}" IsEnabled="{Binding IsEnable}" ToolTip="{Binding TextToolTip}" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+        <TextBlock d:Text="Feature text" Text="{Binding Text}" IsEnabled="{Binding IsEnable}" ToolTip="{Binding TextToolTip}" HorizontalAlignment="Left" VerticalAlignment="Center">
+            <TextBlock.Style>
+                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
+                    <Setter Property="Margin" Value="138,2,0,0"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" Value="Compact">
+                            <Setter Property="Margin" Value="112,2,0,0"/>
+                            <Setter Property="MaxWidth" Value="98"/>
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBlock.Style>
+        </TextBlock>
         <ToggleButton Margin="1,4,0,0" IsChecked="{Binding IsEnable}" Style="{StaticResource ToggleSwitchContentSmall}" Visibility="{Binding UseCheckBox, Converter={StaticResource bool2VisibilityConverter}}" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand"/>
-        <TextBox Margin="28,2,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Height="22" Text="{Binding Hotkey, Mode=TwoWay}" IsEnabled="{Binding IsEnable}" Width="106" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Center" IsReadOnly="True">
+        <TextBox Margin="28,2,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Height="22" Text="{Binding Hotkey, Mode=TwoWay}" ToolTip="{Binding Hotkey}" IsEnabled="{Binding IsEnable}" Tag="textbox" FontFamily="Arial" HorizontalContentAlignment="Center" IsReadOnly="True">
             <i:Interaction.Triggers>
                 <i:EventTrigger EventName="PreviewKeyDown">
                     <c:AdvancedInvokeCommandAction Command="{Binding CheckHotkeyCommand}" CommandParameter="{Binding}"
@@ -21,7 +34,11 @@
             </i:Interaction.Triggers>
             <TextBox.Style>
                 <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource tbConfig}">
+                    <Setter Property="Width" Value="106"/>
                     <Style.Triggers>
+                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" Value="Compact">
+                            <Setter Property="Width" Value="80"/>
+                        </DataTrigger>
                         <DataTrigger Binding="{Binding IsInConflict}" Value="True">
                             <Setter Property="Foreground" Value="Red"/>
                         </DataTrigger>

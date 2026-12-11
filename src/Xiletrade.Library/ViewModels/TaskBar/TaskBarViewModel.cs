@@ -53,7 +53,8 @@ public sealed partial class TaskBarViewModel : ViewModelBase
     [RelayCommand]
     private void OpenAbout(object commandParameter)
     {
-        StringBuilder sb = new("Version: ");
+        StringBuilder sb = new(Resources.Resources.Config204_installedVersion);
+        sb.Append(": ");
         sb.Append(Common.GetFileVersion()).AppendLine().AppendLine()
             .Append(Resources.Resources.Main120_About1).AppendLine().AppendLine()
             .Append(Resources.Resources.Main121_About2).AppendLine().AppendLine()

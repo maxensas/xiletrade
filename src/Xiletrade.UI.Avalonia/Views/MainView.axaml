@@ -1,5 +1,6 @@
-<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.MainView"
+﻿<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.MainView"
         xmlns="https://github.com/avaloniaui"
+        xmlns:res="clr-namespace:Xiletrade.Library.Resources;assembly=Xiletrade.Library"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:view="clr-namespace:Xiletrade.UI.Avalonia.Views"
         xmlns:u="clr-namespace:Xiletrade.UI.Avalonia.Util"
@@ -21,12 +22,12 @@
         <!--<uc:TaskbarIcon/>-->
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
             <TextBlock u:Localization.Key="Start001_lblWelcome" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,15,0,0" FontSize="16" FontWeight="Bold"/>    
-            <TextBlock Text="TO DO" HorizontalAlignment="Center" Foreground="{StaticResource ModBrush}"/>
+            <TextBlock u:Localization.Key="Editor028_ComingSoon" HorizontalAlignment="Center" Foreground="{StaticResource ModBrush}"/>
             <Image Source="{StaticResource ImgStarGolden}" Width="40" Height="40"/>
             <Separator />
-            <Button Content="Test notif" Click="OnTestNotif" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="159" Height="35" FontSize="16" />
+            <Button u:Localization.Key="Editor002_TestNotification" Click="OnTestNotif" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="159" Height="35" FontSize="16" />
             <Separator />
-            <Button Content="Test message" IsEnabled="False" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="159" Height="35" FontSize="16" />
+            <Button u:Localization.Key="Ui007_TestMessage" IsEnabled="False" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="159" Height="35" FontSize="16" />
             <Separator />
         </StackPanel>
     </Grid>

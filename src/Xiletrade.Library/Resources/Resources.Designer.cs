@@ -8619,5 +8619,926 @@ namespace Xiletrade.Library.Resources {
                 return ResourceManager.GetString("Error038_TravelSession", resourceCulture);
             }
         }
+        /// <summary>
+        ///   Localized string similar to => Manager.
+        /// </summary>
+        public static string Config207_Manager {
+            get {
+                return ResourceManager.GetString("Config207_Manager", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Open resources manager window.
+        /// </summary>
+        public static string Config208_ManagerTip {
+            get {
+                return ResourceManager.GetString("Config208_ManagerTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Update all filters.
+        /// </summary>
+        public static string Config209_UpdateAllTip {
+            get {
+                return ResourceManager.GetString("Config209_UpdateAllTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Developer mode: price check without launching Path of Exile..
+        /// </summary>
+        public static string Config210_DeveloperModeTip {
+            get {
+                return ResourceManager.GetString("Config210_DeveloperModeTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Optional: select the trading gateway after selecting the language..
+        /// </summary>
+        public static string Config211_GatewayTip {
+            get {
+                return ResourceManager.GetString("Config211_GatewayTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Selection behaviors.
+        /// </summary>
+        public static string Config212_SelectionBehaviors {
+            get {
+                return ResourceManager.GetString("Config212_SelectionBehaviors", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Invite.
+        /// </summary>
+        public static string Config213_Invite {
+            get {
+                return ResourceManager.GetString("Config213_Invite", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Trade.
+        /// </summary>
+        public static string Config214_Trade {
+            get {
+                return ResourceManager.GetString("Config214_Trade", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Reply: .
+        /// </summary>
+        public static string Config215_Reply {
+            get {
+                return ResourceManager.GetString("Config215_Reply", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Whois.
+        /// </summary>
+        public static string Config216_Whois {
+            get {
+                return ResourceManager.GetString("Config216_Whois", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Kick.
+        /// </summary>
+        public static string Config217_Kick {
+            get {
+                return ResourceManager.GetString("Config217_Kick", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Leave.
+        /// </summary>
+        public static string Config218_Leave {
+            get {
+                return ResourceManager.GetString("Config218_Leave", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Xiletrade Resources Manager.
+        /// </summary>
+        public static string Editor001_Title {
+            get {
+                return ResourceManager.GetString("Editor001_Title", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Test notification.
+        /// </summary>
+        public static string Editor002_TestNotification {
+            get {
+                return ResourceManager.GetString("Editor002_TestNotification", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Test.
+        /// </summary>
+        public static string Editor003_Test {
+            get {
+                return ResourceManager.GetString("Editor003_Test", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => This area provides read and write access to resource files used by Xiletrade..
+        /// </summary>
+        public static string Editor004_Introduction {
+            get {
+                return ResourceManager.GetString("Editor004_Introduction", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Save changes.
+        /// </summary>
+        public static string Editor005_SaveChanges {
+            get {
+                return ResourceManager.GetString("Editor005_SaveChanges", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Save file changes: Parse.json.
+        /// </summary>
+        public static string Editor006_SaveTip {
+            get {
+                return ResourceManager.GetString("Editor006_SaveTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Undo.
+        /// </summary>
+        public static string Editor007_Undo {
+            get {
+                return ResourceManager.GetString("Editor007_Undo", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Restore previous state.
+        /// </summary>
+        public static string Editor008_UndoTip {
+            get {
+                return ResourceManager.GetString("Editor008_UndoTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Website filter:.
+        /// </summary>
+        public static string Editor009_WebsiteFilter {
+            get {
+                return ResourceManager.GetString("Editor009_WebsiteFilter", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Item information: press CTRL + ALT + C over an item in game, then paste it into the Notepad tab..
+        /// </summary>
+        public static string Editor010_ItemInstructions {
+            get {
+                return ResourceManager.GetString("Editor010_ItemInstructions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Replacement rule: equals (entire modifier text) / contains (part of the modifier text)..
+        /// </summary>
+        public static string Editor011_RuleInstructions {
+            get {
+                return ResourceManager.GetString("Editor011_RuleInstructions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Note: all records and entries are case sensitive!.
+        /// </summary>
+        public static string Editor012_CaseSensitive {
+            get {
+                return ResourceManager.GetString("Editor012_CaseSensitive", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Modifier parsing.
+        /// </summary>
+        public static string Editor013_ModParsing {
+            get {
+                return ResourceManager.GetString("Editor013_ModParsing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Some item modifiers need manual parsing rules to match the text used by the trade website filters..
+        /// </summary>
+        public static string Editor014_ParsingInstructions {
+            get {
+                return ResourceManager.GetString("Editor014_ParsingInstructions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Change values only if you are sure: incorrect entries can affect operation. Automatic updates overwrite all changes..
+        /// </summary>
+        public static string Editor015_ParsingWarning {
+            get {
+                return ResourceManager.GetString("Editor015_ParsingWarning", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => To contribute a correct parsing rule for your language, open an issue on GitHub and attach your JSON file..
+        /// </summary>
+        public static string Editor016_ContributeInstructions {
+            get {
+                return ResourceManager.GetString("Editor016_ContributeInstructions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Editing file:.
+        /// </summary>
+        public static string Editor017_EditingFile {
+            get {
+                return ResourceManager.GetString("Editor017_EditingFile", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Stats.
+        /// </summary>
+        public static string Editor018_Stats {
+            get {
+                return ResourceManager.GetString("Editor018_Stats", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Replacement rule.
+        /// </summary>
+        public static string Editor019_ReplaceRule {
+            get {
+                return ResourceManager.GetString("Editor019_ReplaceRule", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Old value.
+        /// </summary>
+        public static string Editor020_OldValue {
+            get {
+                return ResourceManager.GetString("Editor020_OldValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => New value.
+        /// </summary>
+        public static string Editor021_NewValue {
+            get {
+                return ResourceManager.GetString("Editor021_NewValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Dangerous map modifiers.
+        /// </summary>
+        public static string Editor022_DangerousMods {
+            get {
+                return ResourceManager.GetString("Editor022_DangerousMods", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Only the Stat field is used to identify modifiers..
+        /// </summary>
+        public static string Editor023_StatInstructions {
+            get {
+                return ResourceManager.GetString("Editor023_StatInstructions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Stat.
+        /// </summary>
+        public static string Editor024_Stat {
+            get {
+                return ResourceManager.GetString("Editor024_Stat", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Modifier text.
+        /// </summary>
+        public static string Editor025_ModText {
+            get {
+                return ResourceManager.GetString("Editor025_ModText", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Highlighted modifiers.
+        /// </summary>
+        public static string Editor026_HighlightedMods {
+            get {
+                return ResourceManager.GetString("Editor026_HighlightedMods", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Resources.
+        /// </summary>
+        public static string Editor027_Resources {
+            get {
+                return ResourceManager.GetString("Editor027_Resources", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Coming soon.
+        /// </summary>
+        public static string Editor028_ComingSoon {
+            get {
+                return ResourceManager.GetString("Editor028_ComingSoon", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Name.
+        /// </summary>
+        public static string Editor029_Name {
+            get {
+                return ResourceManager.GetString("Editor029_Name", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => String value.
+        /// </summary>
+        public static string Editor030_StringValue {
+            get {
+                return ResourceManager.GetString("Editor030_StringValue", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Notepad.
+        /// </summary>
+        public static string Editor031_Notepad {
+            get {
+                return ResourceManager.GetString("Editor031_Notepad", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Filter search.
+        /// </summary>
+        public static string Editor032_FilterSearch {
+            get {
+                return ResourceManager.GetString("Editor032_FilterSearch", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Search entry:.
+        /// </summary>
+        public static string Editor033_SearchEntry {
+            get {
+                return ResourceManager.GetString("Editor033_SearchEntry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Search.
+        /// </summary>
+        public static string Editor034_Search {
+            get {
+                return ResourceManager.GetString("Editor034_Search", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Search for modifiers.
+        /// </summary>
+        public static string Editor035_SearchModsTip {
+            get {
+                return ResourceManager.GetString("Editor035_SearchModsTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Type.
+        /// </summary>
+        public static string Editor036_Type {
+            get {
+                return ResourceManager.GetString("Editor036_Type", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Modifier identifier.
+        /// </summary>
+        public static string Editor037_ModIdentifier {
+            get {
+                return ResourceManager.GetString("Editor037_ModIdentifier", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Duplicate modifiers.
+        /// </summary>
+        public static string Editor038_DuplicateMods {
+            get {
+                return ResourceManager.GetString("Editor038_DuplicateMods", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Show duplicate filter modifiers.
+        /// </summary>
+        public static string Editor039_ShowDuplicates {
+            get {
+                return ResourceManager.GetString("Editor039_ShowDuplicates", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Constant.
+        /// </summary>
+        public static string Editor040_Constant {
+            get {
+                return ResourceManager.GetString("Editor040_Constant", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Authentication.
+        /// </summary>
+        public static string Editor041_Authentication {
+            get {
+                return ResourceManager.GetString("Editor041_Authentication", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => ADVANCED USERS ONLY.
+        /// </summary>
+        public static string Editor042_AdvancedOnly {
+            get {
+                return ResourceManager.GetString("Editor042_AdvancedOnly", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => SESSION COOKIES ARE SENSITIVE DATA.
+        /// </summary>
+        public static string Editor043_SensitiveCookies {
+            get {
+                return ResourceManager.GetString("Editor043_SensitiveCookies", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Authentication is not required to use Xiletrade..
+        /// </summary>
+        public static string Editor044_AuthenticationOptional {
+            get {
+                return ResourceManager.GetString("Editor044_AuthenticationOptional", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => To use features that require authentication, you need to set it up and manage it yourself..
+        /// </summary>
+        public static string Editor045_AuthenticationSetup {
+            get {
+                return ResourceManager.GetString("Editor045_AuthenticationSetup", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Enter your POESESSID to create a token, or remove all saved tokens from this computer. This is not OAuth authorization..
+        /// </summary>
+        public static string Editor046_TokenInstructions {
+            get {
+                return ResourceManager.GetString("Editor046_TokenInstructions", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Create token.
+        /// </summary>
+        public static string Editor047_CreateToken {
+            get {
+                return ResourceManager.GetString("Editor047_CreateToken", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Remove token.
+        /// </summary>
+        public static string Editor048_RemoveToken {
+            get {
+                return ResourceManager.GetString("Editor048_RemoveToken", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Session changes take effect immediately..
+        /// </summary>
+        public static string Editor049_TokenApplied {
+            get {
+                return ResourceManager.GetString("Editor049_TokenApplied", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => The cookie is stored on your device as an encrypted token and authenticates future GGG trade requests. It is not used for anything else..
+        /// </summary>
+        public static string Editor050_CookieStorage {
+            get {
+                return ResourceManager.GetString("Editor050_CookieStorage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => For your information:.
+        /// </summary>
+        public static string Editor051_Information {
+            get {
+                return ResourceManager.GetString("Editor051_Information", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => POESESSID is a browser session cookie set when you log in to the GGG website. It identifies your session to the site..
+        /// </summary>
+        public static string Editor052_CookieExplanation {
+            get {
+                return ResourceManager.GetString("Editor052_CookieExplanation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => The cookie expires and changes when GGG asks you to sign in again. Update it here manually when needed..
+        /// </summary>
+        public static string Editor053_CookieExpiry {
+            get {
+                return ResourceManager.GetString("Editor053_CookieExpiry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Xiletrade does not provide an integrated browser for this process..
+        /// </summary>
+        public static string Editor054_NoBrowser {
+            get {
+                return ResourceManager.GetString("Editor054_NoBrowser", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Test OAuth request.
+        /// </summary>
+        public static string Editor055_TestOAuth {
+            get {
+                return ResourceManager.GetString("Editor055_TestOAuth", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => You entered a valid token..
+        /// </summary>
+        public static string Editor056_TokenValid {
+            get {
+                return ResourceManager.GetString("Editor056_TokenValid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => You entered an invalid token..
+        /// </summary>
+        public static string Editor057_TokenInvalid {
+            get {
+                return ResourceManager.GetString("Editor057_TokenInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Token validation.
+        /// </summary>
+        public static string Editor058_TokenValidation {
+            get {
+                return ResourceManager.GetString("Editor058_TokenValidation", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => OAuth token removed..
+        /// </summary>
+        public static string Editor059_OAuthRemoved {
+            get {
+                return ResourceManager.GetString("Editor059_OAuthRemoved", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Session cookie removed..
+        /// </summary>
+        public static string Editor060_CookieRemoved {
+            get {
+                return ResourceManager.GetString("Editor060_CookieRemoved", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => All tokens have been removed from your device.
+        ///   {0}{1}.
+        /// </summary>
+        public static string Editor061_AllTokensRemoved {
+            get {
+                return ResourceManager.GetString("Editor061_AllTokensRemoved", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Token removal.
+        /// </summary>
+        public static string Editor062_TokenRemoval {
+            get {
+                return ResourceManager.GetString("Editor062_TokenRemoval", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Unable to retrieve data from the official trade website..
+        /// </summary>
+        public static string Ui001_TradeDataUnavailable {
+            get {
+                return ResourceManager.GetString("Ui001_TradeDataUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => {0} website.
+        /// </summary>
+        public static string Ui002_Website {
+            get {
+                return ResourceManager.GetString("Ui002_Website", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => No update asset found..
+        /// </summary>
+        public static string Ui003_NoUpdateAsset {
+            get {
+                return ResourceManager.GetString("Ui003_NoUpdateAsset", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => The update was extracted, but no .exe file was found..
+        /// </summary>
+        public static string Ui004_UpdateExecutableMissing {
+            get {
+                return ResourceManager.GetString("Ui004_UpdateExecutableMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Show Xiletrade changelog.
+        /// </summary>
+        public static string Ui005_ChangelogTip {
+            get {
+                return ResourceManager.GetString("Ui005_ChangelogTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Volume / Hour.
+        /// </summary>
+        public static string Ui006_VolumePerHour {
+            get {
+                return ResourceManager.GetString("Ui006_VolumePerHour", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Test message.
+        /// </summary>
+        public static string Ui007_TestMessage {
+            get {
+                return ResourceManager.GetString("Ui007_TestMessage", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Add.
+        /// </summary>
+        public static string Regex001_Add {
+            get {
+                return ResourceManager.GetString("Regex001_Add", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Add a new regular expression to the manager.
+        /// </summary>
+        public static string Regex002_AddTip {
+            get {
+                return ResourceManager.GetString("Regex002_AddTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Open Path of Regex to create your own regular expression..
+        /// </summary>
+        public static string Regex003_WebsiteTip {
+            get {
+                return ResourceManager.GetString("Regex003_WebsiteTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Close the regular expression manager.
+        /// </summary>
+        public static string Regex004_CloseTip {
+            get {
+                return ResourceManager.GetString("Regex004_CloseTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Regular expression.
+        /// </summary>
+        public static string Regex005_Expression {
+            get {
+                return ResourceManager.GetString("Regex005_Expression", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Copy.
+        /// </summary>
+        public static string Regex006_Copy {
+            get {
+                return ResourceManager.GetString("Regex006_Copy", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Open your stash first, then click to paste the regular expression into the highlight bar..
+        /// </summary>
+        public static string Regex007_CopyTip {
+            get {
+                return ResourceManager.GetString("Regex007_CopyTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => 248 characters maximum.
+        /// </summary>
+        public static string Regex008_LengthTip {
+            get {
+                return ResourceManager.GetString("Regex008_LengthTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Remove the selected regular expression.
+        /// </summary>
+        public static string Regex009_RemoveTip {
+            get {
+                return ResourceManager.GetString("Regex009_RemoveTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Installed version.
+        /// </summary>
+        public static string Config204_installedVersion {
+            get {
+                return ResourceManager.GetString("Config204_installedVersion", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Protocol Handler.
+        /// </summary>
+        public static string Ui008_ProtocolCaption {
+            get {
+                return ResourceManager.GetString("Ui008_ProtocolCaption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Unknown protocol URL: {0}.
+        /// </summary>
+        public static string Ui009_UnknownProtocolUrl {
+            get {
+                return ResourceManager.GetString("Ui009_UnknownProtocolUrl", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => The browser extension sent an invalid session cookie..
+        /// </summary>
+        public static string Ui010_InvalidSessionCookie {
+            get {
+                return ResourceManager.GetString("Ui010_InvalidSessionCookie", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Session cookie already up to date..
+        /// </summary>
+        public static string Ui011_SessionCookieCurrent {
+            get {
+                return ResourceManager.GetString("Ui011_SessionCookieCurrent", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Replace the saved session cookie by the one sent from your browser ?.
+        /// </summary>
+        public static string Ui012_ReplaceSessionCookie {
+            get {
+                return ResourceManager.GetString("Ui012_ReplaceSessionCookie", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => The session cookie sent from your browser could not be saved..
+        /// </summary>
+        public static string Ui013_SessionCookieNotSaved {
+            get {
+                return ResourceManager.GetString("Ui013_SessionCookieNotSaved", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Session cookie received from your browser..
+        /// </summary>
+        public static string Ui014_SessionCookieReceived {
+            get {
+                return ResourceManager.GetString("Ui014_SessionCookieReceived", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => LoadToken error.
+        /// </summary>
+        public static string Ui015_TokenLoadError {
+            get {
+                return ResourceManager.GetString("Ui015_TokenLoadError", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => SaveToken error.
+        /// </summary>
+        public static string Ui016_TokenSaveError {
+            get {
+                return ResourceManager.GetString("Ui016_TokenSaveError", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => The clipboard cannot be used : the '{0}' package is not installed.
+        ///   Install it with your package manager (for instance : sudo apt install {0})..
+        /// </summary>
+        public static string Ui017_ClipboardToolMissing {
+            get {
+                return ResourceManager.GetString("Ui017_ClipboardToolMissing", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Global shortcuts are unavailable : no X11 display was found.
+        ///   Xiletrade needs an X11 session or XWayland (the DISPLAY variable must be set)..
+        /// </summary>
+        public static string Ui018_X11Unavailable {
+            get {
+                return ResourceManager.GetString("Ui018_X11Unavailable", resourceCulture);
+            }
+        }
+
     }
 }

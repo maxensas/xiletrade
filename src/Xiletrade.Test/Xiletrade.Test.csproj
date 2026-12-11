@@ -43,4 +43,9 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Compile Include="..\Xiletrade.Updater\Localization\UpdaterLocalization.cs" Link="CI\Localization\UpdaterLocalization.cs" />
+    <EmbeddedResource Include="..\Xiletrade.Updater\Localization\Strings.json" LogicalName="Xiletrade.Updater.Localization.Strings.json" />
+  </ItemGroup>
+
 </Project>

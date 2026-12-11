@@ -923,7 +923,7 @@ It grows thanks to your feedback and support.</comment>
   </data>
   <data name="Config201_extManual" xml:space="preserve">
     <value>上級者向け：開発者マネージャーでセッションを手動で追加・削除することもできます。
-一般設定タブで「開発」にチェックを入れ、Manager &gt; Authentication を開きます。</value>
+一般設定タブで「開発」にチェックを入れ、マネージャー &gt; 認証 を開きます。</value>
     <comment>Advanced users: you can also add or remove the session manually in the developer manager.
 General tab: check "Dev", then Manager &gt; Authentication.</comment>
   </data>
@@ -3527,5 +3527,314 @@ GitHubで事前入力済みのバグレポートを開きますか？
     <value>セッションCookieがないか、期限切れの可能性があります！
 
 ブラウザー拡張機能 Xiletrade Sync から再送信してください：設定 &gt; 拡張機能。</value>
+  </data>
+  <data name="Config207_Manager" xml:space="preserve">
+    <value>マネージャー</value>
+  </data>
+  <data name="Config208_ManagerTip" xml:space="preserve">
+    <value>リソースマネージャーを開く</value>
+  </data>
+  <data name="Config209_UpdateAllTip" xml:space="preserve">
+    <value>すべてのフィルターを更新</value>
+  </data>
+  <data name="Config210_DeveloperModeTip" xml:space="preserve">
+    <value>開発者モード：Path of Exileを起動せずに価格を確認できます。</value>
+  </data>
+  <data name="Config211_GatewayTip" xml:space="preserve">
+    <value>任意：言語を選んでからトレードの接続先を選択してください。</value>
+  </data>
+  <data name="Config212_SelectionBehaviors" xml:space="preserve">
+    <value>選択動作</value>
+  </data>
+  <data name="Config213_Invite" xml:space="preserve">
+    <value>招待</value>
+  </data>
+  <data name="Config214_Trade" xml:space="preserve">
+    <value>トレード</value>
+  </data>
+  <data name="Config215_Reply" xml:space="preserve">
+    <value>返信：</value>
+  </data>
+  <data name="Config216_Whois" xml:space="preserve">
+    <value>キャラクター情報</value>
+  </data>
+  <data name="Config217_Kick" xml:space="preserve">
+    <value>除名</value>
+  </data>
+  <data name="Config218_Leave" xml:space="preserve">
+    <value>脱退</value>
+  </data>
+  <data name="Editor001_Title" xml:space="preserve">
+    <value>Xiletrade リソースマネージャー</value>
+  </data>
+  <data name="Editor002_TestNotification" xml:space="preserve">
+    <value>通知をテスト</value>
+  </data>
+  <data name="Editor003_Test" xml:space="preserve">
+    <value>テスト</value>
+  </data>
+  <data name="Editor004_Introduction" xml:space="preserve">
+    <value>ここではXiletradeが使用するリソースファイルを閲覧・編集できます。</value>
+  </data>
+  <data name="Editor005_SaveChanges" xml:space="preserve">
+    <value>変更を保存</value>
+  </data>
+  <data name="Editor006_SaveTip" xml:space="preserve">
+    <value>ファイルの変更を保存：Parse.json</value>
+  </data>
+  <data name="Editor007_Undo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="Editor008_UndoTip" xml:space="preserve">
+    <value>以前の状態に戻す</value>
+  </data>
+  <data name="Editor009_WebsiteFilter" xml:space="preserve">
+    <value>サイトのフィルター：</value>
+  </data>
+  <data name="Editor010_ItemInstructions" xml:space="preserve">
+    <value>アイテム情報：ゲーム内のアイテム上でCTRL + ALT + Cを押し、「メモ帳」タブに貼り付けてください。</value>
+  </data>
+  <data name="Editor011_RuleInstructions" xml:space="preserve">
+    <value>置換ルール：equals（モッドの全文）/ contains（モッドの一部）。</value>
+  </data>
+  <data name="Editor012_CaseSensitive" xml:space="preserve">
+    <value>注意：すべての項目は大文字と小文字を区別します！</value>
+  </data>
+  <data name="Editor013_ModParsing" xml:space="preserve">
+    <value>モッド解析</value>
+  </data>
+  <data name="Editor014_ParsingInstructions" xml:space="preserve">
+    <value>一部のモッドをトレードサイトのフィルター文と一致させるには、手動の解析ルールが必要です。</value>
+  </data>
+  <data name="Editor015_ParsingWarning" xml:space="preserve">
+    <value>確信がある場合のみ変更してください。誤った項目は動作に影響します。自動更新ですべての変更が上書きされます。</value>
+  </data>
+  <data name="Editor016_ContributeInstructions" xml:space="preserve">
+    <value>使用言語の正しい解析ルールを提供するには、GitHubでIssueを作成し、JSONファイルを添付してください。</value>
+  </data>
+  <data name="Editor017_EditingFile" xml:space="preserve">
+    <value>編集中のファイル：</value>
+  </data>
+  <data name="Editor018_Stats" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Editor019_ReplaceRule" xml:space="preserve">
+    <value>置換ルール</value>
+  </data>
+  <data name="Editor020_OldValue" xml:space="preserve">
+    <value>元の値</value>
+  </data>
+  <data name="Editor021_NewValue" xml:space="preserve">
+    <value>新しい値</value>
+  </data>
+  <data name="Editor022_DangerousMods" xml:space="preserve">
+    <value>危険なマップモッド</value>
+  </data>
+  <data name="Editor023_StatInstructions" xml:space="preserve">
+    <value>モッドの識別には「ステータス」フィールドのみを使用します。</value>
+  </data>
+  <data name="Editor024_Stat" xml:space="preserve">
+    <value>ステータス</value>
+  </data>
+  <data name="Editor025_ModText" xml:space="preserve">
+    <value>モッドのテキスト</value>
+  </data>
+  <data name="Editor026_HighlightedMods" xml:space="preserve">
+    <value>強調表示するモッド</value>
+  </data>
+  <data name="Editor027_Resources" xml:space="preserve">
+    <value>リソース</value>
+  </data>
+  <data name="Editor028_ComingSoon" xml:space="preserve">
+    <value>近日公開</value>
+  </data>
+  <data name="Editor029_Name" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Editor030_StringValue" xml:space="preserve">
+    <value>文字列の値</value>
+  </data>
+  <data name="Editor031_Notepad" xml:space="preserve">
+    <value>メモ帳</value>
+  </data>
+  <data name="Editor032_FilterSearch" xml:space="preserve">
+    <value>フィルター検索</value>
+  </data>
+  <data name="Editor033_SearchEntry" xml:space="preserve">
+    <value>検索語：</value>
+  </data>
+  <data name="Editor034_Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="Editor035_SearchModsTip" xml:space="preserve">
+    <value>モッドを検索</value>
+  </data>
+  <data name="Editor036_Type" xml:space="preserve">
+    <value>種類</value>
+  </data>
+  <data name="Editor037_ModIdentifier" xml:space="preserve">
+    <value>モッド識別子</value>
+  </data>
+  <data name="Editor038_DuplicateMods" xml:space="preserve">
+    <value>重複モッド</value>
+  </data>
+  <data name="Editor039_ShowDuplicates" xml:space="preserve">
+    <value>重複するフィルターモッドを表示</value>
+  </data>
+  <data name="Editor040_Constant" xml:space="preserve">
+    <value>定数</value>
+  </data>
+  <data name="Editor041_Authentication" xml:space="preserve">
+    <value>認証</value>
+  </data>
+  <data name="Editor042_AdvancedOnly" xml:space="preserve">
+    <value>上級ユーザー向け</value>
+  </data>
+  <data name="Editor043_SensitiveCookies" xml:space="preserve">
+    <value>セッションCookieは機密情報です</value>
+  </data>
+  <data name="Editor044_AuthenticationOptional" xml:space="preserve">
+    <value>Xiletradeの使用に認証は必須ではありません。</value>
+  </data>
+  <data name="Editor045_AuthenticationSetup" xml:space="preserve">
+    <value>認証が必要な機能を使うには、ご自身で認証を設定・管理する必要があります。</value>
+  </data>
+  <data name="Editor046_TokenInstructions" xml:space="preserve">
+    <value>POESESSIDを入力してトークンを作成するか、このコンピューターの保存済みトークンをすべて削除できます。OAuth認可ではありません。</value>
+  </data>
+  <data name="Editor047_CreateToken" xml:space="preserve">
+    <value>トークンを作成</value>
+  </data>
+  <data name="Editor048_RemoveToken" xml:space="preserve">
+    <value>トークンを削除</value>
+  </data>
+  <data name="Editor049_TokenApplied" xml:space="preserve">
+    <value>セッションの変更はすぐに反映されます。</value>
+  </data>
+  <data name="Editor050_CookieStorage" xml:space="preserve">
+    <value>Cookieは暗号化トークンとして端末に保存され、今後のGGGトレードリクエストの認証にのみ使用されます。</value>
+  </data>
+  <data name="Editor051_Information" xml:space="preserve">
+    <value>参考情報：</value>
+  </data>
+  <data name="Editor052_CookieExplanation" xml:space="preserve">
+    <value>POESESSIDはGGGサイトへのログイン時に設定されるブラウザーのセッションCookieで、サイトがセッションを識別するために使います。</value>
+  </data>
+  <data name="Editor053_CookieExpiry" xml:space="preserve">
+    <value>GGGから再ログインを求められるとCookieが期限切れになり更新されます。必要に応じてここで手動更新してください。</value>
+  </data>
+  <data name="Editor054_NoBrowser" xml:space="preserve">
+    <value>Xiletradeにはこの手順用の内蔵ブラウザーはありません。</value>
+  </data>
+  <data name="Editor055_TestOAuth" xml:space="preserve">
+    <value>OAuthリクエストをテスト</value>
+  </data>
+  <data name="Editor056_TokenValid" xml:space="preserve">
+    <value>有効なトークンが入力されました。</value>
+  </data>
+  <data name="Editor057_TokenInvalid" xml:space="preserve">
+    <value>無効なトークンが入力されました。</value>
+  </data>
+  <data name="Editor058_TokenValidation" xml:space="preserve">
+    <value>トークンの検証</value>
+  </data>
+  <data name="Editor059_OAuthRemoved" xml:space="preserve">
+    <value>OAuthトークンを削除しました。</value>
+  </data>
+  <data name="Editor060_CookieRemoved" xml:space="preserve">
+    <value>セッションCookieを削除しました。</value>
+  </data>
+  <data name="Editor061_AllTokensRemoved" xml:space="preserve">
+    <value>端末からすべてのトークンを削除しました。
+{0}{1}</value>
+  </data>
+  <data name="Editor062_TokenRemoval" xml:space="preserve">
+    <value>トークンの削除</value>
+  </data>
+  <data name="Ui001_TradeDataUnavailable" xml:space="preserve">
+    <value>公式トレードサイトからデータを取得できませんでした。</value>
+  </data>
+  <data name="Ui002_Website" xml:space="preserve">
+    <value>{0}のウェブサイト</value>
+  </data>
+  <data name="Ui003_NoUpdateAsset" xml:space="preserve">
+    <value>更新ファイルが見つかりません。</value>
+  </data>
+  <data name="Ui004_UpdateExecutableMissing" xml:space="preserve">
+    <value>更新を展開しましたが、.exeファイルが見つかりません。</value>
+  </data>
+  <data name="Ui005_ChangelogTip" xml:space="preserve">
+    <value>Xiletradeの更新履歴を表示</value>
+  </data>
+  <data name="Ui006_VolumePerHour" xml:space="preserve">
+    <value>取引量 / 時間</value>
+  </data>
+  <data name="Ui007_TestMessage" xml:space="preserve">
+    <value>メッセージをテスト</value>
+  </data>
+  <data name="Regex001_Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="Regex002_AddTip" xml:space="preserve">
+    <value>マネージャーに新しい正規表現を追加</value>
+  </data>
+  <data name="Regex003_WebsiteTip" xml:space="preserve">
+    <value>Path of Regexを開いて正規表現を作成します。</value>
+  </data>
+  <data name="Regex004_CloseTip" xml:space="preserve">
+    <value>正規表現マネージャーを閉じる</value>
+  </data>
+  <data name="Regex005_Expression" xml:space="preserve">
+    <value>正規表現</value>
+  </data>
+  <data name="Regex006_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Regex007_CopyTip" xml:space="preserve">
+    <value>先にスタッシュを開き、クリックして正規表現をハイライト欄に貼り付けてください。</value>
+  </data>
+  <data name="Regex008_LengthTip" xml:space="preserve">
+    <value>最大248文字</value>
+  </data>
+  <data name="Regex009_RemoveTip" xml:space="preserve">
+    <value>選択した正規表現を削除</value>
+  </data>
+  <data name="Grammar001_CountedWordForms" xml:space="preserve">
+    <value>[]</value>
+  </data>
+  <data name="Ui008_ProtocolCaption" xml:space="preserve">
+    <value>プロトコルハンドラー</value>
+  </data>
+  <data name="Ui009_UnknownProtocolUrl" xml:space="preserve">
+    <value>不明なプロトコルURL：{0}</value>
+  </data>
+  <data name="Ui010_InvalidSessionCookie" xml:space="preserve">
+    <value>ブラウザー拡張機能から無効なセッションCookieが送信されました。</value>
+  </data>
+  <data name="Ui011_SessionCookieCurrent" xml:space="preserve">
+    <value>セッションCookieはすでに最新です。</value>
+  </data>
+  <data name="Ui012_ReplaceSessionCookie" xml:space="preserve">
+    <value>保存済みのセッションCookieをブラウザーから送信されたものに置き換えますか？</value>
+  </data>
+  <data name="Ui013_SessionCookieNotSaved" xml:space="preserve">
+    <value>ブラウザーから送信されたセッションCookieを保存できませんでした。</value>
+  </data>
+  <data name="Ui014_SessionCookieReceived" xml:space="preserve">
+    <value>ブラウザーからセッションCookieを受信しました。</value>
+  </data>
+  <data name="Ui015_TokenLoadError" xml:space="preserve">
+    <value>トークン読み込みエラー</value>
+  </data>
+  <data name="Ui016_TokenSaveError" xml:space="preserve">
+    <value>トークン保存エラー</value>
+  </data>
+  <data name="Ui017_ClipboardToolMissing" xml:space="preserve">
+    <value>クリップボードを使用できません。パッケージ「{0}」がインストールされていません。
+パッケージマネージャーでインストールしてください（例：sudo apt install {0}）。</value>
+  </data>
+  <data name="Ui018_X11Unavailable" xml:space="preserve">
+    <value>グローバルショートカットを使用できません。X11ディスプレイが見つかりませんでした。
+XiletradeにはX11セッションまたはXWaylandが必要です（DISPLAY変数の設定が必要です）。</value>
   </data>
 </root>

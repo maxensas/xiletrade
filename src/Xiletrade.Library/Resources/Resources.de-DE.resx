@@ -740,7 +740,7 @@ Es wächst dank Ihres Feedbacks und Ihrer Unterstützung.</value>
   </data>
   <data name="Config201_extManual" xml:space="preserve">
     <value>Fortgeschrittene Benutzer: Sie können die Sitzung auch manuell im Entwickler-Manager hinzufügen oder entfernen.
-Reiter Allgemein: „Dev“ ankreuzen, dann Manager &gt; Authentication.</value>
+Reiter Allgemein: „Dev“ ankreuzen, dann Verwaltung &gt; Authentifizierung.</value>
   </data>
   <data name="Config202_helpProject" xml:space="preserve">
     <value>Das Projekt</value>
@@ -2964,5 +2964,314 @@ Senden Sie es mit einem Klick über die Browsererweiterung Xiletrade Sync: Einst
     <value>Ihr Sitzungscookie fehlt wahrscheinlich oder ist abgelaufen!
 
 Senden Sie es erneut über die Browsererweiterung Xiletrade Sync: Einstellungen &gt; Erweiterung.</value>
+  </data>
+  <data name="Config207_Manager" xml:space="preserve">
+    <value>Verwaltung</value>
+  </data>
+  <data name="Config208_ManagerTip" xml:space="preserve">
+    <value>Ressourcenverwaltung öffnen</value>
+  </data>
+  <data name="Config209_UpdateAllTip" xml:space="preserve">
+    <value>Alle Filter aktualisieren</value>
+  </data>
+  <data name="Config210_DeveloperModeTip" xml:space="preserve">
+    <value>Entwicklermodus: Preise ohne Start von Path of Exile prüfen.</value>
+  </data>
+  <data name="Config211_GatewayTip" xml:space="preserve">
+    <value>Optional: Nach der Sprache das Handelsportal auswählen.</value>
+  </data>
+  <data name="Config212_SelectionBehaviors" xml:space="preserve">
+    <value>Auswahlverhalten</value>
+  </data>
+  <data name="Config213_Invite" xml:space="preserve">
+    <value>Einladen</value>
+  </data>
+  <data name="Config214_Trade" xml:space="preserve">
+    <value>Handeln</value>
+  </data>
+  <data name="Config215_Reply" xml:space="preserve">
+    <value>Antwort: </value>
+  </data>
+  <data name="Config216_Whois" xml:space="preserve">
+    <value>Spielerinfo</value>
+  </data>
+  <data name="Config217_Kick" xml:space="preserve">
+    <value>Entfernen</value>
+  </data>
+  <data name="Config218_Leave" xml:space="preserve">
+    <value>Verlassen</value>
+  </data>
+  <data name="Editor001_Title" xml:space="preserve">
+    <value>Xiletrade-Ressourcenverwaltung</value>
+  </data>
+  <data name="Editor002_TestNotification" xml:space="preserve">
+    <value>Benachrichtigung testen</value>
+  </data>
+  <data name="Editor003_Test" xml:space="preserve">
+    <value>Testen</value>
+  </data>
+  <data name="Editor004_Introduction" xml:space="preserve">
+    <value>Hier können die von Xiletrade verwendeten Ressourcendateien gelesen und bearbeitet werden.</value>
+  </data>
+  <data name="Editor005_SaveChanges" xml:space="preserve">
+    <value>Änderungen speichern</value>
+  </data>
+  <data name="Editor006_SaveTip" xml:space="preserve">
+    <value>Dateiänderungen speichern: Parse.json</value>
+  </data>
+  <data name="Editor007_Undo" xml:space="preserve">
+    <value>Rückgängig</value>
+  </data>
+  <data name="Editor008_UndoTip" xml:space="preserve">
+    <value>Vorherigen Zustand wiederherstellen</value>
+  </data>
+  <data name="Editor009_WebsiteFilter" xml:space="preserve">
+    <value>Webseitenfilter:</value>
+  </data>
+  <data name="Editor010_ItemInstructions" xml:space="preserve">
+    <value>Gegenstandsdaten: Im Spiel über einem Gegenstand CTRL + ALT + C drücken und den Text im Tab „Notizblock“ einfügen.</value>
+  </data>
+  <data name="Editor011_RuleInstructions" xml:space="preserve">
+    <value>Ersetzungsregel: equals (gesamter Modifikatortext) / contains (Teil des Modifikatortexts).</value>
+  </data>
+  <data name="Editor012_CaseSensitive" xml:space="preserve">
+    <value>Hinweis: Bei allen Einträgen wird die Groß- und Kleinschreibung beachtet!</value>
+  </data>
+  <data name="Editor013_ModParsing" xml:space="preserve">
+    <value>Modifikatorerkennung</value>
+  </data>
+  <data name="Editor014_ParsingInstructions" xml:space="preserve">
+    <value>Für manche Modifikatoren sind manuelle Erkennungsregeln nötig, um sie dem Text der Handelsfilter zuzuordnen.</value>
+  </data>
+  <data name="Editor015_ParsingWarning" xml:space="preserve">
+    <value>Werte nur bei Sicherheit ändern: Fehlerhafte Einträge können den Betrieb beeinträchtigen. Automatische Updates überschreiben alle Änderungen.</value>
+  </data>
+  <data name="Editor016_ContributeInstructions" xml:space="preserve">
+    <value>Um eine korrekte Erkennungsregel für Ihre Sprache beizutragen, ein Issue auf GitHub erstellen und die JSON-Datei anhängen.</value>
+  </data>
+  <data name="Editor017_EditingFile" xml:space="preserve">
+    <value>Bearbeitete Datei:</value>
+  </data>
+  <data name="Editor018_Stats" xml:space="preserve">
+    <value>Werte</value>
+  </data>
+  <data name="Editor019_ReplaceRule" xml:space="preserve">
+    <value>Ersetzungsregel</value>
+  </data>
+  <data name="Editor020_OldValue" xml:space="preserve">
+    <value>Alter Wert</value>
+  </data>
+  <data name="Editor021_NewValue" xml:space="preserve">
+    <value>Neuer Wert</value>
+  </data>
+  <data name="Editor022_DangerousMods" xml:space="preserve">
+    <value>Gefährliche Kartenmodifikatoren</value>
+  </data>
+  <data name="Editor023_StatInstructions" xml:space="preserve">
+    <value>Nur das Feld „Wert“ wird zur Erkennung von Modifikatoren verwendet.</value>
+  </data>
+  <data name="Editor024_Stat" xml:space="preserve">
+    <value>Wert</value>
+  </data>
+  <data name="Editor025_ModText" xml:space="preserve">
+    <value>Modifikatortext</value>
+  </data>
+  <data name="Editor026_HighlightedMods" xml:space="preserve">
+    <value>Hervorgehobene Modifikatoren</value>
+  </data>
+  <data name="Editor027_Resources" xml:space="preserve">
+    <value>Ressourcen</value>
+  </data>
+  <data name="Editor028_ComingSoon" xml:space="preserve">
+    <value>Demnächst verfügbar</value>
+  </data>
+  <data name="Editor029_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Editor030_StringValue" xml:space="preserve">
+    <value>Zeichenfolgenwert</value>
+  </data>
+  <data name="Editor031_Notepad" xml:space="preserve">
+    <value>Notizblock</value>
+  </data>
+  <data name="Editor032_FilterSearch" xml:space="preserve">
+    <value>Filtersuche</value>
+  </data>
+  <data name="Editor033_SearchEntry" xml:space="preserve">
+    <value>Suchbegriff:</value>
+  </data>
+  <data name="Editor034_Search" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="Editor035_SearchModsTip" xml:space="preserve">
+    <value>Nach Modifikatoren suchen</value>
+  </data>
+  <data name="Editor036_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Editor037_ModIdentifier" xml:space="preserve">
+    <value>Modifikator-ID</value>
+  </data>
+  <data name="Editor038_DuplicateMods" xml:space="preserve">
+    <value>Doppelte Modifikatoren</value>
+  </data>
+  <data name="Editor039_ShowDuplicates" xml:space="preserve">
+    <value>Doppelte Filtermodifikatoren anzeigen</value>
+  </data>
+  <data name="Editor040_Constant" xml:space="preserve">
+    <value>Konstante</value>
+  </data>
+  <data name="Editor041_Authentication" xml:space="preserve">
+    <value>Authentifizierung</value>
+  </data>
+  <data name="Editor042_AdvancedOnly" xml:space="preserve">
+    <value>NUR FÜR ERFAHRENE BENUTZER</value>
+  </data>
+  <data name="Editor043_SensitiveCookies" xml:space="preserve">
+    <value>SITZUNGSCOOKIES SIND VERTRAULICHE DATEN</value>
+  </data>
+  <data name="Editor044_AuthenticationOptional" xml:space="preserve">
+    <value>Zur Nutzung von Xiletrade ist keine Authentifizierung erforderlich.</value>
+  </data>
+  <data name="Editor045_AuthenticationSetup" xml:space="preserve">
+    <value>Funktionen mit Authentifizierung müssen selbst eingerichtet und verwaltet werden.</value>
+  </data>
+  <data name="Editor046_TokenInstructions" xml:space="preserve">
+    <value>POESESSID eingeben, um ein Token zu erstellen, oder alle gespeicherten Tokens von diesem Computer entfernen. Dies ist keine OAuth-Autorisierung.</value>
+  </data>
+  <data name="Editor047_CreateToken" xml:space="preserve">
+    <value>Token erstellen</value>
+  </data>
+  <data name="Editor048_RemoveToken" xml:space="preserve">
+    <value>Token entfernen</value>
+  </data>
+  <data name="Editor049_TokenApplied" xml:space="preserve">
+    <value>Sitzungsänderungen werden sofort wirksam.</value>
+  </data>
+  <data name="Editor050_CookieStorage" xml:space="preserve">
+    <value>Das Cookie wird auf Ihrem Gerät als verschlüsseltes Token gespeichert und authentifiziert künftige GGG-Handelsanfragen. Es wird für nichts anderes verwendet.</value>
+  </data>
+  <data name="Editor051_Information" xml:space="preserve">
+    <value>Zur Information:</value>
+  </data>
+  <data name="Editor052_CookieExplanation" xml:space="preserve">
+    <value>POESESSID ist ein Sitzungscookie des Browsers, das beim Anmelden auf der GGG-Webseite gesetzt wird. Es identifiziert Ihre Sitzung.</value>
+  </data>
+  <data name="Editor053_CookieExpiry" xml:space="preserve">
+    <value>Das Cookie läuft ab und ändert sich, wenn GGG eine erneute Anmeldung verlangt. Bei Bedarf hier manuell aktualisieren.</value>
+  </data>
+  <data name="Editor054_NoBrowser" xml:space="preserve">
+    <value>Xiletrade bietet für diesen Vorgang keinen integrierten Browser.</value>
+  </data>
+  <data name="Editor055_TestOAuth" xml:space="preserve">
+    <value>OAuth-Anfrage testen</value>
+  </data>
+  <data name="Editor056_TokenValid" xml:space="preserve">
+    <value>Das eingegebene Token ist gültig.</value>
+  </data>
+  <data name="Editor057_TokenInvalid" xml:space="preserve">
+    <value>Das eingegebene Token ist ungültig.</value>
+  </data>
+  <data name="Editor058_TokenValidation" xml:space="preserve">
+    <value>Token-Prüfung</value>
+  </data>
+  <data name="Editor059_OAuthRemoved" xml:space="preserve">
+    <value>OAuth-Token entfernt.</value>
+  </data>
+  <data name="Editor060_CookieRemoved" xml:space="preserve">
+    <value>Sitzungscookie entfernt.</value>
+  </data>
+  <data name="Editor061_AllTokensRemoved" xml:space="preserve">
+    <value>Alle Tokens wurden von Ihrem Gerät entfernt.
+{0}{1}</value>
+  </data>
+  <data name="Editor062_TokenRemoval" xml:space="preserve">
+    <value>Token-Entfernung</value>
+  </data>
+  <data name="Ui001_TradeDataUnavailable" xml:space="preserve">
+    <value>Daten konnten nicht von der offiziellen Handelswebseite abgerufen werden.</value>
+  </data>
+  <data name="Ui002_Website" xml:space="preserve">
+    <value>{0}-Webseite</value>
+  </data>
+  <data name="Ui003_NoUpdateAsset" xml:space="preserve">
+    <value>Keine Update-Datei gefunden.</value>
+  </data>
+  <data name="Ui004_UpdateExecutableMissing" xml:space="preserve">
+    <value>Das Update wurde entpackt, aber es wurde keine .exe-Datei gefunden.</value>
+  </data>
+  <data name="Ui005_ChangelogTip" xml:space="preserve">
+    <value>Xiletrade-Änderungsprotokoll anzeigen</value>
+  </data>
+  <data name="Ui006_VolumePerHour" xml:space="preserve">
+    <value>Volumen / Stunde</value>
+  </data>
+  <data name="Ui007_TestMessage" xml:space="preserve">
+    <value>Meldung testen</value>
+  </data>
+  <data name="Regex001_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Regex002_AddTip" xml:space="preserve">
+    <value>Neuen regulären Ausdruck zur Verwaltung hinzufügen</value>
+  </data>
+  <data name="Regex003_WebsiteTip" xml:space="preserve">
+    <value>Path of Regex öffnen, um einen eigenen regulären Ausdruck zu erstellen.</value>
+  </data>
+  <data name="Regex004_CloseTip" xml:space="preserve">
+    <value>Verwaltung regulärer Ausdrücke schließen</value>
+  </data>
+  <data name="Regex005_Expression" xml:space="preserve">
+    <value>Regulärer Ausdruck</value>
+  </data>
+  <data name="Regex006_Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="Regex007_CopyTip" xml:space="preserve">
+    <value>Zuerst die Truhe öffnen, dann klicken, um den regulären Ausdruck in die Suchleiste einzufügen.</value>
+  </data>
+  <data name="Regex008_LengthTip" xml:space="preserve">
+    <value>Maximal 248 Zeichen</value>
+  </data>
+  <data name="Regex009_RemoveTip" xml:space="preserve">
+    <value>Ausgewählten regulären Ausdruck entfernen</value>
+  </data>
+  <data name="Grammar001_CountedWordForms" xml:space="preserve">
+    <value>[]</value>
+  </data>
+  <data name="Ui008_ProtocolCaption" xml:space="preserve">
+    <value>Protokollverarbeitung</value>
+  </data>
+  <data name="Ui009_UnknownProtocolUrl" xml:space="preserve">
+    <value>Unbekannte Protokoll-URL: {0}</value>
+  </data>
+  <data name="Ui010_InvalidSessionCookie" xml:space="preserve">
+    <value>Die Browsererweiterung hat ein ungültiges Sitzungscookie gesendet.</value>
+  </data>
+  <data name="Ui011_SessionCookieCurrent" xml:space="preserve">
+    <value>Das Sitzungscookie ist bereits aktuell.</value>
+  </data>
+  <data name="Ui012_ReplaceSessionCookie" xml:space="preserve">
+    <value>Das gespeicherte Sitzungscookie durch das vom Browser gesendete ersetzen?</value>
+  </data>
+  <data name="Ui013_SessionCookieNotSaved" xml:space="preserve">
+    <value>Das vom Browser gesendete Sitzungscookie konnte nicht gespeichert werden.</value>
+  </data>
+  <data name="Ui014_SessionCookieReceived" xml:space="preserve">
+    <value>Sitzungscookie vom Browser empfangen.</value>
+  </data>
+  <data name="Ui015_TokenLoadError" xml:space="preserve">
+    <value>Fehler beim Laden des Tokens</value>
+  </data>
+  <data name="Ui016_TokenSaveError" xml:space="preserve">
+    <value>Fehler beim Speichern des Tokens</value>
+  </data>
+  <data name="Ui017_ClipboardToolMissing" xml:space="preserve">
+    <value>Die Zwischenablage kann nicht verwendet werden: Das Paket „{0}“ ist nicht installiert.
+Installieren Sie es mit der Paketverwaltung (zum Beispiel: sudo apt install {0}).</value>
+  </data>
+  <data name="Ui018_X11Unavailable" xml:space="preserve">
+    <value>Globale Tastenkürzel sind nicht verfügbar: Es wurde kein X11-Display gefunden.
+Xiletrade benötigt eine X11-Sitzung oder XWayland (die Variable DISPLAY muss gesetzt sein).</value>
   </data>
 </root>

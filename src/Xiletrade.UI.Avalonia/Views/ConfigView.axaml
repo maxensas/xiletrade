@@ -1,5 +1,7 @@
-<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.ConfigView"
+﻿<view:ViewBase x:Class="Xiletrade.UI.Avalonia.Views.ConfigView"
         xmlns="https://github.com/avaloniaui"
+        xmlns:res="clr-namespace:Xiletrade.Library.Resources;assembly=Xiletrade.Library"
+        xmlns:u="clr-namespace:Xiletrade.UI.Avalonia.Util"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -8,8 +10,8 @@
         xmlns:ext="clr-namespace:Xiletrade.UI.Avalonia.Util.Extensions"
         x:DataType="vm:ConfigViewModel"
         mc:Ignorable="d" RequestedThemeVariant="Dark" 
-        Width="400" Height="100" Title="Config" WindowStartupLocation="CenterScreen" CanResize="False">
+        Width="400" Height="100" Title="{x:Static res:Resources.Config001_lbSettings}" WindowStartupLocation="CenterScreen" CanResize="False">
     <Grid>
-	  <TextBlock Text="Welcome to Config!"/>
+	  <TextBlock u:Localization.Key="Config001_lbSettings"/>
   </Grid>
 </view:ViewBase>

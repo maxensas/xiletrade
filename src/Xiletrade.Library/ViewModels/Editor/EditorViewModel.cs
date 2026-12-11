@@ -111,24 +111,24 @@ public sealed partial class EditorViewModel : ViewModelBase
             {
                 // the trade client takes the new session at once (cookie), no restart
                 _net.InitTradeClient(_dm.Config.Options.TimeoutTradeApi);
-                _message.Show("You entered a valid token.", "Token validation", MessageStatus.Information);
+                _message.Show(Resources.Resources.Editor056_TokenValid, Resources.Resources.Editor058_TokenValidation, MessageStatus.Information);
                 return;
             }
         }
-        _message.Show("You entered an invalid token.", "Token validation", MessageStatus.Error);
+        _message.Show(Resources.Resources.Editor057_TokenInvalid, Resources.Resources.Editor058_TokenValidation, MessageStatus.Error);
         PoeSessId = string.Empty;
     }
 
     [RelayCommand]
     private void RemovePoeId(object commandParameter)
     {
-        var auth = _tokenService.CacheToken is not null ? "\n0Auth token removed." : string.Empty;
-        var poeid = _tokenService.CustomToken is not null ? "\nSession cookie removed." : string.Empty;
+        var auth = _tokenService.CacheToken is not null ? "\n" + Resources.Resources.Editor059_OAuthRemoved : string.Empty;
+        var poeid = _tokenService.CustomToken is not null ? "\n" + Resources.Resources.Editor060_CookieRemoved : string.Empty;
         _tokenService.ClearTokens();
         _net.InitTradeClient(_dm.Config.Options.TimeoutTradeApi); // session cookie removed
         
-        _message.Show(string.Format("All tokens are now removed from your device.\n{0}{1}", auth, poeid)
-            , "Token removal", MessageStatus.Information);
+        _message.Show(string.Format(Resources.Resources.Editor061_AllTokensRemoved, auth, poeid)
+            , Resources.Resources.Editor062_TokenRemoval, MessageStatus.Information);
 
         PoeSessId = string.Empty;
     }
@@ -295,7 +295,7 @@ public sealed partial class EditorViewModel : ViewModelBase
     [RelayCommand]
     private void TestNotif(object commandParameter)
     {
-        var msg = new Models.Application.Notification.ToastNotification(title: "titre", message: "message");
+        var msg = new Models.Application.Notification.ToastNotification(title: Resources.Resources.Editor002_TestNotification, message: Resources.Resources.Ui007_TestMessage);
         _notif.Show(msg);
     }
 }

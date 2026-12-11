@@ -7,7 +7,7 @@
         xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
         xmlns:view="clr-namespace:Xiletrade.UI.WPF.Views"
         mc:Ignorable="d"
-        Title="StartWindow" WindowStyle="None" Topmost="True"
+        Title="{ext:Localization Start001_lblWelcome}" WindowStyle="None" Topmost="True"
         d:DataContext="{d:DesignInstance Type=t:StartViewModel}"
         WindowStartupLocation="CenterScreen" FontFamily="Malgun Gothic" FontSize="12" 
         ResizeMode="NoResize" SizeToContent="WidthAndHeight" Foreground="{StaticResource ForegroundBrush}"
