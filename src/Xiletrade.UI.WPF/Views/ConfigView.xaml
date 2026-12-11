@@ -42,14 +42,14 @@
         </Style>
     </view:ViewBase.Style>
 
-    <Border Height="534" Width="624" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="1">
+    <Border Height="534" Width="680" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,0" Background="{StaticResource WindowBackgroundBrush}" BorderBrush="{StaticResource WindowBorderBrush}" BorderThickness="1">
         <Border.LayoutTransform>
             <TransformGroup>
                 <ScaleTransform ScaleX="{Binding ViewScale}" ScaleY="{Binding ViewScale}"/>
             </TransformGroup>
         </Border.LayoutTransform>
         <Grid Margin="2,2,2,2">
-            <Button x:Name="btnExit" HorizontalAlignment="Right" Margin="0,-3,-3,0" VerticalAlignment="Top" Width="34" Height="28" Background="#FF333333" Command="{Binding CloseConfigCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}">
+            <Button x:Name="btnExit" HorizontalAlignment="Right" Margin="0,-3,-3,0" VerticalAlignment="Top" Width="34" Height="28" Command="{Binding CloseConfigCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}">
                 <Button.Style>
                     <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
                         <Style.Triggers>
@@ -63,7 +63,7 @@
                             <EventTrigger RoutedEvent="MouseLeave">
                                 <BeginStoryboard>
                                     <Storyboard>
-                                        <ColorAnimation Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)" To="{StaticResource DarkBackgroundColor}" Duration="0:0:0.5"/>
+                                        <ColorAnimation Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)" To="{StaticResource WindowBackgroundColor}" Duration="0:0:0.5"/>
                                     </Storyboard>
                                 </BeginStoryboard>
                             </EventTrigger>
@@ -88,7 +88,12 @@
             </Button>
             <TextBlock Text="{ext:Localization Config001_lbSettings}" Foreground="{StaticResource ForegroundBrush}" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0" VerticalAlignment="Top"/>
             <Grid Margin="0,30,0,0" HorizontalAlignment="Center" VerticalAlignment="Top">
-                <TabControl Width="590" Height="440" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <TabControl Width="660" Height="440" HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <TabControl.ItemContainerStyle>
+                        <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
+                            <Setter Property="Padding" Value="1,1,1,1"/>
+                        </Style>
+                    </TabControl.ItemContainerStyle>
                     <TabItem x:Name="tabGeneral" Header="{ext:Localization Config005_tabGeneral}" Margin="0,1,0,-1" d:IsSelected="True" Tag="BlueForeground">
                         <Grid Cursor="">
                             <!--<Label Visibility="Collapsed" x:Name="lbPref" Content="{ext:Localization Config009_lbPref}" BorderThickness="0" Height="27" Margin="5,8,463,335" FontWeight="Bold"/>-->
@@ -699,7 +704,7 @@
                 </TabControl>
             </Grid>
             <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,15" Height="27" Width="418">
-                <Button x:Name="btnSave" Content="{ext:Localization Config002_btnSave}" HorizontalAlignment="Left" Margin="0,0,0,0" Width="120" Height="27" Command="{Binding SaveConfigCommand}" CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}" IsEnabled="{Binding CanSave}"/>
+                <Button x:Name="btnSave" Content="{ext:Localization Config002_btnSave}" HorizontalAlignment="Left" Margin="0,0,0,0" Width="120" Height="27" Command="{Binding SaveConfigCommand}" IsEnabled="{Binding CanSave}"/>
                 <Button x:Name="btnLoad" HorizontalAlignment="Center" Margin="20,0,0,0" Width="138" Height="27" Command="{Binding LoadDefaultConfigCommand}">
                     <ContentControl>
                         <StackPanel Orientation="Horizontal">

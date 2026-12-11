@@ -121,7 +121,7 @@
     <value>XileTrade 설정</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>저장하고 닫습니다</value>
+    <value>저장</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>기본값로드</value>

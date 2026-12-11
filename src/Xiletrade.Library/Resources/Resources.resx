@@ -122,8 +122,8 @@
     <comment>XileTrade settings</comment>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>Save and Close</value>
-    <comment>Save and Close</comment>
+    <value>Save</value>
+    <comment>Save</comment>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>Load Default</value>

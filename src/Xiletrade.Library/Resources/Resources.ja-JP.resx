@@ -122,8 +122,8 @@
     <comment>XileTrade settings</comment>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>保存して閉じます</value>
-    <comment>Save and Close</comment>
+    <value>保存</value>
+    <comment>Save</comment>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>デフォルトをロード</value>

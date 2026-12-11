@@ -121,7 +121,7 @@
     <value>XileTrade settings</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>Save and Close</value>
+    <value>Save</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>Load Default</value>

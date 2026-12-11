@@ -121,7 +121,7 @@
     <value>การตั้งค่า XileTrade</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>บันทึกและปิด</value>
+    <value>บันทึก</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>โหลดค่าเริ่มต้น</value>

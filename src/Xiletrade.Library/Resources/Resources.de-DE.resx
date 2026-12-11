@@ -121,7 +121,7 @@
     <value>XileTrade-Einstellungen</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>Speich &amp; schließ</value>
+    <value>Speichern</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>Default</value>

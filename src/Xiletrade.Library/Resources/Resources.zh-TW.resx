@@ -121,7 +121,7 @@
     <value>XileTrade設置</value>
   </data>
   <data name="Config002_btnSave" xml:space="preserve">
-    <value>保存並關閉</value>
+    <value>保存</value>
   </data>
   <data name="Config003_btnLoad" xml:space="preserve">
     <value>載入預設</value>

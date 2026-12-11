@@ -69,7 +69,7 @@ namespace Xiletrade.Library.Resources {
         }
         
         /// <summary>
-        ///   Localized string similar to => Save and Close.
+        ///   Localized string similar to => Save.
         /// </summary>
         public static string Config002_btnSave {
             get {

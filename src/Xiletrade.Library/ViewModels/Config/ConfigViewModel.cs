@@ -76,7 +76,7 @@ public sealed partial class ConfigViewModel : ViewModelBase
     private Task CheckAppUpdate() => AppUpdater.CheckForUpdateAsync(manualCheck: true);
 
     [RelayCommand]
-    private void SaveConfig(object commandParameter)
+    private void SaveConfig()
     {
         int idxLangOld = Config.Options.Language;
         int idxGatewayOld = Config.Options.Gateway;
@@ -93,7 +93,6 @@ public sealed partial class ConfigViewModel : ViewModelBase
         {
             _net.InitTradeClient(Config.Options.TimeoutTradeApi);
         }
-        CloseConfig(commandParameter);
     }
 
     [RelayCommand]
