@@ -28,12 +28,11 @@ internal sealed class UpdaterLocalization
         try
         {
             using var stream = File.OpenRead(Path.Combine(folder, "Data", "Config.json"));
-            using var document = JsonDocument.Parse(stream);
-            var root = document.RootElement;
-            if (root.ValueKind is JsonValueKind.Object
-                && root.TryGetProperty("options", out var options) && options.ValueKind is JsonValueKind.Object
-                && options.TryGetProperty("language", out var language) && language.ValueKind is JsonValueKind.Number
-                && language.TryGetInt32(out var index) && index >= 0 && index < Cultures.Length)
+            using var document = JsonDocument.Parse(stream, new JsonDocumentOptions { AllowTrailingCommas = true });
+            var options = GetConfigProperty(document.RootElement, "options");
+            var language = GetConfigProperty(options, "language");
+            if (language.ValueKind is JsonValueKind.Number && language.TryGetInt32(out var index)
+                && index >= 0 && index < Cultures.Length)
             {
                 return new(index);
             }
@@ -42,6 +41,20 @@ internal sealed class UpdaterLocalization
         catch (UnauthorizedAccessException) { }
         catch (JsonException) { }
         return new(0);
+    }
+
+    private static JsonElement GetConfigProperty(JsonElement element, string name)
+    {
+        JsonElement value = default;
+        if (element.ValueKind is JsonValueKind.Object)
+        {
+            foreach (var property in element.EnumerateObject())
+            {
+                if (string.Equals(property.Name, name, StringComparison.OrdinalIgnoreCase))
+                    value = property.Value;
+            }
+        }
+        return value;
     }
 
     internal string Get(string key)

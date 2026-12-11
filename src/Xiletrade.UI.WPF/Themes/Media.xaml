@@ -257,12 +257,36 @@
     <ext:ImageAsset x:Key="ImgHelp" Path="Png/help.png"/>
     <ext:ImageAsset x:Key="ImgInfo" Path="Png/info.png"/>
     <ext:ImageAsset x:Key="ImgShield" Path="Png/shield.png"/>
-    <ext:ImageAsset x:Key="ImgShieldSvg" Path="Svg/auth.svg"/>
     <ext:ImageAsset x:Key="ImgSettings" Path="Png/settings.png"/>
-    <ext:ImageAsset x:Key="ImgSettingsSvg" Path="Svg/settings.svg"/>
     <ext:ImageAsset x:Key="ImgUpdate" Path="Png/update.png"/>
     <ext:ImageAsset x:Key="ImgClose" Path="Png/close.png"/>
-    <ext:ImageAsset x:Key="ImgCloseSvg" Path="Svg/close.svg"/>
+
+    <!-- Preserve the 24 by 24 view box so each glyph stays aligned and sized consistently. -->
+    <GeometryDrawing x:Key="TrayIconBounds" Brush="Transparent" Geometry="M0,0 H24 V24 H0 Z" options:Freeze="True"/>
+    <DrawingImage x:Key="TrayAuthenticateIcon" options:Freeze="True">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <StaticResource ResourceKey="TrayIconBounds"/>
+                <GeometryDrawing Brush="#E3E3E3" Geometry="F1 M11.09,5.59Q11.68,5 12.5,5t1.41,0.59Q14.5,6.18 14.5,7T13.91,8.41T12.5,9T11.09,8.41T10.5,7t0.59-1.41ZM12.5,24L8,19.5l1.5-2L8,15.5l1.5-2.13V12.2q-1.35-0.8-2.17-2.16Q6.5,8.67 6.5,7q0-2.5 1.75-4.25T12.5,1t4.25,1.75T18.5,7q0,1.67-0.82,3.04T15.5,12.2V21l-3,3ZM8.5,7q0,1.4 0.85,2.46t2.15,1.41V14l-1.02,1.45L12,17.5l-1.38,1.77l1.88,1.88l1-1V10.88q1.3-0.35 2.15-1.41T16.5,7q0-1.65-1.17-2.83T12.5,3T9.68,4.17T8.5,7Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="TraySettingsIcon" options:Freeze="True">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <StaticResource ResourceKey="TrayIconBounds"/>
+                <GeometryDrawing Brush="#E3E3E3" Geometry="F1 M9.25,22l-0.4-3.2q-0.32-0.13-0.61-0.3T7.68,18.13L4.7,19.38L1.95,14.63l2.58-1.95Q4.5,12.5 4.5,12.34q0-0.16 0-0.34t0-0.34t0.03-0.34L1.95,9.38L4.7,4.63L7.68,5.88Q7.95,5.68 8.25,5.5t0.6-0.3L9.25,2h5.5l0.4,3.2q0.33,0.13 0.61,0.3t0.56,0.38L19.3,4.63l2.75,4.75l-2.57,1.95q0.02,0.18 0.02,0.34t0,0.34t0,0.34t-0.05,0.34l2.57,1.95l-2.75,4.75l-2.95-1.25q-0.27,0.2-0.57,0.38t-0.6,0.3L14.75,22H9.25ZM11,20h1.98l0.35-2.65q0.78-0.2 1.44-0.59t1.21-0.94l2.47,1.03l0.98-1.7l-2.15-1.63q0.13-0.35 0.17-0.74T17.5,12t-0.05-0.79q-0.05-0.39-0.17-0.74l2.15-1.63l-0.98-1.7L15.98,8.2q-0.55-0.57-1.21-0.96T13.33,6.65L13,4H11.03L10.68,6.65Q9.9,6.85 9.24,7.24T8.03,8.17L5.55,7.15L4.58,8.85l2.15,1.6Q6.6,10.83 6.55,11.2T6.5,12q0,0.4 0.05,0.77t0.17,0.75L4.58,15.15l0.98,1.7L8.03,15.8q0.55,0.58 1.21,0.96t1.44,0.59L11,20Zm1.05-4.5q1.45,0 2.47-1.03T15.55,12T14.53,9.52T12.05,8.5q-1.47,0-2.49,1.02T8.55,12t1.01,2.47t2.49,1.03ZM12,12Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+    <DrawingImage x:Key="TrayExitIcon" options:Freeze="True">
+        <DrawingImage.Drawing>
+            <DrawingGroup>
+                <StaticResource ResourceKey="TrayIconBounds"/>
+                <GeometryDrawing Brush="#E3E3E3" Geometry="F1 M6.4,19L5,17.6L10.6,12L5,6.4L6.4,5L12,10.6L17.6,5L19,6.4L13.4,12L19,17.6L17.6,19L12,13.4L6.4,19Z"/>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
 
     <ext:ImageAsset x:Key="ImgCraft" Path="Png/craft.png"/>
     <ext:ImageAsset x:Key="ImgCraft2" Path="Png/craft2.png"/>

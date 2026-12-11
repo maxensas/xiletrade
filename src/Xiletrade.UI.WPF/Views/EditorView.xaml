@@ -58,8 +58,10 @@
                 <TextBlock Text="{ext:Localization Editor005_SaveChanges}" TextWrapping="Wrap" TextAlignment="Center" Width="110"/>
             </Button>
             <Button Content="{ext:Localization Editor007_Undo}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,125,0,0" Width="122" Height="26" FontSize="14" ToolTip="{ext:Localization Editor008_UndoTip}" Command="{Binding InitVmCommand}"/>
-            <TextBlock Text="{ext:Localization Editor009_WebsiteFilter}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,80,0,0" FontFamily="Consolas" FontSize="14"/>
-            <TextBlock Text="{Binding FilterLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="300,80,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,80,0,0">
+                <TextBlock Text="{ext:Localization Editor009_WebsiteFilter}" Foreground="#FFDBDCDC" FontFamily="Consolas" FontSize="14"/>
+                <TextBlock Text="{Binding FilterLocation}" Foreground="#FFDBDCDC" Margin="8,0,0,0" FontFamily="Consolas" FontSize="14"/>
+            </StackPanel>
             <TextBlock Text="{ext:Localization Editor010_ItemInstructions}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,100,0,0" FontFamily="Consolas" FontSize="14"/>
             <TextBlock Text="{ext:Localization Editor011_RuleInstructions}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,120,0,0" FontFamily="Consolas" FontSize="14"/>
             <TextBlock Text="{ext:Localization Editor012_CaseSensitive}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="162,140,0,0" FontFamily="Consolas" FontSize="14"/>
@@ -86,8 +88,10 @@
                         <TextBlock Text="{ext:Localization Editor015_ParsingWarning}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,70,0,0"/>
                         <TextBlock Text="{ext:Localization Editor016_ContributeInstructions}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,90,0,0"/>
 
-                        <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
-                        <TextBlock Text="{Binding ParserLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0">
+                            <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" FontFamily="Consolas" FontSize="14"/>
+                            <TextBlock Text="{Binding ParserLocation}" Foreground="#FFDBDCDC" Margin="8,0,0,0" FontFamily="Consolas" FontSize="14"/>
+                        </StackPanel>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,120,0,0" AutoGenerateColumns="False" ItemsSource="{Binding Parser}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="40" FontFamily="Consolas"/>
@@ -129,8 +133,10 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
-                        <TextBlock Text="{Binding ConfigLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0">
+                            <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" FontFamily="Consolas" FontSize="14"/>
+                            <TextBlock Text="{Binding ConfigLocation}" Foreground="#FFDBDCDC" Margin="8,0,0,0" FontFamily="Consolas" FontSize="14"/>
+                        </StackPanel>
                         <TextBlock Text="{ext:Localization Editor023_StatInstructions}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
 
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,80,0,0" AutoGenerateColumns="False" ItemsSource="{Binding DangerousMods}">
@@ -158,8 +164,10 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" FontFamily="Consolas" FontSize="14"/>
-                        <TextBlock Text="{Binding ConfigLocation}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="130,10,0,0" MinWidth="42" FontFamily="Consolas" FontSize="14"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0">
+                            <TextBlock Text="{ext:Localization Editor017_EditingFile}" Foreground="#FFDBDCDC" FontFamily="Consolas" FontSize="14"/>
+                            <TextBlock Text="{Binding ConfigLocation}" Foreground="#FFDBDCDC" Margin="8,0,0,0" FontFamily="Consolas" FontSize="14"/>
+                        </StackPanel>
                         <TextBlock Text="{ext:Localization Editor023_StatInstructions}" FontFamily="Consolas" FontSize="14" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,50,0,0"/>
 
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,80,0,0" AutoGenerateColumns="False" ItemsSource="{Binding RareMods}">
@@ -233,13 +241,17 @@
                         </Style>
                     </TabItem.Style>
                     <Grid>
-                        <TextBlock Text="{ext:Localization Editor033_SearchEntry}" Foreground="#FFDBDCDC" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,25,0,0" FontFamily="Consolas" FontSize="14"/>
-                        <TextBox Text="{Binding SearchField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" VerticalAlignment="Top" Height="25" Width="600" Margin="150,22,0,0" FontFamily="Consolas">
-                            <TextBox.InputBindings>
-                                <KeyBinding Key="Return" Command="{Binding SearchFilterCommand}" />
-                            </TextBox.InputBindings>
-                        </TextBox>
-                        <Button Content="{ext:Localization Editor034_Search}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="780,22,0,0" Width="122" Height="26" FontSize="14" ToolTip="{ext:Localization Editor035_SearchModsTip}" Command="{Binding SearchFilterCommand}"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,22,0,0">
+                            <TextBlock Text="{ext:Localization Editor033_SearchEntry}" Foreground="#FFDBDCDC" VerticalAlignment="Center" FontFamily="Consolas" FontSize="14"/>
+                            <TextBox Text="{Binding SearchField, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                     Height="25" Width="600" Margin="8,0,0,0" VerticalAlignment="Center" FontFamily="Consolas">
+                                <TextBox.InputBindings>
+                                    <KeyBinding Key="Return" Command="{Binding SearchFilterCommand}" />
+                                </TextBox.InputBindings>
+                            </TextBox>
+                            <Button Content="{ext:Localization Editor034_Search}" Margin="8,0,0,0" MinWidth="122" Height="26"
+                                    FontSize="14" ToolTip="{ext:Localization Editor035_SearchModsTip}" Command="{Binding SearchFilterCommand}"/>
+                        </StackPanel>
                         <DataGrid HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,70,0,0" AutoGenerateColumns="False" ItemsSource="{Binding Filter}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="ID" Width="50" Binding="{Binding Num}" FontFamily="Consolas"/>

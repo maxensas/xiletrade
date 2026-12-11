@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Runtime.ExceptionServices;
@@ -220,6 +221,11 @@ public sealed class DataManagerService
                 throw new FileNotFoundException(Path.Combine(path, Strings.File.DefaultConfig));
             }
             var config = Json.Deserialize<ConfigData>(LoadConfiguration(Strings.File.DefaultConfig));
+            int installedLanguage = Array.IndexOf(Strings.Culture, CultureInfo.InstalledUICulture.Name);
+            if (installedLanguage >= 0)
+            {
+                config.Options.Language = installedLanguage;
+            }
             config.Options.WelcomeSetupPending = true;
             config.SearchPreset = Config?.SearchPreset ?? config.SearchPreset;
             Config = config;

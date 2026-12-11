@@ -44,6 +44,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The parsing fixtures use English game data regardless of the installed UI language. -->
+    <Content Include="..\Xiletrade.Library\Data\DefaultConfig.json" Link="Data\Config.json" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="..\Xiletrade.Updater\Localization\UpdaterLocalization.cs" Link="CI\Localization\UpdaterLocalization.cs" />
     <EmbeddedResource Include="..\Xiletrade.Updater\Localization\Strings.json" LogicalName="Xiletrade.Updater.Localization.Strings.json" />
   </ItemGroup>

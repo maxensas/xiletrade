@@ -60,6 +60,10 @@ public class ViewManager : IViewManager
 
     public bool IsVisibleMainView() => MainView.IsVisible;
 
+    public bool IsVisibleConfigView() => _configView is { IsVisible: true };
+
+    public bool IsVisibleAuxiliaryView() => FindVisibleAuxiliaryView() is not null;
+
     public void SetMainHandle(object view)
     {
         if (view is not Window win)
@@ -214,44 +218,38 @@ public class ViewManager : IViewManager
 
     public void CloseOpenedView(ConfigShortcut shortcut)
     {
+        if (FindVisibleAuxiliaryView() is { } window)
+        {
+            window.Close();
+            return;
+        }
+        if (IsVisibleMainView())
+        {
+            CloseMainView();
+            return;
+        }
         if (OperatingSystem.IsWindows())
         {
-            CloseWinOpenedView(shortcut);
-        }
-        if (OperatingSystem.IsLinux())
-        {
-            CloseLinuxOpenedView();
+            RelayCloseShortcut(shortcut);
         }
     }
 
     [SupportedOSPlatform("linux")]
     private PoeState GetLinuxPoeState() => _sp.GetRequiredService<LinuxDesktopService>().GetPoeState();
 
-    /// <summary>
-    /// Closes the first opened window of Xiletrade (config, editor, whisper, popup, regex), or the main view.
-    /// </summary>
-    /// <remarks>
-    /// The windows are found through Avalonia and not through their title on the screen : it also works without X11.
-    /// <br/>There is no key relay to the game like on Windows : the key would come back to the grabbed shortcut.
-    /// </remarks>
-    [SupportedOSPlatform("linux")]
-    private void CloseLinuxOpenedView()
+    private static Window FindVisibleAuxiliaryView()
     {
         if (Application.Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             foreach (var win in desktop.Windows)
             {
-                if (win.Name is not null && Array.IndexOf(Strings.WindowName.XiletradeWindowList, win.Name) >= 0)
+                if (win.IsVisible && win is IConfigView or IEditorView or WhisperListView or PopView or IRegexView)
                 {
-                    win.Close();
-                    return;
+                    return win;
                 }
             }
         }
-        if (IsVisibleMainView())
-        {
-            CloseMainView();
-        }
+        return null;
     }
 
     [SupportedOSPlatform("windows")]
@@ -266,23 +264,8 @@ public class ViewManager : IViewManager
     }
 
     [SupportedOSPlatform("windows")]
-    private void CloseWinOpenedView(ConfigShortcut shortcut)
+    private static void RelayCloseShortcut(ConfigShortcut shortcut)
     {
-        foreach (var win in Strings.WindowName.XiletradeWindowList)
-        {
-            var findHwnd = Native.FindWindow(null, win);
-            if (findHwnd != nint.Zero)
-            {
-                Native.SendMessage(findHwnd, Native.WM_CLOSE, nint.Zero, nint.Zero);
-                return;
-            }
-        }
-        if (IsVisibleMainView())
-        {
-            CloseMainView();
-            return;
-        }
-
         // In case the shortcut is not correctly unregistered.
         // Acts as a relay: passes the intercepted event back to the game,
         // ensuring the keypress retains its effect in PoE when the app is not involved.
