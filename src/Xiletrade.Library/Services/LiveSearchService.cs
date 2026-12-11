@@ -122,7 +122,8 @@ public sealed class LiveSearchService : IDisposable
         }
 
         // the session is sent by the net service : checked here to tell the user before searching
-        if (!_token.TryGetToken(out var sessionId, useCustom: true) || !RegexUtil.MD5().IsMatch(sessionId))
+        var sessionCookie = _token.CustomToken;
+        if (sessionCookie is null || !RegexUtil.MD5().IsMatch(sessionCookie.AccessToken.AsSpan()))
         {
 #if DEBUG
             _logger.LogDebug("Live search : no valid session cookie");
@@ -156,6 +157,11 @@ public sealed class LiveSearchService : IDisposable
         LiveSearchSession session;
         lock (_gate)
         {
+            // The trade request may have completed after the cookie was removed or replaced.
+            if (!ReferenceEquals(sessionCookie, _token.CustomToken))
+            {
+                return false;
+            }
             // checked again : another form may have started one meanwhile
             if (_sessions.Count >= MaxSessions || IsStarted(query))
             {

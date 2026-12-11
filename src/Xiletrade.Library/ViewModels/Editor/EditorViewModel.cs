@@ -1,11 +1,13 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Xiletrade.Library.Models.Application.Configuration.DTO;
+using Xiletrade.Library.Models.Application.Notification;
 using Xiletrade.Library.Models.Poe.Contract;
 using Xiletrade.Library.Models.Poe.Contract.Extension;
 using Xiletrade.Library.Services;
@@ -13,7 +15,6 @@ using Xiletrade.Library.Services.Interface;
 using Xiletrade.Library.Shared;
 using Xiletrade.Library.Shared.Collection;
 using Xiletrade.Library.Shared.Enum;
-using Xiletrade.Library.ViewModels.TaskBar;
 
 namespace Xiletrade.Library.ViewModels.Editor;
 
@@ -23,9 +24,10 @@ public sealed partial class EditorViewModel : ViewModelBase
     private readonly ITokenService _tokenService;
     private readonly IMessageAdapterService _message;
     private readonly DataManagerService _dm;
-    private readonly TaskBarViewModel _taskBarVm;
     private readonly INotificationService _notif;
     private readonly INetService _net;
+    private readonly IUIService _ui;
+    private readonly LiveSearchService _live;
 
     [ObservableProperty]
     private AsyncObservableCollection<ConfigMods> dangerousMods = new();
@@ -60,15 +62,35 @@ public sealed partial class EditorViewModel : ViewModelBase
     [ObservableProperty]
     private string poeSessId;
 
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasReceivedTokens))]
+    private bool hasOAuthToken;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasReceivedTokens))]
+    private bool hasSessionCookie;
+
+    [ObservableProperty]
+    private string maskedOAuthToken;
+
+    [ObservableProperty]
+    private string maskedSessionCookie;
+
+    [ObservableProperty]
+    private string oAuthExpiryText;
+
+    public bool HasReceivedTokens => HasOAuthToken || HasSessionCookie;
+
     public EditorViewModel(ITokenService tokenService, IMessageAdapterService message,
-        DataManagerService dm, TaskBarViewModel taskBarVm, INotificationService notif, INetService net)
+        DataManagerService dm, INotificationService notif, INetService net, IUIService ui, LiveSearchService live)
     {
         _net = net;
         _dm = dm;
         _tokenService = tokenService;
         _message = message;
-        _taskBarVm = taskBarVm;
         _notif = notif;
+        _ui = ui;
+        _live = live;
 
         viewScale = _dm.Config.Options.Scale;
         string dataPath = DataManagerService.DataDirectory;
@@ -79,6 +101,34 @@ public sealed partial class EditorViewModel : ViewModelBase
         filterLocation = System.IO.Path.Combine(langPath, Strings.File.Filters);
 
         InitVm(null);
+        WeakReferenceMessenger.Default.Register<EditorViewModel, TokensChangedMessage>(this,
+            static (vm, _) => vm._ui.Invoke(vm.RefreshTokens));
+        RefreshTokens();
+    }
+
+    private void RefreshTokens()
+    {
+        var oauth = _tokenService.CacheToken;
+        var session = _tokenService.CustomToken;
+        MaskedOAuthToken = MaskToken(oauth?.AccessToken);
+        MaskedSessionCookie = MaskToken(session?.AccessToken);
+        OAuthExpiryText = oauth switch
+        {
+            null => string.Empty,
+            { HasKnownExpiry: true } => string.Format(Resources.Resources.Editor067_OAuthExpiry, oauth.ExpiresAt.ToLocalTime()),
+            _ => Resources.Resources.Editor068_ExpiryUnavailable
+        };
+        HasOAuthToken = oauth is not null;
+        HasSessionCookie = session is not null;
+    }
+
+    private static string MaskToken(string value)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return string.Empty;
+        }
+        return value.Length > 8 ? value[..4] + "…" + value[^4..] : "••••";
     }
 
     [RelayCommand]
@@ -104,7 +154,6 @@ public sealed partial class EditorViewModel : ViewModelBase
         if (RegexUtil.MD5().IsMatch(PoeSessId))
         {
             _tokenService.TryInitToken(PoeSessId, useCustom: true);
-            _taskBarVm.RefreshAuthenticationState();
 
             var validity = _tokenService.CustomToken is not null;
             if (validity)
@@ -120,17 +169,36 @@ public sealed partial class EditorViewModel : ViewModelBase
     }
 
     [RelayCommand]
+    private void DeleteToken(bool useCustom)
+    {
+        if (_tokenService.DeleteToken(useCustom) && useCustom)
+        {
+            RefreshTradeClientAfterRemoval(sessionRemoved: true);
+        }
+    }
+
+    [RelayCommand]
     private void RemovePoeId(object commandParameter)
     {
         var auth = _tokenService.CacheToken is not null ? "\n" + Resources.Resources.Editor059_OAuthRemoved : string.Empty;
-        var poeid = _tokenService.CustomToken is not null ? "\n" + Resources.Resources.Editor060_CookieRemoved : string.Empty;
+        var hadSessionCookie = _tokenService.CustomToken is not null;
+        var poeid = hadSessionCookie ? "\n" + Resources.Resources.Editor060_CookieRemoved : string.Empty;
         _tokenService.ClearTokens();
-        _net.InitTradeClient(_dm.Config.Options.TimeoutTradeApi); // session cookie removed
+        RefreshTradeClientAfterRemoval(hadSessionCookie);
         
         _message.Show(string.Format(Resources.Resources.Editor061_AllTokensRemoved, auth, poeid)
             , Resources.Resources.Editor062_TokenRemoval, MessageStatus.Information);
 
         PoeSessId = string.Empty;
+    }
+
+    private void RefreshTradeClientAfterRemoval(bool sessionRemoved)
+    {
+        _net.InitTradeClient(_dm.Config.Options.TimeoutTradeApi);
+        if (sessionRemoved)
+        {
+            _live.StopAll();
+        }
     }
     /*
     [RelayCommand]

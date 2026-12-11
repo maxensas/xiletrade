@@ -4106,6 +4106,24 @@ Send it again with the Xiletrade Sync browser extension: Settings &gt; Extension
   <data name="Editor062_TokenRemoval" xml:space="preserve">
     <value>Token removal</value>
   </data>
+  <data name="Editor063_ReceivedTokens" xml:space="preserve">
+    <value>Received tokens</value>
+  </data>
+  <data name="Editor064_OAuthToken" xml:space="preserve">
+    <value>OAuth token</value>
+  </data>
+  <data name="Editor065_SessionCookie" xml:space="preserve">
+    <value>Session cookie (POESESSID)</value>
+  </data>
+  <data name="Editor066_DeleteToken" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Editor067_OAuthExpiry" xml:space="preserve">
+    <value>Expires {0:g}</value>
+  </data>
+  <data name="Editor068_ExpiryUnavailable" xml:space="preserve">
+    <value>Expiry unavailable</value>
+  </data>
   <data name="Ui001_TradeDataUnavailable" xml:space="preserve">
     <value>Unable to retrieve data from the official trade website.</value>
   </data>

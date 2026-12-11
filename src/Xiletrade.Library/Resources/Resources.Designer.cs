@@ -9287,6 +9287,60 @@ namespace Xiletrade.Library.Resources {
         }
 
         /// <summary>
+        ///   Localized string similar to => Received tokens.
+        /// </summary>
+        public static string Editor063_ReceivedTokens {
+            get {
+                return ResourceManager.GetString("Editor063_ReceivedTokens", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => OAuth token.
+        /// </summary>
+        public static string Editor064_OAuthToken {
+            get {
+                return ResourceManager.GetString("Editor064_OAuthToken", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Session cookie (POESESSID).
+        /// </summary>
+        public static string Editor065_SessionCookie {
+            get {
+                return ResourceManager.GetString("Editor065_SessionCookie", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Delete.
+        /// </summary>
+        public static string Editor066_DeleteToken {
+            get {
+                return ResourceManager.GetString("Editor066_DeleteToken", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Expires {0:g}.
+        /// </summary>
+        public static string Editor067_OAuthExpiry {
+            get {
+                return ResourceManager.GetString("Editor067_OAuthExpiry", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Expiry unavailable.
+        /// </summary>
+        public static string Editor068_ExpiryUnavailable {
+            get {
+                return ResourceManager.GetString("Editor068_ExpiryUnavailable", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Localized string similar to => Unable to retrieve data from the official trade website..
         /// </summary>
         public static string Ui001_TradeDataUnavailable {

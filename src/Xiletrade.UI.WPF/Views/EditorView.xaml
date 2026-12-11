@@ -313,6 +313,38 @@
                         <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor052_CookieExplanation}" Margin="20,300,0,0" />
                         <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor053_CookieExpiry}" Margin="20,320,0,0" />
                         <TextBlock HorizontalAlignment="Left" VerticalAlignment="Top" Text="{ext:Localization Editor054_NoBrowser}" Margin="20,340,0,0" />
+                        <StackPanel HorizontalAlignment="Left" VerticalAlignment="Top" Margin="20,375,0,0"
+                                    Grid.IsSharedSizeScope="True"
+                                    Visibility="{Binding HasReceivedTokens, Converter={StaticResource bool2VisibilityConverter}}">
+                            <TextBlock Text="{ext:Localization Editor063_ReceivedTokens}" FontWeight="Bold"/>
+                            <Grid Margin="0,8,0,0"
+                                  Visibility="{Binding HasOAuthToken, Converter={StaticResource bool2VisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="TokenType"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="TokenValue"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="TokenExpiry"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{ext:Localization Editor064_OAuthToken}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                                <TextBlock Grid.Column="1" Text="{Binding MaskedOAuthToken}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                                <TextBlock Grid.Column="2" Text="{Binding OAuthExpiryText}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                                <Button Grid.Column="3" Content="{ext:Localization Editor066_DeleteToken}"
+                                        Command="{Binding DeleteTokenCommand}" CommandParameter="{StaticResource False}"/>
+                            </Grid>
+                            <Grid Margin="0,8,0,0"
+                                  Visibility="{Binding HasSessionCookie, Converter={StaticResource bool2VisibilityConverter}}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="TokenType"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="TokenValue"/>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="TokenExpiry"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{ext:Localization Editor065_SessionCookie}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                                <TextBlock Grid.Column="1" Text="{Binding MaskedSessionCookie}" VerticalAlignment="Center" Margin="0,0,20,0"/>
+                                <Button Grid.Column="3" Content="{ext:Localization Editor066_DeleteToken}"
+                                        Command="{Binding DeleteTokenCommand}" CommandParameter="{StaticResource True}"/>
+                            </Grid>
+                        </StackPanel>
                         <Button Content="{ext:Localization Editor055_TestOAuth}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="900,75,0,0" Width="132" Height="26" FontSize="14" ToolTip="{ext:Localization Editor003_Test}" Visibility="Collapsed" d:Visibility="Visible"/>
                     </Grid>
                 </TabItem>

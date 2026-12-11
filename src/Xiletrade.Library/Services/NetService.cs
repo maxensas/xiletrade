@@ -19,10 +19,12 @@ public class NetService : INetService
 {
     private readonly ITokenService _token;
     private readonly DataManagerService _dm;
+    private readonly Func<SocketsHttpHandler, HttpClient> _createTradeClient;
 
     private const string USERAGENT = "User-Agent";
 
     // cookies of the trade client (session of the user), shared with the websockets of the trade site
+    private readonly Lock _tradeClientGate = new();
     private CookieContainer _tradeCookies;
     private const int MAX_CONCURRENT_REQUEST = 5;
 
@@ -70,9 +72,16 @@ public class NetService : INetService
 
     public NetService(ILogger<NetService> logger, ITokenService token, 
         DataManagerService dm)
+        : this(logger, token, dm, static handler => new HttpClient(handler))
+    {
+    }
+
+    internal NetService(ILogger<NetService> logger, ITokenService token, DataManagerService dm,
+        Func<SocketsHttpHandler, HttpClient> createTradeClient)
     {
         _token = token;
         _dm = dm;
+        _createTradeClient = createTradeClient;
 
         _default.DefaultRequestHeaders.Add(USERAGENT, Strings.Net.UserAgent);
         _update.DefaultRequestHeaders.Add(USERAGENT, Strings.Net.UserAgent);
@@ -90,23 +99,26 @@ public class NetService : INetService
 
     public void InitTradeClient(int timeout)
     {
-        if (timeout >= 5 && timeout <= 120)
+        HttpClient old;
+        lock (_tradeClientGate)
         {
+            old = Trade;
+            var clientTimeout = timeout is >= 5 and <= 120
+                ? TimeSpan.FromSeconds(timeout)
+                : old?.Timeout ?? TimeSpan.FromSeconds(10);
             var handler = new SocketsHttpHandler { PooledConnectionIdleTimeout = TimeSpan.FromMilliseconds(200) };
-            _tradeCookies = TryAddCookie(handler) ? handler.CookieContainer : null;
-            var client = new HttpClient(handler)
-            {
-                Timeout = TimeSpan.FromSeconds(timeout)
-            };
+            var cookies = TryAddCookie(handler) ? handler.CookieContainer : null;
+            var client = _createTradeClient(handler);
+            client.Timeout = clientTimeout;
             client.DefaultRequestHeaders.Add(USERAGENT, Strings.Net.UserAgent);
             client.DefaultRequestHeaders.ConnectionClose = true;
 
-            var old = Trade;
+            _tradeCookies = cookies;
             Trade = client;
-            if (old is not null)
-            {
-                _ = DisposeLaterAsync(old);
-            }
+        }
+        if (old is not null)
+        {
+            _ = DisposeLaterAsync(old);
         }
     }
 
@@ -178,8 +190,7 @@ public class NetService : INetService
     public virtual async Task<byte[]> SendHTTPBytes(ReadOnlyMemory<byte> json, string urlString, Client idClient, bool isXml = false, string referer = null)
     {
         var result = Array.Empty<byte>();
-        var client = GetClient(idClient);
-        var isTrade = client == Trade;
+        var isTrade = idClient is Client.Trade or Client.Xiletrade;
 
         await _throttle.WaitAsync();
         try
@@ -219,7 +230,20 @@ public class NetService : INetService
                 _fetchLimit.OnSent(); // counted at once : the requests waiting for their response included
             }
 
-            using var response = await client.SendAsync(request).ConfigureAwait(false);
+            Task<HttpResponseMessage> sendTask;
+            if (isTrade)
+            {
+                // Select and start with the current client after waiting for a throttle slot.
+                lock (_tradeClientGate)
+                {
+                    sendTask = Trade.SendAsync(request);
+                }
+            }
+            else
+            {
+                sendTask = GetClient(idClient).SendAsync(request);
+            }
+            using var response = await sendTask.ConfigureAwait(false);
             if (isTrade)
             {
                 UpdateRateLimit(response);
@@ -268,7 +292,10 @@ public class NetService : INetService
         var uri = new Uri(urlString);
         var socket = new ClientWebSocket();
         var options = socket.Options;
-        options.Cookies = _tradeCookies ?? new CookieContainer(); // no session : refused by the server
+        lock (_tradeClientGate)
+        {
+            options.Cookies = _tradeCookies ?? new CookieContainer(); // no session : refused by the server
+        }
         options.CollectHttpResponseDetails = true; // status of a refused connection
         options.SetRequestHeader("Origin", "https://" + uri.Host);
         options.SetRequestHeader(USERAGENT, Strings.Net.UserAgent);
