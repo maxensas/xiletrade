@@ -62,7 +62,7 @@ public sealed class LinuxInputService : IInputService, IDisposable
         {
             var isPoeFocused = _desktop.IsPoeFocused();
 
-            if (_desktop.IsWindowOpened(Strings.WindowName.Config))
+            if (_view.IsVisibleConfigView())
             {
                 if (!_configViewOpened)
                 {
@@ -113,7 +113,13 @@ public sealed class LinuxInputService : IInputService, IDisposable
 
     private void OnRegisterTimerElapsed(object sender, EventArgs e) => _ui.Invoke(_inputHandler);
 
-    public void EnableHotkeys() => InstallRegisterHotKey();
+    public void EnableHotkeys()
+    {
+        if (!_view.IsVisibleConfigView())
+        {
+            InstallRegisterHotKey();
+        }
+    }
 
     public void DisableHotkeys() => RemoveRegisterHotKey(true);
 
@@ -187,5 +193,5 @@ public sealed class LinuxInputService : IInputService, IDisposable
         }
     }
 
-    private bool IsXiletradeWindowOpened() => _view.IsVisibleMainView() || _desktop.IsXiletradeWindowOpened();
+    private bool IsXiletradeWindowOpened() => _view.IsVisibleMainView() || _view.IsVisibleAuxiliaryView();
 }

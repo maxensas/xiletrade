@@ -86,7 +86,7 @@
                     </Grid>
                 </Button.Content>
             </Button>
-            <TextBlock Text="{ext:Localization Config001_lbSettings}" Foreground="{StaticResource ForegroundBrush}" 
+            <TextBlock Text="{ext:Localization Config001_lbSettings}" Foreground="{StaticResource ForegroundBrush}"
                        FontWeight="Bold" HorizontalAlignment="Center" Margin="0,6,0,0" VerticalAlignment="Top"/>
             <Grid Margin="0,30,0,0" HorizontalAlignment="Center" VerticalAlignment="Top">
                 <TabControl Width="740" Height="490" HorizontalAlignment="Left" VerticalAlignment="Top">
@@ -98,10 +98,10 @@
                     <TabItem x:Name="tabGeneral" Header="{ext:Localization Config005_tabGeneral}" Margin="0,1,0,-1" d:IsSelected="True" Tag="BlueForeground">
                         <Grid Cursor="">
                             <!--<Label Visibility="Collapsed" x:Name="lbPref" Content="{ext:Localization Config009_lbPref}" BorderThickness="0" Height="27" Margin="5,8,463,335" FontWeight="Bold"/>-->
-                            <TextBlock Margin="10,72,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" 
+                            <TextBlock Margin="10,72,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
                                        Text="{ext:Localization Config011_lbLeague}" ToolTip="{ext:Localization Config049_lbLeagueTip}" Style="{StaticResource TextBlockTitle}"/>
-                            <ComboBox ToolTip="{ext:Localization Config159_cbGameConfigTip}" Margin="15,95,0,0" 
-                                      Width="32" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" HorizontalContentAlignment="Left" 
+                            <ComboBox ToolTip="{ext:Localization Config159_cbGameConfigTip}" Margin="15,95,0,0"
+                                      Width="32" Height="26" VerticalAlignment="Top" HorizontalAlignment="Left" HorizontalContentAlignment="Left"
                                       d:SelectedIndex="0" SelectedIndex="{Binding General.GameIndex}">
                                 <ComboBoxItem>
                                     <Image Height="22" Width="22" Source="{StaticResource Poe1}"/>
@@ -113,20 +113,27 @@
 
                             <ComboBox Margin="56,95,0,0" Height="26" Width="140" HorizontalAlignment="Left" VerticalAlignment="Top" HorizontalContentAlignment="Center" ToolTip="{ext:Localization Config049_lbLeagueTip}" ItemsSource="{Binding General.League}" SelectedIndex="{Binding General.LeagueIndex}" Cursor="Hand"/>
 
-                            <Button Content="{ext:Localization Config207_Manager}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="347,1,0,0" Width="61" ToolTip="{ext:Localization Config208_ManagerTip}" Command="{Binding OpenEditorCommand}" Visibility="{Binding General.DevMode, Converter={StaticResource bool2VisibilityConverter}}" Panel.ZIndex="1"/>
-                            <Button d:Content="All" Content="{ext:Localization Main082_lbCheckAll}" IsEnabled="{Binding General.BtnUpdateEnable}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="412,1,0,0" Width="30" ToolTip="{ext:Localization Config209_UpdateAllTip}" Command="{Binding UpdateFiltersCommand}" Visibility="{Binding General.DevMode, Converter={StaticResource bool2VisibilityConverter}}" CommandParameter="all" Panel.ZIndex="1"/>
-                            <Button x:Name="btnUpdate" IsEnabled="{Binding General.BtnUpdateEnable}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="446,1,0,0" Width="90" ToolTip="{ext:Localization Config048_btnUpdateTip}" Command="{Binding UpdateFiltersCommand}" Panel.ZIndex="1">
-                                <Button.Style>
-                                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
-                                        <Setter Property="Content" Value="{ext:Localization Config010_btnUpdate}"/>
-                                        <Style.Triggers>
-                                            <Trigger Property="IsEnabled" Value="False">
-                                                <Setter Property="Content" Value="Loading ..."/>
-                                            </Trigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Button.Style>
-                            </Button>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,196,0" Panel.ZIndex="1">
+                                <Button Content="{ext:Localization Config207_Manager}" MinWidth="61" Margin="0,0,4,0"
+                                        ToolTip="{ext:Localization Config208_ManagerTip}" Command="{Binding OpenEditorCommand}"
+                                        Visibility="{Binding General.DevMode, Converter={StaticResource bool2VisibilityConverter}}"/>
+                                <Button Content="{ext:Localization Main082_lbCheckAll}" MinWidth="30" Margin="0,0,4,0"
+                                        ToolTip="{ext:Localization Config209_UpdateAllTip}" Command="{Binding UpdateFiltersCommand}" CommandParameter="all"
+                                        IsEnabled="{Binding General.BtnUpdateEnable}" Visibility="{Binding General.DevMode, Converter={StaticResource bool2VisibilityConverter}}"/>
+                                <Button MinWidth="90" ToolTip="{ext:Localization Config048_btnUpdateTip}"
+                                        Command="{Binding UpdateFiltersCommand}" IsEnabled="{Binding General.BtnUpdateEnable}">
+                                    <Button.Style>
+                                        <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
+                                            <Setter Property="Content" Value="{ext:Localization Config010_btnUpdate}"/>
+                                            <Style.Triggers>
+                                                <Trigger Property="IsEnabled" Value="False">
+                                                    <Setter Property="Content" Value="Loading ..."/>
+                                                </Trigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </StackPanel>
                             <DockPanel Margin="0,2,0,0" HorizontalAlignment="Right" VerticalAlignment="Top" ToolTip="{ext:Localization Config210_DeveloperModeTip}">
                                 <TextBlock Margin="0,-1,2,0" Text="{ext:Localization Config023_tbDev}" Foreground="{StaticResource DisabledForegroundBrush}"/>
                                 <CheckBox RenderTransformOrigin="0.357,1.269" IsChecked="{Binding General.DevMode}"/>

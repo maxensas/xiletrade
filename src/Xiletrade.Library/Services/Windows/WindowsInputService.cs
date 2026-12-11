@@ -63,7 +63,7 @@ public sealed class WindowsInputService : IInputService
                 _capturingMouse = false;
             }
 
-            if (Native.FindWindow(null, Strings.WindowName.Config).ToInt32() is not 0)
+            if (_view.IsVisibleConfigView())
             {
                 if (!_configViewOpened)
                 {
@@ -126,7 +126,13 @@ public sealed class WindowsInputService : IInputService
         WeakReferenceMessenger.Default.Send(new GameFocusMessage(hasFocus));
     }
 
-    public void EnableHotkeys() => InstallRegisterHotKey();
+    public void EnableHotkeys()
+    {
+        if (!_view.IsVisibleConfigView())
+        {
+            InstallRegisterHotKey();
+        }
+    }
 
     private void InstallRegisterHotKey()
     {
@@ -193,21 +199,5 @@ public sealed class WindowsInputService : IInputService
         }
     }
 
-    private bool IsXiletradeWindowOpened()
-    {
-        if (_view.IsVisibleMainView())
-        {
-            return true;
-        }
-
-        foreach (var win in Strings.WindowName.XiletradeWindowList)
-        {
-            nint findHwnd = Native.FindWindow(null, win);
-            if (findHwnd.ToInt32() > 0)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
+    private bool IsXiletradeWindowOpened() => _view.IsVisibleMainView() || _view.IsVisibleAuxiliaryView();
 }

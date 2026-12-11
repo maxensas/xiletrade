@@ -24,6 +24,15 @@ public class UpdaterLocalizationTests
     }
 
     [Theory]
+    [InlineData("""{"Options":{"Language":6}}""")]
+    [InlineData("""{"options":{"language":6,},}""")]
+    public void Updater_accepts_the_same_config_syntax_as_the_main_app(string json)
+    {
+        WithConfig(json, folder =>
+            Assert.Equal("Готово", UpdaterLocalization.FromInstallFolder(folder).Get("Finished")));
+    }
+
+    [Theory]
     [InlineData(null)]
     [InlineData("")]
     [InlineData("{")]

@@ -19,6 +19,8 @@ public interface IViewManager
 
     void ShowMainView();
     bool IsVisibleMainView();
+    bool IsVisibleConfigView();
+    bool IsVisibleAuxiliaryView();
     void CloseMainView();
     void ShowConfigView();
     void ShowEditorView();

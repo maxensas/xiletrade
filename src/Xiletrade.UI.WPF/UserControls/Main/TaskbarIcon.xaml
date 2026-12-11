@@ -6,26 +6,25 @@
              xmlns:tb="http://www.hardcodet.net/taskbar"
              xmlns:t="clr-namespace:Xiletrade.Library.ViewModels.TaskBar;assembly=Xiletrade.Library"
              xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
-             xmlns:local="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              mc:Ignorable="d" 
              d:DesignHeight="50" d:DesignWidth="50"
              d:DataContext="{d:DesignInstance Type=t:TaskBarViewModel}">
     <tb:TaskbarIcon IconSource="{StaticResource AppIcon}" Visibility="Visible" DoubleClickCommand="{Binding OpenConfigCommand}">
         <tb:TaskbarIcon.ContextMenu>
             <!-- fix for hardcodet ContextMenu binding issue -->
-            <ContextMenu Placement="Mouse" 
-                         DataContext="{Binding Path=(tb:TaskbarIcon.ParentTaskbarIcon).DataContext, RelativeSource={RelativeSource Self}}" 
+            <ContextMenu Placement="Mouse"
+                         DataContext="{Binding Path=(tb:TaskbarIcon.ParentTaskbarIcon).DataContext, RelativeSource={RelativeSource Self}}"
                          d:DataContext="{d:DesignInstance Type=t:TaskBarViewModel}" Padding="8" HorizontalContentAlignment="Center">
-                <MenuItem Command="{Binding AuthenticateApplicationCommand}" 
-                          ToolTip="{ext:Localization Main243_AuthenticateTip}" 
-                          Visibility="{Binding Authenticated, Converter={StaticResource inverseBool2VisibilityConverter}}" 
+                <MenuItem Command="{Binding AuthenticateApplicationCommand}"
+                          ToolTip="{ext:Localization Main243_AuthenticateTip}"
+                          Visibility="{Binding Authenticated, Converter={StaticResource inverseBool2VisibilityConverter}}"
                           Height="28"
                           CommandParameter="authenticate" IsEnabled="{Binding Authentication}">
                     <MenuItem.Header>
                         <TextBlock Text="{ext:Localization Main242_NotAuthenticated}" VerticalAlignment="Center"/>
                     </MenuItem.Header>
                     <MenuItem.Icon>
-                        <Image Width="16" Height="16" Source="{StaticResource ImgShieldSvg}" />
+                        <Image Width="16" Height="16" Source="{StaticResource TrayAuthenticateIcon}" />
                     </MenuItem.Icon>
                 </MenuItem>
                 <Separator Visibility="{Binding Authenticated, Converter={StaticResource inverseBool2VisibilityConverter}}" Margin="0,0,0,8" />
@@ -35,7 +34,7 @@
                         <TextBlock Text="{ext:Localization Main147_TraySettings}" VerticalAlignment="Center"/>
                     </MenuItem.Header>
                     <MenuItem.Icon>
-                        <Image Width="16" Height="16" Source="{StaticResource ImgSettingsSvg}" VerticalAlignment="Top"/>
+                        <Image Width="16" Height="16" Source="{StaticResource TraySettingsIcon}" VerticalAlignment="Top"/>
                     </MenuItem.Icon>
                 </MenuItem>
                 <MenuItem Height="28"
@@ -44,7 +43,7 @@
                         <TextBlock Text="{ext:Localization Main148_TrayClose}" VerticalAlignment="Center"/>
                     </MenuItem.Header>
                     <MenuItem.Icon>
-                        <Image Width="16" Height="16" Source="{StaticResource ImgCloseSvg}" />
+                        <Image Width="16" Height="16" Source="{StaticResource TrayExitIcon}" />
                     </MenuItem.Icon>
                 </MenuItem>
             </ContextMenu>
