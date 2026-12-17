@@ -1912,6 +1912,9 @@ General tab: check "Dev", then Manager &gt; Authentication.</comment>
   <data name="ItemClass_bucklers" xml:space="preserve">
     <value>バックラー</value>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>タージ</value>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>槍</value>
   </data>
@@ -2019,6 +2022,9 @@ General tab: check "Dev", then Manager &gt; Authentication.</comment>
   </data>
   <data name="ItemClass_viscera" xml:space="preserve">
     <value>臓器</value>
+  </data>
+  <data name="ItemClass_coin" xml:space="preserve">
+    <value>コイン</value>
   </data>
   <data name="Main001_PriceSelect" xml:space="preserve">
     <value>通貨を選択:

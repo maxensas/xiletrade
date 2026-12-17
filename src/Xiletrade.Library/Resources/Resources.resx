@@ -2101,6 +2101,10 @@ General tab: check "Dev", then Manager &gt; Authentication.</comment>
     <value>Bucklers</value>
     <comment>Bucklers</comment>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>Targes</value>
+    <comment>Targes</comment>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>Spears</value>
     <comment>Spears</comment>
@@ -2244,6 +2248,10 @@ General tab: check "Dev", then Manager &gt; Authentication.</comment>
   <data name="ItemClass_viscera" xml:space="preserve">
     <value>Viscera</value>
     <comment>Viscera</comment>
+  </data>
+  <data name="ItemClass_coin" xml:space="preserve">
+    <value>Coin</value>
+    <comment>Coin</comment>
   </data>
   <data name="Main001_PriceSelect" xml:space="preserve">
     <value>Select currencies :

@@ -153,7 +153,7 @@ internal sealed class JsonDataFactory : JsonDataFactoryBase<JsonData>
 
     private static TypeF GetTypeFilters(XiletradeItem xItem, ItemData item)
     {
-        var category = item.Flag.GetItemCategoryApi();
+        var category = item.Flag.GetItemCategoryApi(item.IsPoe2);
         var isCategory = category.Length > 0;
 
         var rarityEn = GetEnglishRarity(xItem.Rarity);

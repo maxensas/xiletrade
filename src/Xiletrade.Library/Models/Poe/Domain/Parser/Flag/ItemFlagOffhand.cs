@@ -16,7 +16,8 @@ namespace Xiletrade.Library.Models.Poe.Domain.Parser.Flag
         {
             Quivers = itemClass.Contain(Resources.Resources.ItemClass_quivers);
 
-            Shield = itemClass.Contain(Resources.Resources.ItemClass_shields);
+            Shield = itemClass.Contain(Resources.Resources.ItemClass_shields)
+                || itemClass.Contain(Resources.Resources.ItemClass_targes);
             Bucklers = itemClass.Contain(Resources.Resources.ItemClass_bucklers);
             Focus = itemClass.StartWith(Resources.Resources.ItemClass_foci);
         }

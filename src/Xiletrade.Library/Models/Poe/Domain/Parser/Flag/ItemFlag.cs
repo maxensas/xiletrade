@@ -55,6 +55,7 @@ public sealed record ItemFlag
     internal bool Contracts { get; }
     internal bool Breachstone { get; }
     internal bool Viscera { get; }
+    internal bool ProsperoCoin { get; }
 
     // other flags
     internal bool AllflameEmber { get; }
@@ -103,6 +104,7 @@ public sealed record ItemFlag
         Contracts = itemClass.Contain(Resources.Resources.ItemClass_contracts);
         Breachstone = itemClass.Contain(Resources.Resources.ItemClass_breachstones);
         Viscera = itemClass.Contain(Resources.Resources.ItemClass_viscera);
+        ProsperoCoin = itemClass.SequenceEqual(Resources.Resources.ItemClass_coin); // equality: 'Trial Coins' starts with the same word in some languages (ru, es, pt)
 
         Rarity = new(itemRarity);
         Jewel = new(itemClass, itemType);
@@ -128,7 +130,7 @@ public sealed record ItemFlag
     /// Get item category used for trade api.
     /// </summary>
     /// <returns></returns>
-    internal string GetItemCategoryApi()
+    internal string GetItemCategoryApi(bool isPoe2 = false)
     {
         return
             //weapon
@@ -138,7 +140,7 @@ public sealed record ItemFlag
             : Weapon.OneHandAxes ? "weapon.oneaxe" : Weapon.OneHandMaces ? "weapon.onemace"
             : Weapon.TwoHandAxes ? "weapon.twoaxe" : Weapon.TwoHandMaces ? "weapon.twomace"
             : Weapon.TwoHandSwords ? "weapon.twosword" : Weapon.Claws ? "weapon.claw"
-            : Weapon.RuneDaggers ? "weapon.runedagger" : Weapon.Daggers ? "weapon.basedagger"
+            : Weapon.RuneDaggers ? "weapon.runedagger" : Weapon.Daggers ? (isPoe2 ? "weapon.dagger" : "weapon.basedagger")
             : Weapon.Bows ? "weapon.bow" : Weapon.FishingRods ? "weapon.rod" : Weapon.Crossbows ? "weapon.crossbow"
             : Weapon.Traps ? "weapon.trap" : Weapon.Flails ? "weapon.flail" : Weapon.Talismans ? "weapon.talisman" 
             : Weapon.IsWeapon ? "weapon" 
@@ -162,7 +164,7 @@ public sealed record ItemFlag
             : Slot.Flask ? "flask" : Gem.IsGem ? "gem" : Sentinel ? "sentinel" : Slot.Tincture ? "tincture"
             : SanctumRelic ? "sanctum.relic" : Area.SanctumResearch ? "sanctum.research" : Corpses ? "corpse"
             : Wombgift ? "wombgift" : Graft ? "graft" : Viscera ? "viscera"
-            : Area.Ultimatum || PinnacleKeys || Slot.Charm || Area.Logbook || Gem.Uncut || VaultKeys ? string.Empty
+            : Area.Ultimatum || PinnacleKeys || Slot.Charm || Area.Logbook || Gem.Uncut || VaultKeys || ProsperoCoin ? string.Empty
             : Pieces ? "currency.piece" : Currency || StackableCurrency ? "currency"
             : string.Empty; 
     }

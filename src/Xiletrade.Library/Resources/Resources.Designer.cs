@@ -4592,6 +4592,15 @@ namespace Xiletrade.Library.Resources {
         }
 		
 		/// <summary>
+        ///   Localized string similar to => Targes.
+        /// </summary>
+        public static string ItemClass_targes {
+            get {
+                return ResourceManager.GetString("ItemClass_targes", resourceCulture);
+            }
+        }
+		
+		/// <summary>
         ///   Localized string similar to => Spears.
         /// </summary>
         public static string ItemClass_spears {
@@ -4912,6 +4921,15 @@ namespace Xiletrade.Library.Resources {
         public static string ItemClass_viscera {
             get {
                 return ResourceManager.GetString("ItemClass_viscera", resourceCulture);
+            }
+        }
+		
+		/// <summary>
+        ///   Localized string similar to => Coin.
+        /// </summary>
+        public static string ItemClass_coin {
+            get {
+                return ResourceManager.GetString("ItemClass_coin", resourceCulture);
             }
         }
 		
