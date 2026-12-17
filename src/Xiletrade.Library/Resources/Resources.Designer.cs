@@ -4924,6 +4924,15 @@ namespace Xiletrade.Library.Resources {
             }
         }
 		
+		/// <summary>
+        ///   Localized string similar to => Coin.
+        /// </summary>
+        public static string ItemClass_coin {
+            get {
+                return ResourceManager.GetString("ItemClass_coin", resourceCulture);
+            }
+        }
+		
         /// <summary>
         ///   Localized string similar to => Select currencies :
         ///GET and PAY.

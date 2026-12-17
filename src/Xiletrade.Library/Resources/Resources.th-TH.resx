@@ -1719,6 +1719,9 @@
   <data name="ItemClass_viscera" xml:space="preserve">
     <value>อวัยวะ</value>
   </data>
+  <data name="ItemClass_coin" xml:space="preserve">
+    <value>เหรียญ</value>
+  </data>
   <data name="Main001_PriceSelect" xml:space="preserve">
     <value>เลือกสกุลเงิน:
 รับและจ่าย</value>

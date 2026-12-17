@@ -1837,6 +1837,10 @@
   <data name="ItemClass_viscera" xml:space="preserve">
     <value>内脏</value>
   </data>
+  <data name="ItemClass_coin" xml:space="preserve">
+    <value>Coin</value>
+    <comment>TO translate</comment>
+  </data>
   <data name="Main001_PriceSelect" xml:space="preserve">
     <value>选择货币：
 取款并付款</value>

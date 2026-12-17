@@ -2249,6 +2249,10 @@ General tab: check "Dev", then Manager &gt; Authentication.</comment>
     <value>Viscera</value>
     <comment>Viscera</comment>
   </data>
+  <data name="ItemClass_coin" xml:space="preserve">
+    <value>Coin</value>
+    <comment>Coin</comment>
+  </data>
   <data name="Main001_PriceSelect" xml:space="preserve">
     <value>Select currencies :
 GET and PAY</value>

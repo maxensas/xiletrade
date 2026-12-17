@@ -1711,6 +1711,9 @@ Pestaña General: marca «Dev» y luego Manager &gt; Authentication.</value>
   <data name="ItemClass_viscera" xml:space="preserve">
     <value>Víscera</value>
   </data>
+  <data name="ItemClass_coin" xml:space="preserve">
+    <value>Moneda</value>
+  </data>
   <data name="Main001_PriceSelect" xml:space="preserve">
     <value>Seleccionar monedas:
 OBTENER Y PAGAR</value>
