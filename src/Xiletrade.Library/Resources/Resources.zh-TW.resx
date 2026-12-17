@@ -1670,6 +1670,9 @@
   <data name="ItemClass_bucklers" xml:space="preserve">
     <value>輕盾</value>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>圓盾</value>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>長鋒</value>
   </data>

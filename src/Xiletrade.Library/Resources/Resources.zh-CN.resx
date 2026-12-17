@@ -1722,6 +1722,10 @@
   <data name="ItemClass_bucklers" xml:space="preserve">
     <value>轻盾</value>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>Targes</value>
+    <comment>TO translate</comment>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>战矛</value>
   </data>

@@ -4592,6 +4592,15 @@ namespace Xiletrade.Library.Resources {
         }
 		
 		/// <summary>
+        ///   Localized string similar to => Targes.
+        /// </summary>
+        public static string ItemClass_targes {
+            get {
+                return ResourceManager.GetString("ItemClass_targes", resourceCulture);
+            }
+        }
+		
+		/// <summary>
         ///   Localized string similar to => Spears.
         /// </summary>
         public static string ItemClass_spears {

@@ -1600,6 +1600,9 @@ Pestaña General: marca «Dev» y luego Manager &gt; Authentication.</value>
   <data name="ItemClass_bucklers" xml:space="preserve">
     <value>Broqueles</value>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>Targes</value>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>Lanzas</value>
   </data>

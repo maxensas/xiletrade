@@ -1608,6 +1608,9 @@
   <data name="ItemClass_bucklers" xml:space="preserve">
     <value>บัคเลอร์</value>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>ทาร์จ</value>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>หอก</value>
   </data>

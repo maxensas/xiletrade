@@ -1599,6 +1599,9 @@ POE 게임 창이 활성화된 경우에만 작동합니다.</value>
   <data name="ItemClass_bucklers" xml:space="preserve">
     <value>버클러</value>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>타지</value>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>창</value>
   </data>

@@ -1598,6 +1598,9 @@
   <data name="ItemClass_bucklers" xml:space="preserve">
     <value>Баклеры</value>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>Тарджеты</value>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>Копья</value>
   </data>

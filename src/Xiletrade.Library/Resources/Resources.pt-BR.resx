@@ -1599,6 +1599,9 @@ Aba Gerais: marque "Dev" e depois Manager &gt; Authentication.</value>
   <data name="ItemClass_bucklers" xml:space="preserve">
     <value>Broquéis</value>
   </data>
+  <data name="ItemClass_targes" xml:space="preserve">
+    <value>Tarjas</value>
+  </data>
   <data name="ItemClass_spears" xml:space="preserve">
     <value>Lanças</value>
   </data>
