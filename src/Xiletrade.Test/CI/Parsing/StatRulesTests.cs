@@ -714,6 +714,11 @@ public class StatRulesTests
             {
                 entrie.ID = "explicit.stat_889691035" /* Strings.StatPoe2.AsPerDex2 */;
             }
+            if (entrie.ID.EndWith("stat_587431675" /* critical hit chance (global) */))
+            {
+                var kind = entrie.ID.AsSpan().FirstPartIncluding('.');
+                entrie.ID = kind.ToString() + "stat_2375316951" /* critical hit chance (local, weapons) */;
+            }
             if (entrie.ID.EndWith("stat_1379411836" /* Strings.StatPoe2.AllAttributes1 */))
             {
                 var kind = entrie.ID.AsSpan().FirstPartIncluding('.');
@@ -737,6 +742,11 @@ public class StatRulesTests
             if (entrie.ID is "explicit.stat_889691035" /* Strings.StatPoe2.AsPerDex2 */ or "explicit.stat_2241560081" /* Strings.StatPoe2.AsPerDex3 */)
             {
                 entrie.ID = "explicit.stat_720908147" /* Strings.StatPoe2.AsPerDex1 */;
+            }
+            if (entrie.ID.EndWith("stat_2375316951" /* critical hit chance (local, weapons) */))
+            {
+                var kind = entrie.ID.AsSpan().FirstPartIncluding('.');
+                entrie.ID = kind.ToString() + "stat_587431675" /* critical hit chance (global) */;
             }
             if (entrie.ID.EndWith("stat_2897413282" /* Strings.StatPoe2.AllAttributes2 */))
             {
