@@ -23,6 +23,7 @@ public static partial class Strings
         internal const string Idol = "Idol";
         internal const string Verisium = "Verisium";
         internal const string Vaal = "Vaal";
+        internal const string Forgemarks = "Forgemarks"; // Forgemarks & Bloodmarks
 
         internal static string GetCategory(string curClass, string curId)
         {

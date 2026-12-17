@@ -57,6 +57,7 @@ internal sealed record NinjaInfoExchangeTwo : NinjaInfoBase
                     : Strings.NinjaTypeTwo.Ritual // Omens
                 : item.IdCurrency is Strings.CurrencyTypePoe2.LineageSupportGems ? Strings.NinjaTypeTwo.LineageSupportGems
                 : item.IdCurrency is Strings.CurrencyTypePoe2.Verisium ? Strings.NinjaTypeTwo.Verisium
+                : item.IdCurrency is Strings.CurrencyTypePoe2.Forgemarks ? Strings.NinjaTypeTwo.Forgemarks // Forgemarks & Bloodmarks
                 : string.Empty;
     }
 
@@ -94,6 +95,7 @@ internal sealed record NinjaInfoExchangeTwo : NinjaInfoBase
             : Type is Strings.NinjaTypeTwo.LineageSupportGems ? "lineage-support-gems"
             : Type is Strings.NinjaTypeTwo.Idols ? "idols"
             : Type is Strings.NinjaTypeTwo.Verisium ? "verisium"
+            : Type is Strings.NinjaTypeTwo.Forgemarks ? "forgemarks-and-bloodmarks"
             : string.Empty;
     }
 

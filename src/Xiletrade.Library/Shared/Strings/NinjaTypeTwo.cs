@@ -19,6 +19,7 @@ public static partial class Strings
         internal const string Ritual = "Ritual"; // Omens
         internal const string Idols = "Idols";
         internal const string Verisium = "Verisium";
+        internal const string Forgemarks = "Forgemarks"; // Forgemarks & Bloodmarks
 
         internal static readonly string[] ExchangeNames =
         [
@@ -26,7 +27,7 @@ public static partial class Strings
             UncutGems, LineageSupportGems, Essences,
             SoulCores, Idols, Runes,
             Ritual, Expedition, Delirium,
-            Breach, Verisium
+            Breach, Verisium, Forgemarks
         ];
 
         // non currency exchange
