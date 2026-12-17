@@ -7954,6 +7954,24 @@ namespace Xiletrade.Library.Resources {
         }
 
         /// <summary>
+        ///   Localized string similar to => New.
+        /// </summary>
+        public static string Main323_btnSearchNew {
+            get {
+                return ResourceManager.GetString("Main323_btnSearchNew", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Experimental : open the search on the new PoE2 trade website (pathofexile2.com).
+        /// </summary>
+        public static string Main324_btnSearchNewTip {
+            get {
+                return ResourceManager.GetString("Main324_btnSearchNewTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Localized string similar to => Welcome to Xiletrade.
         /// </summary>
         public static string Start001_lblWelcome {

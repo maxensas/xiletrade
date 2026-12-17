@@ -213,6 +213,10 @@ public sealed partial class FormViewModel : ViewModelBase
     [ObservableProperty]
     private bool isPoeTwo;
 
+    // poe2 on the global servers : the search can be opened on the new trade website
+    [ObservableProperty]
+    private bool hasTradeNew;
+
     [ObservableProperty]
     private bool isSelectionEnabled = true;
 
@@ -269,6 +273,7 @@ public sealed partial class FormViewModel : ViewModelBase
         }
 
         isPoeTwo = _dm.Config.Options.GameVersion is 1;
+        hasTradeNew = Strings.Url.HasTradeNew;
 
         market = new() { Strings.Status.Available, Strings.Status.Online, Strings.Status.Securable, Strings.Word.any };
         marketIndex = _dm.Config.Options.AsyncMarketDefault ? 2 : 0;

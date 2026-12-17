@@ -3549,6 +3549,14 @@ No sale is ignored.</comment>
     <value>Gem Level</value>
     <comment>Gem Level (custom search : misc filter gem_level)</comment>
   </data>
+  <data name="Main323_btnSearchNew" xml:space="preserve">
+    <value>New</value>
+    <comment>New (button next to Open in browser : search opened on the new PoE2 trade website)</comment>
+  </data>
+  <data name="Main324_btnSearchNewTip" xml:space="preserve">
+    <value>Experimental : open the search on the new PoE2 trade website (pathofexile2.com).</value>
+    <comment>Tooltip of Main323_btnSearchNew</comment>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Welcome to Xiletrade</value>
     <comment>Welcome to Xiletrade</comment>
