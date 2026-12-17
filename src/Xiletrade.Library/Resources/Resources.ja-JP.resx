@@ -3207,6 +3207,12 @@ A second click to load or unload all values.</comment>
     <value>ジェムレベル</value>
     <comment>Gem Level</comment>
   </data>
+  <data name="Main323_btnSearchNew" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="Main324_btnSearchNewTip" xml:space="preserve">
+    <value>実験的：新しいPoE2トレードサイト (pathofexile2.com) で検索を開きます。</value>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Xiletradeへようこそ</value>
     <comment>Welcome to Xiletrade</comment>

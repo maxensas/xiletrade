@@ -2675,6 +2675,12 @@
   <data name="Main322_GemLevel" xml:space="preserve">
     <value>Уровень камня</value>
   </data>
+  <data name="Main323_btnSearchNew" xml:space="preserve">
+    <value>Новый</value>
+  </data>
+  <data name="Main324_btnSearchNewTip" xml:space="preserve">
+    <value>Экспериментально: открыть поиск на новом сайте торговли PoE2 (pathofexile2.com).</value>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Добро пожаловать в Xiletrade</value>
   </data>

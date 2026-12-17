@@ -2673,6 +2673,12 @@ Es werden keine Verkäufe ignoriert.</value>
   <data name="Main322_GemLevel" xml:space="preserve">
     <value>Gemmenstufe</value>
   </data>
+  <data name="Main323_btnSearchNew" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="Main324_btnSearchNewTip" xml:space="preserve">
+    <value>Experimentell: Öffnet die Suche auf der neuen PoE2-Handelsseite (pathofexile2.com).</value>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Willkommen bei Xiletrade</value>
   </data>

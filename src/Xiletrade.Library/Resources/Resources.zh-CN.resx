@@ -2815,6 +2815,12 @@
   <data name="Main322_GemLevel" xml:space="preserve">
     <value>宝石等级</value>
   </data>
+  <data name="Main323_btnSearchNew" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="Main324_btnSearchNewTip" xml:space="preserve">
+    <value>实验性：在新的 PoE2 交易网站 (pathofexile2.com) 打开搜索。</value>
+  </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>欢迎来到Xiletrade</value>
   </data>

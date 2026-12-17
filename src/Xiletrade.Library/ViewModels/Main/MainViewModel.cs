@@ -147,7 +147,13 @@ public sealed partial class MainViewModel : ViewModelBase
         => OpenUrlTask(Strings.Url.Changelog, UrlType.Xiletrade);
 
     [RelayCommand]
-    private async Task OpenSearch(object commandParameter)
+    private Task OpenSearch(object commandParameter) => OpenSearchAsync(newSite: false);
+
+    /// <summary>Same search opened on the new poe2 trade website (experimental).</summary>
+    [RelayCommand]
+    private Task OpenSearchNew(object commandParameter) => OpenSearchAsync(newSite: true);
+
+    private async Task OpenSearchAsync(bool newSite)
     {
         string market = Form.Market[Form.MarketIndex];
         string league = Form.League[Form.LeagueIndex];
@@ -174,12 +180,12 @@ public sealed partial class MainViewModel : ViewModelBase
             var json = GetSerialized(market, customSearch: !priceCheck);
             if (json is { Length: > 0 })
             {
-                await OpenSearchTask(json, league);
+                await OpenSearchTask(json, league, newSite);
             }
         }
     }
 
-    private async Task OpenSearchTask(ReadOnlyMemory<byte> json, string league)
+    private async Task OpenSearchTask(ReadOnlyMemory<byte> json, string league, bool newSite)
     {
         try
         {
@@ -187,7 +193,7 @@ public sealed partial class MainViewModel : ViewModelBase
             if (result.Length > 0)
             {
                 var resultData = _dm.Json.Deserialize<ResultData>(result);
-                string url = Strings.Url.Trade + league + "/" + resultData.Id;
+                string url = (newSite ? Strings.Url.TradeNew : Strings.Url.Trade) + league + "/" + resultData.Id;
                 Process.Start(new ProcessStartInfo { FileName = url, UseShellExecute = true });
             }
         }
