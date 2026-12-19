@@ -168,8 +168,7 @@ public sealed partial class ShopViewModel : ViewModelBase
                 return;
             }
 
-            _vm.Result.Shop.RightString = Resources.Resources.Main001_PriceSelect; // "Select currencies :\nGET and PAY"
-            _vm.Result.Shop.LeftString = string.Empty;
+            _vm.Result.Shop.SetSelectCurrencies();
         }
         catch (Exception ex)
         {

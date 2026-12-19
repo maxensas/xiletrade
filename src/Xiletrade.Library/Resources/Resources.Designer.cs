@@ -4998,7 +4998,7 @@ namespace Xiletrade.Library.Resources {
         }
         
         /// <summary>
-        ///   Localized string similar to => There is no results..
+        ///   Localized string similar to => No matches found.
         /// </summary>
         public static string Main008_PriceNoResult {
             get {

@@ -1734,7 +1734,7 @@ GET and PAY</value>
     <value>Waiting for results ...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>No matches found.</value>
+    <value>No matches found</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
     <value>check bulk tab</value>

@@ -1735,7 +1735,7 @@
     <value>Жду результатов ...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>Нет результатов.</value>
+    <value>Нет результатов</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
     <value>проверить массовую вкладку</value>

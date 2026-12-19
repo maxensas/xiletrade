@@ -1737,7 +1737,7 @@ OBTENER Y PAGAR</value>
     <value>Esperando resultados ...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>No hay resultados.</value>
+    <value>No hay resultados</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
     <value>comprobar pestaña a granel</value>

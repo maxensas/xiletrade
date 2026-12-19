@@ -1736,7 +1736,7 @@ POE 게임 창이 활성화된 경우에만 작동합니다.</value>
     <value>결과를 기다리는 중 ...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>결과가 없습니다.</value>
+    <value>결과가 없습니다</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
     <value>벌크 탭 확인</value>

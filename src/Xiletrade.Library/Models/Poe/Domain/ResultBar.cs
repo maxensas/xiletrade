@@ -26,6 +26,10 @@ internal sealed class ResultBar
 
     internal string FirstLine { get; private set; }
     internal string SecondLine { get; private set; }
+    /// <summary>Prices with the most sales (quick tab), displayed with their currency image : SecondLine empty then.</summary>
+    internal List<ResultBarPrice> Prices { get; private set; } = [];
+    /// <summary>Min and max in different currencies : both images and the labels min / max (else "7 → 9 [image]").</summary>
+    internal bool IsMultiCurrency { get; private set; }
     internal PricingCurrency Min { get; private set; }
     internal PricingCurrency Max { get; private set; }
 
@@ -157,19 +161,19 @@ internal sealed class ResultBar
         FirstLine = RegexUtil.LetterTimelessPattern().Replace(concatPrice, @"$3`$2");
         SecondLine = string.Empty;
 
-        int lineCount = 0, records = 0;
+        // order of the list : most sales first (left to right)
+        int records = 0;
+        Prices = [];
         for (int i = 0; i < myList.Count; i++)
         {
-            if (myList[i].Value >= 2 && lineCount < 3)
+            if (myList[i].Value >= 2 && Prices.Count < 3)
             {
-                if (lineCount > 0) SecondLine += Strings.LF;
-                SecondLine += myList[i].Key + " : " + myList[i].Value + " " + Resources.Resources.Main024_ResultsSales; // sales
-                lineCount++;
+                Prices.Add(new(dm, myList[i].Key, myList[i].Value));
             }
             records += myList[i].Value;
         }
-        SecondLine = RegexUtil.LetterTimelessPattern().Replace(SecondLine.TrimEnd(',', ' '), @"$3`$2");
-        if (SecondLine.Length is 0 && records < 10) SecondLine = isQuickTab ? Resources.Resources.Main012_PriceFew
+        IsMultiCurrency = Max is not null && Max.Label != (Min?.Label ?? string.Empty);
+        if (Prices.Count is 0 && records < 10) SecondLine = isQuickTab ? Resources.Resources.Main012_PriceFew
                 : Resources.Resources.Main012_PriceFew.Split('\n')[0];
 
         State = ResultBarSate.Fetched;
@@ -207,7 +211,7 @@ internal sealed class ResultBar
     private void SetNoResult()
     {
         FirstLine = Resources.Resources.Main008_PriceNoResult;
-        SecondLine = "NORESULT";
+        SecondLine = string.Empty; // message alone, centered
         State = ResultBarSate.NoResult;
     }
 

@@ -91,132 +91,56 @@
                 <!-- Body -->
                 <TabControl Width="520" Height="476" Margin="0,0,0,0" VerticalAlignment="Top" TabStripPlacement="Bottom" HorizontalAlignment="Left">
                     <!-- Currency History -->
-                    <TabItem x:Name="tabHistory" Header="{ext:Localization Main255_currencyHistory}" IsSelected="{Binding Form.Tab.HistorySelected}">
-                        <TabItem.Style>
-                            <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                                        <Setter Property="IsEnabled" Value="{Binding Form.Tab.HistoryEnable}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TabItem.Style>
+                    <TabItem x:Name="tabHistory" Header="{ext:Localization Main255_currencyHistory}" IsSelected="{Binding Form.Tab.HistorySelected}" IsEnabled="{Binding Form.Tab.HistoryEnable}">
                         <uc:History/>
                     </TabItem>
 
                     <!-- Quick Search -->
-                    <TabItem x:Name="tabItemBasic" Header="{ext:Localization Main084_tabItemBasic}" d:IsSelected="True" IsSelected="{Binding Form.Tab.QuickSelected}">
-                        <TabItem.Style>
-                            <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                                        <Setter Property="IsEnabled" Value="{Binding Form.Tab.QuickEnable}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TabItem.Style>
+                    <TabItem x:Name="tabItemBasic" Header="{ext:Localization Main084_tabItemBasic}" d:IsSelected="True" IsSelected="{Binding Form.Tab.QuickSelected}" IsEnabled="{Binding Form.Tab.QuickEnable}">
                         <uc:Quick/>
                     </TabItem>
                     
                     <!-- Detailed Search -->
-                    <TabItem x:Name="tabItemDetailed" Header="{ext:Localization Main085_tabItemDetailed}" IsSelected="{Binding Form.Tab.DetailSelected}">
-                        <TabItem.Style>
-                            <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                                        <Setter Property="IsEnabled" Value="{Binding Form.Tab.DetailEnable}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TabItem.Style>
+                    <TabItem x:Name="tabItemDetailed" Header="{ext:Localization Main085_tabItemDetailed}" IsSelected="{Binding Form.Tab.DetailSelected}" IsEnabled="{Binding Form.Tab.DetailEnable}">
                         <uc:Detail/>
                     </TabItem>
 
                     <!-- Custom search Tab -->
-                    <TabItem x:Name="tabCustomSearch" Header="{ext:Localization Main247_CustomSearch}" IsSelected="{Binding Form.Tab.CustomSearchSelected}">
-                        <TabItem.Style>
-                            <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                                        <Setter Property="IsEnabled" Value="{Binding Form.Tab.CustomSearchEnable}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TabItem.Style>
+                    <TabItem x:Name="tabCustomSearch" Header="{ext:Localization Main247_CustomSearch}" IsSelected="{Binding Form.Tab.CustomSearchSelected}" IsEnabled="{Binding Form.Tab.CustomSearchEnable}">
                         <uc:Search/>
                     </TabItem>
                     <!-- TODO: make dynamic tabs -->
                     <!-- Live search 1 : its tab while it is listening (custom search) -->
                     <TabItem Header="{Binding Form.Tab.Lives[0].Header}" IsSelected="{Binding Form.Tab.Lives[0].IsSelected}"
-                             Visibility="{Binding Form.Tab.Lives[0].IsActive, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}"
-                             IsEnabled="{Binding Path=Form.Freeze, Converter={StaticResource inverseBooleanConverter}}">
+                             Visibility="{Binding Form.Tab.Lives[0].IsActive, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}">
                         <uc:LiveTab DataContext="{Binding Form.Tab.Lives[0]}"/>
                     </TabItem>
 
                     <!-- Live search 2 : its tab while it is listening (custom search) -->
                     <TabItem Header="{Binding Form.Tab.Lives[1].Header}" IsSelected="{Binding Form.Tab.Lives[1].IsSelected}"
-                             Visibility="{Binding Form.Tab.Lives[1].IsActive, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}"
-                             IsEnabled="{Binding Path=Form.Freeze, Converter={StaticResource inverseBooleanConverter}}">
+                             Visibility="{Binding Form.Tab.Lives[1].IsActive, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}">
                         <uc:LiveTab DataContext="{Binding Form.Tab.Lives[1]}"/>
                     </TabItem>
 
                     <!-- Live search 3 : its tab while it is listening (custom search) -->
                     <TabItem Header="{Binding Form.Tab.Lives[2].Header}" IsSelected="{Binding Form.Tab.Lives[2].IsSelected}"
-                             Visibility="{Binding Form.Tab.Lives[2].IsActive, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}"
-                             IsEnabled="{Binding Path=Form.Freeze, Converter={StaticResource inverseBooleanConverter}}">
+                             Visibility="{Binding Form.Tab.Lives[2].IsActive, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}">
                         <uc:LiveTab DataContext="{Binding Form.Tab.Lives[2]}"/>
                     </TabItem>
 
                     <!-- Live search 4 : its tab while it is listening (custom search) -->
                     <TabItem Header="{Binding Form.Tab.Lives[3].Header}" IsSelected="{Binding Form.Tab.Lives[3].IsSelected}"
-                             Visibility="{Binding Form.Tab.Lives[3].IsActive, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}"
-                             IsEnabled="{Binding Path=Form.Freeze, Converter={StaticResource inverseBooleanConverter}}">
+                             Visibility="{Binding Form.Tab.Lives[3].IsActive, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}">
                         <uc:LiveTab DataContext="{Binding Form.Tab.Lives[3]}"/>
                     </TabItem>
 
                     <!-- Bulk Tab -->
-                    <TabItem x:Name="tabItemExchange" Header="{ext:Localization Main086_tabItemExchange}" IsSelected="{Binding Form.Tab.BulkSelected}" Visibility="{Binding Form.Tab.BulkVisible, Converter={StaticResource bool2VisibilityConverter}}">
-                        <TabItem.Style>
-                            <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                                        <Setter Property="IsEnabled" Value="{Binding Form.Tab.BulkEnable}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TabItem.Style>
+                    <TabItem x:Name="tabItemExchange" Header="{ext:Localization Main086_tabItemExchange}" IsSelected="{Binding Form.Tab.BulkSelected}" Visibility="{Binding Form.Tab.BulkVisible, Converter={StaticResource bool2VisibilityConverter}}" IsEnabled="{Binding Form.Tab.BulkEnable}">
                         <uc:Bulk/>
                     </TabItem>
 
                     <!-- Shop Tab -->
-                    <TabItem x:Name="tabItemShop" Header="{ext:Localization Main206_tabItemShop}" IsSelected="{Binding Form.Tab.ShopSelected}" Visibility="{Binding Form.Tab.ShopVisible, Converter={StaticResource bool2VisibilityConverter}}">
-                        <TabItem.Style>
-                            <Style TargetType="{x:Type TabItem}" BasedOn="{StaticResource {x:Type TabItem}}">
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                                        <Setter Property="IsEnabled" Value="{Binding Form.Tab.ShopEnable}"/>
-                                    </DataTrigger>
-                                    <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                        <Setter Property="IsEnabled" Value="False"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </TabItem.Style>
+                    <TabItem x:Name="tabItemShop" Header="{ext:Localization Main206_tabItemShop}" IsSelected="{Binding Form.Tab.ShopSelected}" Visibility="{Binding Form.Tab.ShopVisible, Converter={StaticResource bool2VisibilityConverter}}" IsEnabled="{Binding Form.Tab.ShopEnable}">
                         <uc:Shop/>
                     </TabItem>
                 </TabControl>
@@ -252,9 +176,6 @@
                                     </MultiDataTrigger.Conditions>
                                     <Setter Property="IsEnabled" Value="True"/>
                                 </MultiDataTrigger>
-                                <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                    <Setter Property="IsEnabled" Value="False"/>
-                                </DataTrigger>
                             </Style.Triggers>
                         </Style>
                     </Button.Style>

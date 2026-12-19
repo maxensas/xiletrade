@@ -2284,7 +2284,7 @@ GET and PAY</comment>
     <comment>Waiting for results ...</comment>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>No matches found.</value>
+    <value>No matches found</value>
     <comment>No matches found.</comment>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">

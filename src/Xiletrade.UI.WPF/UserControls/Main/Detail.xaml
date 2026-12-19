@@ -109,24 +109,11 @@
                 </CheckBox>
                 -->
             </Border>
-            <Button x:Name="btnFetchResultsDetail" Content="{ext:Localization Main091_fetchResultsDetail}"  Grid.Column="2" Margin="0,0,8,0" HorizontalAlignment="Right" Height="20" VerticalAlignment="Center" Width="160" Command="{Binding Result.FetchCommand}" ToolTipService.ShowDuration="12000" ToolTip="{ext:Localization Main103_fetchResultsDetailTip}" d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
-                <!-- IsEnabled="{Binding Form.Button.FetchDetailIsEnabled}"-->
-                <Button.Style>
-                    <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
-                        <Style.Triggers>
-                            <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                                <Setter Property="IsEnabled" Value="{Binding Result.FetchDetailIsEnabled}"/>
-                            </DataTrigger>
-                            <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                                <Setter Property="IsEnabled" Value="False"/>
-                            </DataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </Button.Style>
+            <Button x:Name="btnFetchResultsDetail" Content="{ext:Localization Main091_fetchResultsDetail}"  Grid.Column="2" Margin="0,0,8,0" HorizontalAlignment="Right" Height="20" VerticalAlignment="Center" Width="160" Command="{Binding Result.FetchCommand}" IsEnabled="{Binding Result.FetchDetailIsEnabled}" ToolTipService.ShowDuration="12000" ToolTip="{ext:Localization Main103_fetchResultsDetailTip}" d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
             </Button>
         </Grid>
 
-        <Border x:Name="bdRect2" Margin="0,383,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="506" Height="52" Visibility="Visible" BorderThickness="1" Grid.Row="0" CornerRadius="3" IsEnabled="{Binding Path=Form.Freeze, Converter={StaticResource inverseBooleanConverter}}">
+        <Border x:Name="bdRect2" Margin="0,383,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="506" Height="52" Visibility="Visible" BorderThickness="1" Grid.Row="0" CornerRadius="3">
             <Border.Style>
                 <Style TargetType="{x:Type Border}" BasedOn="{StaticResource BorderResult}"/>
             </Border.Style>
@@ -135,42 +122,47 @@
                 <MouseBinding Command="{Binding Form.Tab.SwitchTabCommand}" CommandParameter="detail" MouseAction="RightClick"/>
             </Border.InputBindings>
             <Grid Margin="0,0,0,0" Cursor="Hand">
-                <TextBlock x:Name="tkPriceDetailBis" d:Text="Search Results 1 bis" Cursor="Hand" Height="43" Width="250" HorizontalAlignment="Left" VerticalAlignment="Top" Panel.ZIndex="2" Margin="8,5,0,0" Text="{Binding Result.Detail.LeftString}" Opacity="0.5" FontSize="12" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}">
-                            <Setter Property="Foreground" Value="LightGray"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsMouseOver, ElementName=bdRect2}" Value="True">
-                                    <Setter Property="Foreground" Value="White"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-                <!-- while fetching or after a cancel : ResultFetching in the middle of the bar instead of the result -->
-                <Grid Margin="0,5,7,0" Height="43" Width="250" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="Hand"
-                      Visibility="{Binding Result.Quick.ShowFetching, Converter={StaticResource inverseBool2VisibilityConverter}}">
+                <!-- price centered : top line (price or message), line under it (details, prices or error)
+                     same height of the line under it on every tab : the price stays at the same place (quick / detail) -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Cursor="Hand" Panel.ZIndex="2"
+                            Visibility="{Binding Result.Quick.ShowFetching, Converter={StaticResource inverseBool2VisibilityConverter}}">
                     <uc:ResultBar/>
-                </Grid>
-                <uc:ResultFetching Panel.ZIndex="3" d:Visibility="Collapsed"
+                    <Grid Height="15" Margin="0,2,0,0" HorizontalAlignment="Center" d:Visibility="Visible">
+                        <Grid.Style>
+                            <Style TargetType="{x:Type Grid}">
+                                <Style.Triggers>
+                                    <!-- no line when there is nothing to display : the price alone is centered -->
+                                <DataTrigger Binding="{Binding Result.Detail.LeftString}" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <!-- details, few results or error : one line, two when too long (the second one goes down, the price does not move) -->
+                        <Canvas Width="490" Height="15" HorizontalAlignment="Center">
+                            <TextBlock Width="490" MaxHeight="24" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                       FontSize="11" LineHeight="12" LineStackingStrategy="BlockLineHeight" Opacity="0.5" Cursor="Hand"
+                                       d:Text="Results : 15 displayed / 20 fetched  ·  Total : 100 listed / 528 matches" Text="{Binding Result.Detail.LeftString}">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Foreground" Value="LightGray"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=bdRect2}" Value="True">
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Canvas>
+                    </Grid>
+                </StackPanel>
+                <uc:ResultFetching Panel.ZIndex="3" d:Visibility="Collapsed" Bar="{Binding Result.Quick}"
                                    Visibility="{Binding Result.Quick.ShowFetching, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}"/>
+                <!-- number of results the price is based on, spinner while new results are fetched -->
+                <uc:ResultCount HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,6,0" Panel.ZIndex="3" d:Visibility="Visible"
+                                IsHover="{Binding IsMouseOver, ElementName=bdRect2}"/>
             </Grid>
         </Border>
-        <TextBlock x:Name="cbTotalDetail" d:Text="0" HorizontalAlignment="Left" VerticalAlignment="Top" FontFamily="Consolas" Visibility="Visible" Panel.ZIndex="1" FontSize="10" Margin="9,436,0,-1" d:DataContext="{d:DesignInstance Type=t:MainViewModel}"> <!-- Text="{Binding Result.Detail.Total}"-->
-            <TextBlock.Style>
-                <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource {x:Type TextBlock}}">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding Form.Freeze}" Value="False">
-                            <Setter Property="Text" Value="{Binding Result.Detail.Total}"/>
-                            <Setter Property="Foreground" Value="White"/>
-                        </DataTrigger>
-                        <DataTrigger Binding="{Binding Form.Freeze}" Value="True">
-                            <Setter Property="Text" Value="{Binding Form.RateText}"/>
-                            <Setter Property="Foreground" Value="Yellow"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
     </Grid>
 </UserControl>

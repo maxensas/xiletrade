@@ -25,8 +25,10 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
     private readonly DataManagerService _dm = dm;
     private readonly MainViewModel _vm = vm;
 
+    private const string InfoSeparator = "  ·  ";
     private int language = -1;
     private int _updateId; // last price update launched : the result of a previous one is ignored
+    private ResultBarViewModel _fetchingBar; // bar of the price update in progress (quick, bulk or shop) : cancel button
     private string _bulkFormat;
     private string _shopFormat;
     private string _shopAccountFormat;
@@ -56,10 +58,10 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
     private ResultBarViewModel detail = new(price: string.Empty, total: string.Empty);
 
     [ObservableProperty]
-    private ResultBarViewModel bulk = new(price: Resources.Resources.Main001_PriceSelect, total: string.Empty);
+    private ResultBarViewModel bulk = ResultBarViewModel.CreateSelectCurrencies();
 
     [ObservableProperty]
-    private ResultBarViewModel shop = new(price: Resources.Resources.Main001_PriceSelect, total: string.Empty);
+    private ResultBarViewModel shop = ResultBarViewModel.CreateSelectCurrencies();
     /*
     [ObservableProperty]
     private ResultBarViewModel custom = new(price: string.Empty, total: string.Empty);
@@ -99,8 +101,9 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
         {
             return; // price check already done
         }
-        Quick.IsFetching = false;
-        Quick.IsCancelled = true;
+        var bar = _fetchingBar ?? Quick;
+        bar.IsFetching = false;
+        bar.IsCancelled = true;
         await _vm.TaskManager.CancelPreviousTasksAsync();
     }
 
@@ -108,7 +111,7 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
     private async Task Fetch(object commandParameter) // detail view
     {
         FetchDetailIsEnabled = false;
-        Detail.Total = "Fetching new results...";
+        Quick.IsFetchingMore = true;
         var market = _vm.Form.Market[_vm.Form.MarketIndex];
         var sameUser = _vm.Form.SameUser;
         var token = _vm.TaskManager.GetPriceToken();
@@ -129,6 +132,10 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
             {
                 result = new(exception, false);
             }
+        }
+        finally
+        {
+            Quick.IsFetchingMore = false;
         }
         RefreshResultBar(false, result);
     }
@@ -152,6 +159,7 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
     internal async void UpdateAsync(int minimumStock)
     {
         var updateId = ++_updateId;
+        ResultBarViewModel bar = null;
         try
         {
             int maxFetch = 0;
@@ -161,21 +169,19 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
 
             if (_vm.Form.Tab.QuickSelected || _vm.Form.Tab.DetailSelected)
             {
-                Detail.Total = Resources.Resources.Main005_PriceResearch;
+                bar = Quick;
                 Quick.RightString = Detail.RightString = Resources.Resources.Main006_PriceCheck;
-                Quick.IsFetching = true;
-                Quick.IsCancelled = false;
                 Quick.LeftString = Detail.LeftString = string.Empty;
-                Quick.Total = string.Empty;
+                Quick.Prices = [];
+                Quick.Total = Quick.Count = string.Empty;
                 DetailList.Clear();
 
                 maxFetch = (int)_dm.Config.Options.SearchFetchDetail;
             }
             else if (_vm.Form.Tab.BulkSelected)
             {
-                Bulk.RightString = Resources.Resources.Main003_PriceFetching;
-                Bulk.Total = Resources.Resources.Main005_PriceResearch;
-                Bulk.LeftString = string.Empty;
+                bar = Bulk;
+                Bulk.RightString = Bulk.LeftString = string.Empty;
                 BulkList.Clear();
                 BulkOffers.Clear();
 
@@ -189,9 +195,8 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
             }
             else if (_vm.Form.Tab.ShopSelected)
             {
-                Shop.RightString = Resources.Resources.Main003_PriceFetching;
-                Shop.Total = Resources.Resources.Main005_PriceResearch;
-                Shop.LeftString = string.Empty;
+                bar = Shop;
+                Shop.RightString = Shop.LeftString = string.Empty;
                 ShopList.Clear();
                 ShopOffers.Clear();
 
@@ -199,10 +204,19 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
                 var curPayList = from list in _vm.Form.ItemExchange.Shop.PayList select list.ToolTip;
                 if (!curGetList.Any() || !curPayList.Any())
                 {
+                    Shop.SetSelectCurrencies();
                     return;
                 }
                 entity[0] = [.. curPayList];
                 entity[1] = [.. curGetList];
+            }
+
+            // waiting for the trade website : ResultFetching in the middle of the bar (spinner, label, cancel)
+            if (bar is not null)
+            {
+                bar.IsCancelled = false;
+                bar.IsFetching = true;
+                _fetchingBar = bar;
             }
 
             var isTradeSearch = entity[0] is null;
@@ -232,9 +246,9 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
         }
         finally
         {
-            if (updateId == _updateId)
+            if (updateId == _updateId && bar is not null)
             {
-                Quick.IsFetching = false;
+                bar.IsFetching = false;
             }
         }
     }
@@ -264,6 +278,7 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
         }
 
         Rate.ShowMax = Data.ResultBar.IsMany;
+        Rate.ShowAllCurrencies = !Data.ResultBar.IsMany || Data.ResultBar.IsMultiCurrency;
         if (Data.ResultBar.IsMany)
         {
             Rate.MaxAmount = Data.ResultBar.Max.Amount.ToString();
@@ -272,23 +287,29 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
         }
 
         Quick.RightString = Detail.RightString = Data.ResultBar.FirstLine;
-        Quick.LeftString = Data.ResultBar.SecondLine;
+        // single price : written on the line under it, with the message of few results if there is one
+        var secondLine = Data.ResultBar.SecondLine;
+        Quick.LeftString = !Data.ResultBar.IsFetched || Data.ResultBar.IsMany ? secondLine
+            : secondLine.Length > 0 ? Resources.Resources.Main141_ResultsSingle + InfoSeparator + secondLine
+            : Resources.Resources.Main141_ResultsSingle;
+        Quick.Prices = Data.ResultBar.IsMany ? Data.ResultBar.Prices : []; // single price : nothing to detail
 
         int removed = Data.StatDetail.Total - Data.StatDetail.ResultLoaded;
         int unpriced = Data.StatDetail.Unpriced;
         if (Data.StatDetail.Begin > 0)
         {
+            // one line under the price (two when it is too long) : parts separated by InfoSeparator
             Detail.LeftString = Resources.Resources.Main017_Results + " : " + (Data.StatDetail.Begin - (removed + unpriced))
                 + " " + Resources.Resources.Main018_ResultsDisplay + " / " + Data.StatDetail.Begin + " " + Resources.Resources.Main019_ResultsFetched;
             bool isRemoved = removed > 0;
             bool isUnpriced = unpriced > 0;
             if (isRemoved || isUnpriced)
             {
-                Detail.LeftString += Strings.LF + Resources.Resources.Main010_PriceProcessed + " : ";
+                Detail.LeftString += InfoSeparator + Resources.Resources.Main010_PriceProcessed + " : ";
                 if (isRemoved)
                 {
                     Detail.LeftString += removed + " " + Resources.Resources.Main025_ResultsAgregate;
-                    if (unpriced > 0) Detail.LeftString += Strings.LF + "          ";
+                    if (isUnpriced) Detail.LeftString += ", ";
                 }
                 if (isUnpriced)
                 {
@@ -305,18 +326,20 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
             Detail.LeftString = string.Empty;
         }
 
-        Detail.Total = Data.ResultData is null ? "ERROR : Can not retreive data from official website !" : string.Empty;
-        
-        if (Data.ResultData is not null)
+        if (Data.ResultData is null)
         {
-            Detail.LeftString += Strings.LF + Resources.Resources.Main027_ResultsTotal + " : " 
+            Detail.LeftString = "ERROR : Can not retreive data from official website !"; // line under the price, as the other errors
+        }
+        else
+        {
+            Detail.LeftString += (Detail.LeftString.Length > 0 ? InfoSeparator : string.Empty) + Resources.Resources.Main027_ResultsTotal + " : " 
                 + Data.StatDetail.ResultCount + " " + Resources.Resources.Main020_ResultsListed
                 + " / " + Data.ResultData.Total + " " + Resources.Resources.Main021_ResultsMatch;
         }
 
-        Quick.Total = Data.StatDetail.Total > 0
-            /*&& !Quick.Total.Contain(Resources.Resources.Main011_PriceBase)*/ ?
-            Resources.Resources.Main011_PriceBase + " " + (Data.StatDetail.Begin - (removed + unpriced)) + " "
+        var count = Data.StatDetail.Total > 0 ? (Data.StatDetail.Begin - (removed + unpriced)).ToString() : string.Empty;
+        Quick.Count = count;
+        Quick.Total = count.Length > 0 ? Resources.Resources.Main011_PriceBase + " " + count + " "
             + Resources.Resources.Main017_Results.ToLowerInvariant() : string.Empty;
     }
 
@@ -413,7 +436,8 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
                 }
                 Quick.RightString = Detail.RightString = result.FirstLine;
                 Quick.LeftString = Detail.LeftString = result.SecondLine;
-                Detail.Total = string.Empty;
+                Quick.Prices = [];
+                Quick.Total = Quick.Count = string.Empty;
             }
 
             return true;
@@ -436,8 +460,7 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
             Bulk.LeftString = Resources.Resources.Main017_Results + " : " + Data.StatBulk.ResultLoaded + " "
                 + Resources.Resources.Main018_ResultsDisplay + " / " + Data.StatBulk.ResultCount + " "
                 + Resources.Resources.Main020_ResultsListed
-                + Strings.LF + Strings.LF + Resources.Resources.Main004_PriceRefresh;
-            Bulk.Total = string.Empty;
+                + InfoSeparator + Resources.Resources.Main004_PriceRefresh;
             return;
         }
         if (_vm.Form.Tab.ShopSelected)

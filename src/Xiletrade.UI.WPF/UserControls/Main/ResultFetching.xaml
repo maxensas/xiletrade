@@ -5,13 +5,14 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
              xmlns:t="clr-namespace:Xiletrade.Library.ViewModels.Main;assembly=Xiletrade.Library"
+             xmlns:local="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              mc:Ignorable="d"
              d:DesignHeight="50" d:DesignWidth="500" d:DataContext="{d:DesignInstance Type=t:MainViewModel}" d:Background="{StaticResource DarkBackgroundBrush}">
     <!-- designer : the waiting state is displayed (d:Visibility), the cancelled one is hidden -->
     <!-- in the middle of the result bar : waiting for the trade website (spinner + label), or price check cancelled
-         (visibility handled by the views : Quick and Detail) -->
+         (visibility handled by the views : quick, detail, bulk and shop ; Bar : their ResultBarViewModel) -->
     <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
-        <StackPanel Orientation="Horizontal" d:Visibility="Visible" Visibility="{Binding Result.Quick.IsFetching, Converter={StaticResource bool2VisibilityConverter}}">
+        <StackPanel Orientation="Horizontal" d:Visibility="Visible" Visibility="{Binding Bar.IsFetching, RelativeSource={RelativeSource AncestorType={x:Type local:ResultFetching}}, Converter={StaticResource bool2VisibilityConverter}}">
             <!-- the spinner is the cancel button : a cross appears inside on hover
                  (spinner outside the button template : a transform of a template is frozen and cannot be animated) -->
             <Grid Width="22" Height="22" VerticalAlignment="Center">
@@ -23,7 +24,7 @@
                         <Style TargetType="{x:Type Grid}">
                             <Style.Triggers>
                                 <!-- animation running only while fetching -->
-                                <DataTrigger Binding="{Binding Result.Quick.IsFetching}" Value="True">
+                                <DataTrigger Binding="{Binding Bar.IsFetching, RelativeSource={RelativeSource AncestorType={x:Type local:ResultFetching}}}" Value="True">
                                     <DataTrigger.EnterActions>
                                         <BeginStoryboard x:Name="spinnerStoryboard">
                                             <Storyboard RepeatBehavior="Forever">
@@ -80,6 +81,6 @@
         <!-- after a cancel, until the next price check -->
         <TextBlock VerticalAlignment="Center" FontSize="18" Text="{ext:Localization Main325_PriceCancelled}" Opacity="0.6"
                    FontFamily="{DynamicResource FontinSmallCaps}" Foreground="{StaticResource ForegroundTextBrush}"
-                   d:Visibility="Collapsed" Visibility="{Binding Result.Quick.IsCancelled, Converter={StaticResource bool2VisibilityConverter}}"/>
+                   d:Visibility="Collapsed" Visibility="{Binding Bar.IsCancelled, RelativeSource={RelativeSource AncestorType={x:Type local:ResultFetching}}, Converter={StaticResource bool2VisibilityConverter}}"/>
     </Grid>
 </UserControl>

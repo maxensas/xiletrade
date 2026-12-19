@@ -35,12 +35,9 @@ public sealed class TradeCooldownHandler
 
             if (_timerValue > 0)
             {
-                //_vm.Form.RateText = Resources.Resources.Main184_rateLimit + " " + TimerValue + "s";
                 _timerValue--;
                 return;
             }
-            //_vm.Form.RateText = string.Empty;
-            //_vm.Form.Freeze = false;
             _cooldownTimer.Stop();
         });
 
@@ -73,7 +70,6 @@ public sealed class TradeCooldownHandler
 
             _timerValue = cooldown;
             _cooldownTimer.Start();
-            //_vm.Form.Freeze = true;
 
             //System.Threading.Thread.Sleep(1000 * (cooldown + 1));
         }

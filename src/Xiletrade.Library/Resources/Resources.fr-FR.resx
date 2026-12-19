@@ -1734,7 +1734,7 @@ Obtenir et Payer</value>
     <value>En attente des résultats ...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>Il n'y a aucun résultat.</value>
+    <value>Il n'y a aucun résultat</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
     <value>vérifier l'onglet en vrac</value>

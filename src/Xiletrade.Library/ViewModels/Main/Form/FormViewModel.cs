@@ -185,12 +185,6 @@ public sealed partial class FormViewModel : ViewModelBase
     private CheckComboViewModel checkComboCondition;
 
     [ObservableProperty]
-    private bool freeze;
-
-    [ObservableProperty]
-    private string rateText = string.Empty;
-
-    [ObservableProperty]
     private bool minimized;
 
     [ObservableProperty]
@@ -227,7 +221,7 @@ public sealed partial class FormViewModel : ViewModelBase
     // a criterion of the next search in the custom search)
     partial void OnBuyoutPriceIndexChanged(int value)
     {
-        if (value < 0 || Freeze || !(Tab?.QuickSelected is true || Tab?.DetailSelected is true))
+        if (value < 0 || !(Tab?.QuickSelected is true || Tab?.DetailSelected is true))
         {
             return;
         }

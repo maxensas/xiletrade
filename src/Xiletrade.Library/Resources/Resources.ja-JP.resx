@@ -2057,7 +2057,7 @@ GET and PAY</comment>
     <comment>Waiting for results ...</comment>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>結果はありません。</value>
+    <value>結果はありません</value>
     <comment>There is no results.</comment>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">

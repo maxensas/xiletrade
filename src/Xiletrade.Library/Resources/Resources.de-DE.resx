@@ -1733,7 +1733,7 @@ ERHALTEN und ZAHLEN</value>
     <value>Warten auf Ergebnisse ...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>Es gibt keine Ergebnisse.</value>
+    <value>Es gibt keine Ergebnisse</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
     <value>Überprüfen Sie die Registerkarte "Bulk"</value>

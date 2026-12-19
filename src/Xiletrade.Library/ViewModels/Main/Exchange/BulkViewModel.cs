@@ -131,8 +131,7 @@ public sealed partial class BulkViewModel : ViewModelBase
                 return;
             }
 
-            _vm.Result.Bulk.RightString = Resources.Resources.Main001_PriceSelect; // "Select currencies :\nGET and PAY"
-            _vm.Result.Bulk.LeftString = string.Empty;
+            _vm.Result.Bulk.SetSelectCurrencies();
         }
         catch (Exception ex)
         {

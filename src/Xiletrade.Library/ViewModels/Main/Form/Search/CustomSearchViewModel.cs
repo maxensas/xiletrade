@@ -175,6 +175,8 @@ public sealed partial class CustomSearchViewModel : ViewModelBase
         _vm.Result.Quick.RightString = Resources.Resources.Main245_SearchPreset;
         _vm.Result.Quick.IsCancelled = false;
         _vm.Result.Quick.LeftString = string.Empty;
+        _vm.Result.Quick.Prices = [];
+        _vm.Result.Quick.Total = _vm.Result.Quick.Count = string.Empty;
 
         var isPoe2 = IsPoe2;
         presets = GetPresets(isPoe2);

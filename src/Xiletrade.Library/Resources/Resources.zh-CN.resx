@@ -1864,7 +1864,7 @@
     <value>等待结果...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>没有结果。</value>
+    <value>没有结果</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
     <value>检查批量标签</value>
