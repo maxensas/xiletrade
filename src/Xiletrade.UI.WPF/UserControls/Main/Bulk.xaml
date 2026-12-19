@@ -9,11 +9,11 @@
              xmlns:uc="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              xmlns:local="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              mc:Ignorable="d" 
-             d:DesignHeight="476" d:DesignWidth="520"
+             d:DesignHeight="501" d:DesignWidth="520"
              d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
     <Grid Margin="2,0,-2,0">
         <TextBlock Text="{ext:Localization Main102_lblGP}" HorizontalAlignment="Left" Margin="27,0,0,0" VerticalAlignment="Top" FontSize="12" Style="{StaticResource TextBlockTitle}" Visibility="Visible" Width="412"/>
-        <Grid x:Name="gridPriceLayoutBulk" Margin="0,16,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="505" Height="271">
+        <Grid x:Name="gridPriceLayoutBulk" Margin="0,16,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="505" Height="296">
             <Grid.RowDefinitions>
                 <RowDefinition Height="1*"/>
             </Grid.RowDefinitions>
@@ -87,7 +87,7 @@
             </ListBox>
             <ListBox x:Name="liWhisper" Visibility="Hidden" ItemsSource="{Binding Path=Result.BulkList}"/>
         </Grid>
-        <Grid x:Name="gridBulk" Margin="0,286,0,0" VerticalAlignment="Top" Height="92">
+        <Grid x:Name="gridBulk" Margin="0,311,0,0" VerticalAlignment="Top" Height="92">
             <ComboBox x:Name="cbBulkPay1" HorizontalAlignment="Left" Margin="299,31,0,0" VerticalAlignment="Top" MaxDropDownHeight="190" Width="130" Height="24" FontFamily="{StaticResource FontinSmallCaps}" FontWeight="Normal"   HorizontalContentAlignment="Left" VerticalContentAlignment="Center"
                   VirtualizingStackPanel.IsVirtualizing="False" VirtualizingStackPanel.VirtualizationMode="Recycling" ItemsSource="{Binding Form.ItemExchange.Bulk.Pay.Category, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedIndex="{Binding Form.ItemExchange.Bulk.Pay.CategoryIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
                 <ComboBox.Style>
@@ -306,9 +306,10 @@
             </Image>
         </Grid>
 
-        <Border x:Name="bdRect3" Margin="0,383,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="506" Height="52" Visibility="Visible" BorderThickness="1" Grid.Row="0" CornerRadius="3">
+        <!-- result bar anchored : over the padding of the TabControl, against its border and the tabs (bottom at 470 = content 466 + padding 4) (root grid shifted of 2) -->
+        <Border x:Name="bdRect3" Margin="-6,414,-2,0" Cursor="Hand">
             <Border.Style>
-                <Style TargetType="{x:Type Border}" BasedOn="{StaticResource BorderResult}"/>
+                <Style TargetType="{x:Type Border}" BasedOn="{StaticResource BorderResultDocked}"/>
             </Border.Style>
             <Border.InputBindings>
                 <MouseBinding Command="{Binding Form.ItemExchange.Bulk.RefreshBulkCommand}" MouseAction="LeftClick"/>
@@ -319,13 +320,13 @@
                 <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Cursor="Hand" Panel.ZIndex="2"
                             Visibility="{Binding Result.Bulk.ShowFetching, Converter={StaticResource inverseBool2VisibilityConverter}}">
                     <TextBlock Cursor="Hand" FontSize="18" TextAlignment="Center" HorizontalAlignment="Center" d:Text="Select currencies"
-                               Text="{Binding Result.Bulk.RightString}" Style="{StaticResource TextBlockNoResult}"/>
+                               Text="{Binding Result.Bulk.FirstLine}" Style="{StaticResource TextBlockNoResult}"/>
                     <Grid Height="15" Margin="0,2,0,0" HorizontalAlignment="Center" d:Visibility="Visible">
                         <Grid.Style>
                             <Style TargetType="{x:Type Grid}">
                                 <Style.Triggers>
                                     <!-- no line when there is nothing to display : the message alone is centered -->
-                                    <DataTrigger Binding="{Binding Result.Bulk.LeftString}" Value="">
+                                    <DataTrigger Binding="{Binding Result.Bulk.SecondLine}" Value="">
                                         <Setter Property="Visibility" Value="Collapsed"/>
                                     </DataTrigger>
                                 </Style.Triggers>
@@ -335,7 +336,7 @@
                         <Canvas Width="490" Height="15" HorizontalAlignment="Center">
                             <TextBlock Width="490" MaxHeight="24" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
                                        FontSize="11" LineHeight="12" LineStackingStrategy="BlockLineHeight" Opacity="0.5" Cursor="Hand"
-                                       d:Text="GET and PAY" Text="{Binding Result.Bulk.LeftString}">
+                                       d:Text="GET and PAY" Text="{Binding Result.Bulk.SecondLine}">
                                 <TextBlock.Style>
                                     <Style TargetType="{x:Type TextBlock}">
                                         <Setter Property="Foreground" Value="LightGray"/>

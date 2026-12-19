@@ -11,7 +11,7 @@
              xmlns:local="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              xmlns:helper="clr-namespace:Xiletrade.UI.WPF.Util.Helper"
              mc:Ignorable="d" 
-             d:DesignHeight="476" d:DesignWidth="520"
+             d:DesignHeight="501" d:DesignWidth="520"
              d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
     <Grid Margin="2,0,-2,0" Cursor="">
         <Grid.Resources>
@@ -487,11 +487,11 @@
         </DockPanel>
 
         <!-- results -->
-        <uc:ResultList Margin="0,32,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Height="401" d:Visibility="Collapsed"
+        <uc:ResultList Margin="0,32,0,0" VerticalAlignment="Top" HorizontalAlignment="Left" Height="426" d:Visibility="Collapsed"
                        Visibility="{Binding Form.CustomSearch.ShowCriteria, Converter={StaticResource inverseBool2VisibilityConverter}, FallbackValue=Collapsed}"/>
 
         <!-- search criteria -->
-        <Grid Margin="0,32,0,0" VerticalAlignment="Top" Height="401"
+        <Grid Margin="0,32,0,0" VerticalAlignment="Top" Height="426"
               Visibility="{Binding Form.CustomSearch.ShowCriteria, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Visible}">
             <StackPanel DataContext="{Binding Form.CustomSearch}" Margin="6,0,0,0" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Height="30" Cursor="">
                 <!-- previous reset icon
@@ -844,7 +844,7 @@
 
             <!-- stat groups, as on the trade site : and (stat filters), not, count -->
             <!-- not focusable : a click outside the controls still moves the window -->
-            <ScrollViewer DataContext="{Binding Form.CustomSearch}" Margin="0,136,0,0" Height="265" VerticalAlignment="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <ScrollViewer DataContext="{Binding Form.CustomSearch}" Margin="0,136,0,0" Height="290" VerticalAlignment="Top" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                 <StackPanel Margin="6,0,4,0">
                     <ItemsControl ItemsSource="{Binding StatGroups}">
                         <ItemsControl.ItemTemplate>

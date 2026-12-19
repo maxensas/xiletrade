@@ -10,14 +10,14 @@
              xmlns:uc="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              xmlns:local="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              mc:Ignorable="d" 
-             d:DesignHeight="92" d:DesignWidth="510"
+             d:DesignHeight="128" d:DesignWidth="510"
              d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
     <UserControl.Resources>
         
     </UserControl.Resources>
     <Grid>
         <!-- Visibility="{Binding Form.Visible.PanelForm, Converter={StaticResource bool2VisibilityConverter}}" -->
-        <Border x:Name="bborderSettings" Margin="0,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" d:BorderThickness="1" BorderBrush="{StaticResource WindowBorderBrush}" Height="87" Width="260" Visibility="{Binding Form.Visible.PanelForm, Converter={StaticResource bool2VisibilityConverter}}" Cursor="">
+        <Border x:Name="bborderSettings" Margin="0,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" d:BorderThickness="1" BorderBrush="Transparent" Height="128" Width="260" Visibility="{Binding Form.Visible.PanelForm, Converter={StaticResource bool2VisibilityConverter}}" Cursor="">
             <Border.Style>
                 <Style TargetType="{x:Type Border}">
                     <Setter Property="BorderThickness" Value="1,1,1,1" />
@@ -28,22 +28,31 @@
                     </Style.Triggers>
                 </Style>
             </Border.Style>
-            <ScrollViewer FlowDirection="RightToLeft" VerticalScrollBarVisibility="Auto"
-                          Height="85" Width="258">
+            <!-- not focusable : a click in the empty space still moves the window -->
+            <ScrollViewer FlowDirection="RightToLeft" VerticalScrollBarVisibility="Auto" Focusable="False"
+                          Height="126" Width="258">
                 <ListBox ItemsSource="{Binding Form.Panel.StatList}" FlowDirection="LeftToRight"
                          Background="Transparent" Style="{StaticResource lbBottomForm}"
-                         ItemContainerStyle="{StaticResource lbItemBottomForm}" d:ItemsSource="{d:SampleData ItemCount=4}"
+                         d:ItemsSource="{d:SampleData ItemCount=4}"
                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                          ScrollViewer.VerticalScrollBarVisibility="Disabled"
                          PreviewMouseWheel="ScrollViewer_PreviewMouseWheel">
+                    <!-- three rows of 40 px (stat 40, no space) in the 126 px : no scroll bar up to 9 stats
+                         border of 128 : on the line under the mods (top) and on the line of the result bar (bottom) -->
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource lbItemBottomForm}">
+                            <Setter Property="Padding" Value="0"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
                             <local:Stat/>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
+                    <!-- top left with less than 3 rows (the rows of the grid are not stretched over the whole height) -->
                     <ListBox.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <UniformGrid Columns="3"/>
+                            <UniformGrid Columns="3" VerticalAlignment="Top"/>
                         </ItemsPanelTemplate>
                     </ListBox.ItemsPanel>
                 </ListBox>
@@ -73,26 +82,31 @@
                     </TextBox>
                 </Grid>
 
-                <ScrollViewer Margin="4,0,0,0" FlowDirection="RightToLeft" Background="{x:Null}" VerticalScrollBarVisibility="Auto" HorizontalAlignment="Left" Visibility="{Binding Form.Visible.FilterOptions, Converter={StaticResource bool2VisibilityConverter}}">
-                    <uc:FilterOptionList Height="87"/>
+                <ScrollViewer Margin="4,0,0,0" FlowDirection="RightToLeft" Background="{x:Null}" VerticalScrollBarVisibility="Auto" Focusable="False" HorizontalAlignment="Left" Visibility="{Binding Form.Visible.FilterOptions, Converter={StaticResource bool2VisibilityConverter}}">
+                    <uc:FilterOptionList Height="128"/>
                 </ScrollViewer>
 
-                <ToggleButton Margin="130,2,0,0" Content="{ext:Localization Main232_tbMinMax}" ToolTip="{ext:Localization Main233_tbMinMaxTip}" IsChecked="{Binding ShowMinMax}" Visibility="{Binding Form.Visible.CheckAll, Converter={StaticResource bool2VisibilityConverter}}" Style="{StaticResource ToggleSwitchContentSmall}" Command="{Binding Form.ShowMinMaxModsCommand}" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand">
-                    <ToggleButton.LayoutTransform>
-                        <TransformGroup>
-                            <ScaleTransform ScaleX="0.7" ScaleY="0.7"/>
-                        </TransformGroup>
-                    </ToggleButton.LayoutTransform>
-                </ToggleButton>
-                <ToggleButton Margin="205,2,0,0" Content="{ext:Localization Main082_lbCheckAll}" ToolTip="{ext:Localization Main082_lbCheckAll}" IsChecked="{Binding Form.AllCheck}" Style="{StaticResource ToggleSwitchContentSmall}" Visibility="{Binding Form.Visible.CheckAll, Converter={StaticResource bool2VisibilityConverter}}" Command="{Binding Form.CheckAllModsCommand}" HorizontalAlignment="Left" VerticalAlignment="Top">
-                    <ToggleButton.LayoutTransform>
-                        <TransformGroup>
-                            <ScaleTransform ScaleX="0.7" ScaleY="0.7"/>
-                        </TransformGroup>
-                    </ToggleButton.LayoutTransform>
-                </ToggleButton>
+                <!-- min / max and all : apart, centered at the top of the options (center of the options : 178) -->
+                <StackPanel Margin="108,6,0,0" Width="140" HorizontalAlignment="Left" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <ToggleButton Content="{ext:Localization Main232_tbMinMax}" ToolTip="{ext:Localization Main233_tbMinMaxTip}" IsChecked="{Binding ShowMinMax}" Visibility="{Binding Form.Visible.CheckAll, Converter={StaticResource bool2VisibilityConverter}}" Style="{StaticResource ToggleSwitchContentSmall}" Command="{Binding Form.ShowMinMaxModsCommand}" HorizontalAlignment="Left" VerticalAlignment="Top" Cursor="Hand">
+                            <ToggleButton.LayoutTransform>
+                                <TransformGroup>
+                                    <ScaleTransform ScaleX="0.7" ScaleY="0.7"/>
+                                </TransformGroup>
+                            </ToggleButton.LayoutTransform>
+                        </ToggleButton>
+                        <ToggleButton Margin="16,0,0,0" Content="{ext:Localization Main082_lbCheckAll}" ToolTip="{ext:Localization Main082_lbCheckAll}" IsChecked="{Binding Form.AllCheck}" Style="{StaticResource ToggleSwitchContentSmall}" Visibility="{Binding Form.Visible.CheckAll, Converter={StaticResource bool2VisibilityConverter}}" Command="{Binding Form.CheckAllModsCommand}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                            <ToggleButton.LayoutTransform>
+                                <TransformGroup>
+                                    <ScaleTransform ScaleX="0.7" ScaleY="0.7"/>
+                                </TransformGroup>
+                            </ToggleButton.LayoutTransform>
+                        </ToggleButton>
+                    </StackPanel>
+                </StackPanel>
 
-                <Grid Margin="128,18,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="{Binding Form.Visible.ModSet, Converter={StaticResource bool2VisibilityConverter}}">
+                <Grid Margin="128,44,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="{Binding Form.Visible.ModSet, Converter={StaticResource bool2VisibilityConverter}}">
                     <TextBlock x:Name="tbModSet" FontSize="10" Width="100" Text="{ext:Localization Main180_tbModSet}" TextAlignment="Center" HorizontalAlignment="Left" VerticalAlignment="Top" Style="{StaticResource TextBlockTitle}"/>
                     <Button x:Name="btnTierVal" Content="{ext:Localization Main094_lbTier}"  HorizontalAlignment="Left" Height="20" Margin="0,14,0,0" VerticalAlignment="Top" Width="45" Command="{Binding Form.SetModTierCommand}" ToolTip="{ext:Localization Main181_btnTierValTip}" Cursor="Hand">
                         <Button.Style>
@@ -128,7 +142,7 @@
                     </CheckBox>
                 </Grid>
 -->
-                <ToggleButton Margin="150,60,0,0" Content="{ext:Localization Main081_tbByBase}" ToolTip="{ext:Localization Main142_cbBaseTip}" IsChecked="{Binding Form.ByBase}" Style="{StaticResource ToggleSwitchContentSmall}" Visibility="{Binding Form.Visible.ByBase, Converter={StaticResource bool2VisibilityConverter}}" HorizontalAlignment="Left" VerticalAlignment="Top">
+                <ToggleButton Margin="150,86,0,0" Content="{ext:Localization Main081_tbByBase}" ToolTip="{ext:Localization Main142_cbBaseTip}" IsChecked="{Binding Form.ByBase}" Style="{StaticResource ToggleSwitchContentSmall}" Visibility="{Binding Form.Visible.ByBase, Converter={StaticResource bool2VisibilityConverter}}" HorizontalAlignment="Left" VerticalAlignment="Top">
                     <ToggleButton.LayoutTransform>
                         <TransformGroup>
                             <ScaleTransform ScaleX="1.2" ScaleY="1.2"/>
@@ -136,7 +150,7 @@
                     </ToggleButton.LayoutTransform>
                 </ToggleButton>
 
-                <Grid Margin="140,55,0,0" x:Name="panelHiddable" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="0" Grid.Column="3" d:Opacity="0" d:Panel.ZIndex="-1" Visibility="{Binding Form.Visible.HiddablePanel, Converter={StaticResource bool2VisibilityConverter}}">
+                <Grid Margin="140,81,0,0" x:Name="panelHiddable" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="0" Grid.Column="3" d:Opacity="0" d:Panel.ZIndex="-1" Visibility="{Binding Form.Visible.HiddablePanel, Converter={StaticResource bool2VisibilityConverter}}">
                     <ToggleButton Margin="0,0,0,0" Content="{Binding Form.Panel.SynthesisBlightLabel}" ToolTip="{Binding Form.Panel.SynthesisBlightLabel}" IsChecked="{Binding Form.Panel.SynthesisBlight}" Style="{StaticResource ToggleSwitchContentSmall}" Visibility="{Binding Form.Visible.SynthesisBlight, Converter={StaticResource bool2VisibilityConverter}}" HorizontalAlignment="Left" VerticalAlignment="Top">
                         <ToggleButton.LayoutTransform>
                             <TransformGroup>

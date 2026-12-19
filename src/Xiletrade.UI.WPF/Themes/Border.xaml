@@ -11,6 +11,18 @@
         </Style.Triggers>
     </Style>
 
+    <!-- result bar anchored at the bottom of a tab (quick, detail, bulk, shop) : full width, against the tabs,
+         background of the selected tab (BlackBrush) so that it goes on in the tab, line at the top only.
+         Fixed from the top (margin of the views), not aligned at the bottom : the animation of the selected tab
+         changes the height of the content during the switch, the bar would move with it -->
+    <Style x:Key="BorderResultDocked" TargetType="{x:Type Border}" BasedOn="{StaticResource BorderResult}">
+        <Setter Property="Background" Value="{DynamicResource BlackBrush}"/>
+        <Setter Property="BorderThickness" Value="0,1,0,0"/>
+        <Setter Property="CornerRadius" Value="0,0,2,0"/>
+        <Setter Property="VerticalAlignment" Value="Top"/>
+        <Setter Property="Height" Value="56"/>
+    </Style>
+
     <Style x:Key="BorderTab" TargetType="{x:Type Border}">
 
     </Style>

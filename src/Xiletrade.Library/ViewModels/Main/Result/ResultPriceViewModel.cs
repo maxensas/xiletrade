@@ -8,7 +8,7 @@ public sealed partial class ResultBarViewModel : ViewModelBase
 {
     public ResultBarViewModel(string price, string total)
     {
-        RightString = price;
+        FirstLine = price;
         Total = total;
     }
 
@@ -23,15 +23,17 @@ public sealed partial class ResultBarViewModel : ViewModelBase
     internal void SetSelectCurrencies()
     {
         var lines = Resources.Resources.Main001_PriceSelect.Split('\n');
-        RightString = lines[0].TrimEnd(' ', ':', '：');
-        LeftString = lines.Length > 1 ? lines[1].Trim() : string.Empty;
+        FirstLine = lines[0].TrimEnd(' ', ':', '：');
+        SecondLine = lines.Length > 1 ? lines[1].Trim() : string.Empty;
     }
 
+    // top line of the result bar : message (no result, error, select currencies...), the price itself is in ResultRateViewModel
     [ObservableProperty]
-    private string rightString = string.Empty;
+    private string firstLine = string.Empty;
 
+    // line under it : details, few results, single price, error...
     [ObservableProperty]
-    private string leftString = string.Empty;
+    private string secondLine = string.Empty;
 
     // line under the price (quick tab) : prices with the most sales, with their currency image
     [ObservableProperty]

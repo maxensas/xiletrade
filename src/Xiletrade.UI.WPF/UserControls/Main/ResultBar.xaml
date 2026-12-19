@@ -11,7 +11,7 @@
     <!-- top line of the result bar, centered : price (range min – max, or single price : 'single price' on the line under it, quick tab) or message (no result, error...) -->
     <Grid Cursor="Hand" HorizontalAlignment="Center">
         <TextBlock Cursor="Hand" FontSize="18" Panel.ZIndex="2" TextAlignment="Center" HorizontalAlignment="Center" d:Visibility="Collapsed"
-                   Text="{Binding Result.Quick.RightString}" Style="{StaticResource TextBlockNoResult}"
+                   Text="{Binding Result.Quick.FirstLine}" Style="{StaticResource TextBlockNoResult}"
                    Visibility="{Binding Result.Rate.ShowMin, Converter={StaticResource inverseBool2VisibilityConverter}}"/>
         <!-- range "7 → 9 [image]" : one currency, its image at the end only / "7 [image] min → 1 [image] max" : several currencies -->
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Cursor="Hand" d:Visibility="Visible"

@@ -100,7 +100,9 @@
             </Style.Triggers>
         </Style>
     </UserControl.Resources>
-    <ScrollViewer Width="110" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <!-- 3 options displayed in the height of the bottom form (128) -->
+    <!-- not focusable : a click in the empty space still moves the window -->
+    <ScrollViewer Width="110" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
         <StackPanel Cursor="">
             <!-- RARITY -->
             <StackPanel Margin="0,6,0,0" Visibility="{Binding Form.Visible.Rarity, Converter={StaticResource bool2VisibilityConverter}}">

@@ -44,7 +44,7 @@
 
         <Style x:Key="mainBorder" TargetType="{x:Type Border}">
             <Setter Property="Width" Value="550"/>
-            <Setter Property="Height" Value="664"/>
+            <Setter Property="Height" Value="689"/>
             <Setter Property="Background" Value="{StaticResource WindowBackgroundBrush}"/>
             <Setter Property="BorderBrush" Value="{StaticResource WindowBorderBrush}"/>
             <Setter Property="BorderThickness" Value="2"/>
@@ -54,14 +54,14 @@
                     <DataTrigger.EnterActions>
                         <BeginStoryboard>
                             <Storyboard>
-                                <DoubleAnimation Storyboard.TargetProperty="(FrameworkElement.Height)" From="664" To="130" Duration="0:0:0.1"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(FrameworkElement.Height)" From="689" To="130" Duration="0:0:0.1"/>
                             </Storyboard>
                         </BeginStoryboard>
                     </DataTrigger.EnterActions>
                     <DataTrigger.ExitActions>
                         <BeginStoryboard>
                             <Storyboard>
-                                <DoubleAnimation Storyboard.TargetProperty="(FrameworkElement.Height)" From="130" To="664" Duration="0:0:0.1"/>
+                                <DoubleAnimation Storyboard.TargetProperty="(FrameworkElement.Height)" From="130" To="689" Duration="0:0:0.1"/>
                             </Storyboard>
                         </BeginStoryboard>
                     </DataTrigger.ExitActions>
@@ -89,7 +89,7 @@
             
             <Grid Margin="13,123,12,10">
                 <!-- Body -->
-                <TabControl Width="520" Height="476" Margin="0,0,0,0" VerticalAlignment="Top" TabStripPlacement="Bottom" HorizontalAlignment="Left">
+                <TabControl Width="520" Height="501" Margin="0,0,0,0" VerticalAlignment="Top" TabStripPlacement="Bottom" HorizontalAlignment="Left">
                     <!-- Currency History -->
                     <TabItem x:Name="tabHistory" Header="{ext:Localization Main255_currencyHistory}" IsSelected="{Binding Form.Tab.HistorySelected}" IsEnabled="{Binding Form.Tab.HistoryEnable}">
                         <uc:History/>
@@ -146,7 +146,7 @@
                 </TabControl>
                 
                 <!-- Footer -->
-                <Button x:Name="btnSearch" Content="{ext:Localization Main098_btnSearch}" HorizontalAlignment="Left" Margin="10,487,0,5"  Width="177" Height="35" d:IsEnabled="True" Command="{Binding OpenSearchCommand}" FontSize="16" ToolTip="{ext:Localization Main107_btnSearchTip}">
+                <Button x:Name="btnSearch" Content="{ext:Localization Main098_btnSearch}" HorizontalAlignment="Left" Margin="10,512,0,5"  Width="177" Height="35" d:IsEnabled="True" Command="{Binding OpenSearchCommand}" FontSize="16" ToolTip="{ext:Localization Main107_btnSearchTip}">
                     <Button.Style>
                         <Style TargetType="{x:Type Button}" BasedOn="{StaticResource {x:Type Button}}">
                             <Setter Property="IsEnabled" Value="False"/>
@@ -182,12 +182,12 @@
                 </Button>
 
                 <!-- same search on the new poe2 trade website (experimental) -->
-                <Button x:Name="btnSearchNew" Content="{ext:Localization Main323_btnSearchNew}" HorizontalAlignment="Left" Margin="192,487,0,5" Width="70" Height="35" FontSize="14"
+                <Button x:Name="btnSearchNew" Content="{ext:Localization Main323_btnSearchNew}" HorizontalAlignment="Left" Margin="192,512,0,5" Width="70" Height="35" FontSize="14"
                         Command="{Binding OpenSearchNewCommand}" ToolTip="{ext:Localization Main324_btnSearchNewTip}"
                         IsEnabled="{Binding IsEnabled, ElementName=btnSearch}"
                         Visibility="{Binding Form.HasTradeNew, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}"/>
 
-                <Button x:Name="btnClose" Content="{ext:Localization Main100_btnClose}" HorizontalAlignment="Left" Margin="378,487,0,5" Width="130" Height="35" FontSize="16" ToolTip="{ext:Localization Main109_btnCloseTip}" Command="{Binding CloseViewCommand}"/>
+                <Button x:Name="btnClose" Content="{ext:Localization Main100_btnClose}" HorizontalAlignment="Left" Margin="378,512,0,5" Width="130" Height="35" FontSize="16" ToolTip="{ext:Localization Main109_btnCloseTip}" Command="{Binding CloseViewCommand}"/>
             </Grid>
         </Grid>
     </Border>
