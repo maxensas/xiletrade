@@ -1802,7 +1802,7 @@
     <value>研究...</value>
   </data>
   <data name="Main006_PriceCheck" xml:space="preserve">
-    <value>價格檢查...</value>
+    <value>查詢市場中</value>
   </data>
   <data name="Main007_PriceWaiting" xml:space="preserve">
     <value>等待結果...</value>
@@ -2757,6 +2757,9 @@
   </data>
   <data name="Main324_btnSearchNewTip" xml:space="preserve">
     <value>實驗性：在新的 PoE2 交易網站 (pathofexile2.com) 開啟搜尋。</value>
+  </data>
+  <data name="Main325_PriceCancelled" xml:space="preserve">
+    <value>已取消搜尋</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>歡迎來到Xiletrade</value>

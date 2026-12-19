@@ -2049,7 +2049,7 @@ GET and PAY</comment>
     <comment>Research ...</comment>
   </data>
   <data name="Main006_PriceCheck" xml:space="preserve">
-    <value>料金確認中・・・</value>
+    <value>相場を確認中</value>
     <comment>Price checking ...</comment>
   </data>
   <data name="Main007_PriceWaiting" xml:space="preserve">
@@ -3212,6 +3212,9 @@ A second click to load or unload all values.</comment>
   </data>
   <data name="Main324_btnSearchNewTip" xml:space="preserve">
     <value>実験的：新しいPoE2トレードサイト (pathofexile2.com) で検索を開きます。</value>
+  </data>
+  <data name="Main325_PriceCancelled" xml:space="preserve">
+    <value>検索をキャンセルしました</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Xiletradeへようこそ</value>

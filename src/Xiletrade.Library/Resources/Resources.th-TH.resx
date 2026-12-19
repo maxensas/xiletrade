@@ -1739,7 +1739,7 @@
     <value>การวิจัย ...</value>
   </data>
   <data name="Main006_PriceCheck" xml:space="preserve">
-    <value>ตรวจสอบราคา ...</value>
+    <value>กำลังตรวจสอบตลาด</value>
   </data>
   <data name="Main007_PriceWaiting" xml:space="preserve">
     <value>กำลังรอผล ...</value>
@@ -2689,6 +2689,9 @@
   </data>
   <data name="Main324_btnSearchNewTip" xml:space="preserve">
     <value>ทดลอง: เปิดการค้นหาบนเว็บไซต์เทรด PoE2 ใหม่ (pathofexile2.com)</value>
+  </data>
+  <data name="Main325_PriceCancelled" xml:space="preserve">
+    <value>ยกเลิกการค้นหาแล้ว</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>ยินดีต้อนรับสู่ Xiletrade</value>

@@ -2276,8 +2276,8 @@ GET and PAY</comment>
     <comment>Research ...</comment>
   </data>
   <data name="Main006_PriceCheck" xml:space="preserve">
-    <value>Price checking ...</value>
-    <comment>Price checking ...</comment>
+    <value>Checking market</value>
+    <comment>Checking market (no dots : animated spinner next to it)</comment>
   </data>
   <data name="Main007_PriceWaiting" xml:space="preserve">
     <value>Waiting for results ...</value>
@@ -3556,6 +3556,10 @@ No sale is ignored.</comment>
   <data name="Main324_btnSearchNewTip" xml:space="preserve">
     <value>Experimental : open the search on the new PoE2 trade website (pathofexile2.com).</value>
     <comment>Tooltip of Main323_btnSearchNew</comment>
+  </data>
+  <data name="Main325_PriceCancelled" xml:space="preserve">
+    <value>Search cancelled</value>
+    <comment>Search cancelled (result bar : price check cancelled by the user)</comment>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Welcome to Xiletrade</value>

@@ -1,0 +1,85 @@
+﻿<UserControl x:Class="Xiletrade.UI.WPF.UserControls.Main.ResultFetching"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
+             xmlns:t="clr-namespace:Xiletrade.Library.ViewModels.Main;assembly=Xiletrade.Library"
+             mc:Ignorable="d"
+             d:DesignHeight="50" d:DesignWidth="500" d:DataContext="{d:DesignInstance Type=t:MainViewModel}" d:Background="{StaticResource DarkBackgroundBrush}">
+    <!-- designer : the waiting state is displayed (d:Visibility), the cancelled one is hidden -->
+    <!-- in the middle of the result bar : waiting for the trade website (spinner + label), or price check cancelled
+         (visibility handled by the views : Quick and Detail) -->
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" d:Visibility="Visible" Visibility="{Binding Result.Quick.IsFetching, Converter={StaticResource bool2VisibilityConverter}}">
+            <!-- the spinner is the cancel button : a cross appears inside on hover
+                 (spinner outside the button template : a transform of a template is frozen and cannot be animated) -->
+            <Grid Width="22" Height="22" VerticalAlignment="Center">
+                <Grid RenderTransformOrigin="0.5,0.5">
+                    <Grid.RenderTransform>
+                        <RotateTransform Angle="0"/>
+                    </Grid.RenderTransform>
+                    <Grid.Style>
+                        <Style TargetType="{x:Type Grid}">
+                            <Style.Triggers>
+                                <!-- animation running only while fetching -->
+                                <DataTrigger Binding="{Binding Result.Quick.IsFetching}" Value="True">
+                                    <DataTrigger.EnterActions>
+                                        <BeginStoryboard x:Name="spinnerStoryboard">
+                                            <Storyboard RepeatBehavior="Forever">
+                                                <DoubleAnimation Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)" From="0" To="360" Duration="0:0:1"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </DataTrigger.EnterActions>
+                                    <DataTrigger.ExitActions>
+                                        <RemoveStoryboard BeginStoryboardName="spinnerStoryboard"/>
+                                    </DataTrigger.ExitActions>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding IsMouseOver, ElementName=btnCancelPrice}" Value="True">
+                                    <Setter Property="Opacity" Value="0.35"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Grid.Style>
+                    <Ellipse Stroke="{StaticResource ThemeSecondForegroundBrush}" StrokeThickness="3" Opacity="0.25"/>
+                    <Path Data="M 11,1.5 A 9.5,9.5 0 0 1 20.5,11" Stroke="{StaticResource ThemeSecondForegroundBrush}" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                </Grid>
+                <Button x:Name="btnCancelPrice" Cursor="Hand" Focusable="False"
+                        Command="{Binding Result.CancelPriceCommand}" ToolTip="{ext:Localization Whisper006_btnCancel}">
+                    <Button.Template>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Grid Background="Transparent">
+                                <Path x:Name="Cross" Data="M 0,0 L 7,7 M 7,0 L 0,7" Width="7" Height="7" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0"
+                                      Stroke="{StaticResource ThemeSecondForegroundBrush}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Cross" Property="Opacity" Value="1"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+            <!-- grey as 'Search cancelled', blue of the theme when the result bar is hovered -->
+            <TextBlock Margin="10,0,0,0" VerticalAlignment="Center" FontSize="18" Text="{ext:Localization Main006_PriceCheck}" FontFamily="{DynamicResource FontinSmallCaps}">
+                <TextBlock.Style>
+                    <Style TargetType="{x:Type TextBlock}">
+                        <Setter Property="Foreground" Value="{StaticResource ForegroundTextBrush}"/>
+                        <Setter Property="Opacity" Value="0.6"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource AncestorType={x:Type Border}}, Path=IsMouseOver}" Value="True">
+                                <Setter Property="Foreground" Value="{StaticResource ThemeSecondForegroundBrush}"/>
+                                <Setter Property="Opacity" Value="1"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+        <!-- after a cancel, until the next price check -->
+        <TextBlock VerticalAlignment="Center" FontSize="18" Text="{ext:Localization Main325_PriceCancelled}" Opacity="0.6"
+                   FontFamily="{DynamicResource FontinSmallCaps}" Foreground="{StaticResource ForegroundTextBrush}"
+                   d:Visibility="Collapsed" Visibility="{Binding Result.Quick.IsCancelled, Converter={StaticResource bool2VisibilityConverter}}"/>
+    </Grid>
+</UserControl>

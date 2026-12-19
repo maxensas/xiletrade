@@ -1731,7 +1731,7 @@ OBTENER Y PAGAR</value>
     <value>Investigación ...</value>
   </data>
   <data name="Main006_PriceCheck" xml:space="preserve">
-    <value>Comprobación de precios ...</value>
+    <value>Consultando el mercado</value>
   </data>
   <data name="Main007_PriceWaiting" xml:space="preserve">
     <value>Esperando resultados ...</value>
@@ -2682,6 +2682,9 @@ No se ignorará ninguna oferta.</value>
   </data>
   <data name="Main324_btnSearchNewTip" xml:space="preserve">
     <value>Experimental: abre la búsqueda en el nuevo sitio de comercio de PoE2 (pathofexile2.com).</value>
+  </data>
+  <data name="Main325_PriceCancelled" xml:space="preserve">
+    <value>Búsqueda cancelada</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Bienvenida en Xiletrade</value>

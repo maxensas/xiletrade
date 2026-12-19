@@ -1727,7 +1727,7 @@ ERHALTEN und ZAHLEN</value>
     <value>Forschung ...</value>
   </data>
   <data name="Main006_PriceCheck" xml:space="preserve">
-    <value>Preisprüfung ...</value>
+    <value>Marktabfrage</value>
   </data>
   <data name="Main007_PriceWaiting" xml:space="preserve">
     <value>Warten auf Ergebnisse ...</value>
@@ -2678,6 +2678,9 @@ Es werden keine Verkäufe ignoriert.</value>
   </data>
   <data name="Main324_btnSearchNewTip" xml:space="preserve">
     <value>Experimentell: Öffnet die Suche auf der neuen PoE2-Handelsseite (pathofexile2.com).</value>
+  </data>
+  <data name="Main325_PriceCancelled" xml:space="preserve">
+    <value>Suche abgebrochen</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Willkommen bei Xiletrade</value>

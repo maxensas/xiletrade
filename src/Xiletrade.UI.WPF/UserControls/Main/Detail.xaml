@@ -147,9 +147,13 @@
                         </Style>
                     </TextBlock.Style>
                 </TextBlock>
-                <Grid Margin="0,5,7,0" Height="43" Width="250" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="Hand">
+                <!-- while fetching or after a cancel : ResultFetching in the middle of the bar instead of the result -->
+                <Grid Margin="0,5,7,0" Height="43" Width="250" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="Hand"
+                      Visibility="{Binding Result.Quick.ShowFetching, Converter={StaticResource inverseBool2VisibilityConverter}}">
                     <uc:ResultBar/>
                 </Grid>
+                <uc:ResultFetching Panel.ZIndex="3" d:Visibility="Collapsed"
+                                   Visibility="{Binding Result.Quick.ShowFetching, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}"/>
             </Grid>
         </Border>
         <TextBlock x:Name="cbTotalDetail" d:Text="0" HorizontalAlignment="Left" VerticalAlignment="Top" FontFamily="Consolas" Visibility="Visible" Panel.ZIndex="1" FontSize="10" Margin="9,436,0,-1" d:DataContext="{d:DesignInstance Type=t:MainViewModel}"> <!-- Text="{Binding Result.Detail.Total}"-->

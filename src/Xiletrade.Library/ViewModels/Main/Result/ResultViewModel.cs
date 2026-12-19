@@ -26,6 +26,7 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
     private readonly MainViewModel _vm = vm;
 
     private int language = -1;
+    private int _updateId; // last price update launched : the result of a previous one is ignored
     private string _bulkFormat;
     private string _shopFormat;
     private string _shopAccountFormat;
@@ -90,6 +91,19 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
         }
     }
 
+    // cancel button of the result bar : same cancellation as a new price check (requests to the trade website aborted)
+    [RelayCommand]
+    private async Task CancelPrice()
+    {
+        if (_vm.TaskManager.PriceTask is not { IsCompleted: false })
+        {
+            return; // price check already done
+        }
+        Quick.IsFetching = false;
+        Quick.IsCancelled = true;
+        await _vm.TaskManager.CancelPreviousTasksAsync();
+    }
+
     [RelayCommand]
     private async Task Fetch(object commandParameter) // detail view
     {
@@ -137,6 +151,7 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
 
     internal async void UpdateAsync(int minimumStock)
     {
+        var updateId = ++_updateId;
         try
         {
             int maxFetch = 0;
@@ -148,6 +163,8 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
             {
                 Detail.Total = Resources.Resources.Main005_PriceResearch;
                 Quick.RightString = Detail.RightString = Resources.Resources.Main006_PriceCheck;
+                Quick.IsFetching = true;
+                Quick.IsCancelled = false;
                 Quick.LeftString = Detail.LeftString = string.Empty;
                 Quick.Total = string.Empty;
                 DetailList.Clear();
@@ -202,12 +219,23 @@ public sealed partial class ResultViewModel(IMessageAdapterService message, INet
                     ? new PricingInfo(tradeJson, league, market, maxFetch, _vm.Form.SameUser)
                     : new PricingInfo(entity, league, market, minimumStock, maxFetch, _vm.Form.SameUser, _vm.Form.Tab.BulkSelected);
                 resultBar = await UpdateWithApi(priceInfo);
+                if (updateId != _updateId)
+                {
+                    return; // a new price check is running
+                }
             }
             RefreshResultBar(isItemExchange, resultBar ?? new(state: ResultBarSate.Unimplemented));
         }
         catch (Exception ex)
         {
             throw new Exception("Exception encountered : method UpdateItemPrices", ex);
+        }
+        finally
+        {
+            if (updateId == _updateId)
+            {
+                Quick.IsFetching = false;
+            }
         }
     }
 

@@ -249,8 +249,8 @@ internal sealed class ResultBar
 
     private void SetCancelException()
     {
-        FirstLine = "Abort called";
-        SecondLine = "Operation cancelled by the user";
+        FirstLine = Resources.Resources.Main325_PriceCancelled;
+        SecondLine = string.Empty;
         State = ResultBarSate.Exception;
     }
 
