@@ -20,6 +20,10 @@ public sealed partial class ResultRateViewModel : ViewModelBase
     [ObservableProperty]
     private bool showMax;
 
+    // false : min and max in one currency, its image only once at the end of the range "7 → 9", no labels min / max
+    [ObservableProperty]
+    private bool showAllCurrencies = true;
+
     [ObservableProperty]
     private string maxAmount = string.Empty;
 

@@ -7,75 +7,41 @@
              xmlns:t="clr-namespace:Xiletrade.Library.ViewModels.Main;assembly=Xiletrade.Library"
              xmlns:local="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              mc:Ignorable="d"
-             d:DesignHeight="60" d:DesignWidth="300" d:DataContext="{d:DesignInstance Type=t:MainViewModel}" d:Background="{StaticResource DarkBackgroundBrush}">
-    <Grid Cursor="">
-        <TextBlock Cursor="Hand" FontSize="18" LineHeight="14" Panel.ZIndex="2" TextAlignment="Right" Text="{Binding Result.Quick.RightString}" Visibility="{Binding Result.Rate.ShowMin, Converter={StaticResource inverseBool2VisibilityConverter}}" Style="{StaticResource TextBlockNoResult}"/>
-        <Grid Margin="0,-2,-2,0" HorizontalAlignment="Right" Cursor="Hand" Visibility="{Binding Result.Rate.ShowMin, Converter={StaticResource bool2VisibilityConverter}}">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="Auto"/>
-                <RowDefinition Height="Auto"/>
-            </Grid.RowDefinitions>
-            <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,5,6,0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="Hand" Visibility="{Binding Result.Rate.ShowMax, Converter={StaticResource bool2VisibilityConverter}}">
-                <TextBlock Text="{ext:Localization Main022_ResultsMin}" Cursor="Hand" FontWeight="Bold" FontSize="10" Panel.ZIndex="2" TextAlignment="Right" Opacity="0.5" HorizontalAlignment="Right" >
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
-                <TextBlock Text=":" Cursor="Hand" FontWeight="Bold" FontSize="10" Panel.ZIndex="2" TextAlignment="Right" Opacity="0.5" HorizontalAlignment="Right" >
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
+             d:DesignHeight="26" d:DesignWidth="500" d:DataContext="{d:DesignInstance Type=t:MainViewModel}" d:Background="{StaticResource DarkBackgroundBrush}">
+    <!-- top line of the result bar, centered : price (range min – max, or single price : 'single price' on the line under it, quick tab) or message (no result, error...) -->
+    <Grid Cursor="Hand" HorizontalAlignment="Center">
+        <TextBlock Cursor="Hand" FontSize="18" Panel.ZIndex="2" TextAlignment="Center" HorizontalAlignment="Center" d:Visibility="Collapsed"
+                   Text="{Binding Result.Quick.FirstLine}" Style="{StaticResource TextBlockNoResult}"
+                   Visibility="{Binding Result.Rate.ShowMin, Converter={StaticResource inverseBool2VisibilityConverter}}"/>
+        <!-- range "7 → 9 [image]" : one currency, its image at the end only / "7 [image] min → 1 [image] max" : several currencies -->
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Cursor="Hand" d:Visibility="Visible"
+                    Visibility="{Binding Result.Rate.ShowMin, Converter={StaticResource bool2VisibilityConverter}}">
+            <!-- min -->
+            <TextBlock VerticalAlignment="Center" d:Text="7" Text="{Binding Result.Rate.MinAmount}" FontWeight="Bold" FontSize="17" FontFamily="Consolas"
+                       Style="{StaticResource TextBlockResult}"/>
+            <StackPanel Orientation="Horizontal" Margin="4,0,0,0" d:Visibility="Collapsed"
+                        Visibility="{Binding Result.Rate.ShowAllCurrencies, Converter={StaticResource bool2VisibilityConverter}}">
+                <TextBlock VerticalAlignment="Center" Text="{Binding Result.Rate.MinCurrency}" FontWeight="Bold" FontSize="17" FontFamily="Consolas"
+                           Style="{StaticResource TextBlockResult}" Visibility="{Binding Result.Rate.MinImage, Converter={StaticResource notnull2CollapseConverter}}"/>
+                <Image Height="20" Width="20" VerticalAlignment="Center" d:Source="{StaticResource ImgExaltPoe2}" Source="{Binding Result.Rate.MinImage, Converter={StaticResource imageSourceConverter}}"
+                       ToolTip="{Binding Result.Rate.MinCurrency}" Visibility="{Binding Result.Rate.MinImage, Converter={StaticResource null2CollapseConverter}}"/>
+                <!-- labels min / max : several currencies only (the values do not compare directly) -->
+                <TextBlock Margin="5,0,0,0" VerticalAlignment="Center" Text="{ext:Localization Main022_ResultsMin}" FontWeight="Bold" FontSize="10" Opacity="0.5"
+                           Style="{StaticResource TextBlockResult}" Visibility="{Binding Result.Rate.ShowMax, Converter={StaticResource bool2VisibilityConverter}}"/>
             </StackPanel>
-            <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="Hand">
-                <TextBlock Margin="0,1,6,0" d:Text="10" Text="{Binding Result.Rate.MinAmount}" Cursor="Hand" FontWeight="Bold" FontSize="16" Panel.ZIndex="2" FontFamily="Consolas" TextAlignment="Right">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
-                <TextBlock Margin="0,1,2,0" Text="{Binding Result.Rate.MinCurrency}" Cursor="Hand" FontWeight="Bold" FontSize="16" Panel.ZIndex="2" FontFamily="Consolas" TextAlignment="Right" Visibility="{Binding Result.Rate.MinImage, Converter={StaticResource notnull2CollapseConverter}}">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
-                <Image Margin="0,0,2,0" Height="22" Width="22" Cursor="Hand" d:Source="{StaticResource ImgExaltPoe2}" Source="{Binding Result.Rate.MinImage, Converter={StaticResource imageSourceConverter}}" ToolTip="{Binding Result.Rate.MinCurrency}" Visibility="{Binding Result.Rate.MinImage, Converter={StaticResource null2CollapseConverter}}"/>
+            <!-- max -->
+            <StackPanel Orientation="Horizontal" d:Visibility="Visible" Visibility="{Binding Result.Rate.ShowMax, Converter={StaticResource bool2VisibilityConverter}}">
+                <TextBlock Margin="8,0,8,0" VerticalAlignment="Center" Text="→" FontSize="14" Opacity="0.5" Style="{StaticResource TextBlockResult}"/>
+                <TextBlock Margin="0,0,4,0" VerticalAlignment="Center" d:Text="9" Text="{Binding Result.Rate.MaxAmount}" FontWeight="Bold" FontSize="17" FontFamily="Consolas"
+                           Style="{StaticResource TextBlockResult}"/>
+                <TextBlock VerticalAlignment="Center" Text="{Binding Result.Rate.MaxCurrency}" FontWeight="Bold" FontSize="17" FontFamily="Consolas"
+                           Style="{StaticResource TextBlockResult}" Visibility="{Binding Result.Rate.MaxImage, Converter={StaticResource notnull2CollapseConverter}}"/>
+                <Image Height="20" Width="20" VerticalAlignment="Center" d:Source="{StaticResource ImgExaltPoe2}" Source="{Binding Result.Rate.MaxImage, Converter={StaticResource imageSourceConverter}}"
+                       ToolTip="{Binding Result.Rate.MaxCurrency}" Visibility="{Binding Result.Rate.MaxImage, Converter={StaticResource null2CollapseConverter}}"/>
+                <TextBlock Margin="5,0,0,0" VerticalAlignment="Center" Text="{ext:Localization Main023_ResultsMax}" FontWeight="Bold" FontSize="10" Opacity="0.5"
+                           Style="{StaticResource TextBlockResult}" d:Visibility="Collapsed"
+                           Visibility="{Binding Result.Rate.ShowAllCurrencies, Converter={StaticResource bool2VisibilityConverter}}"/>
             </StackPanel>
-            <StackPanel Grid.Row="1" Grid.Column="0" Margin="0,6,6,0" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="Hand" Visibility="{Binding Result.Rate.ShowMax, Converter={StaticResource bool2VisibilityConverter}}">
-                <TextBlock Text="{ext:Localization Main023_ResultsMax}" Cursor="Hand" FontWeight="Bold" FontSize="10" Panel.ZIndex="2" TextAlignment="Right" Opacity="0.5" HorizontalAlignment="Right">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
-                <TextBlock Text=":" Cursor="Hand" FontWeight="Bold" FontSize="10" Panel.ZIndex="2" TextAlignment="Right" Opacity="0.5" HorizontalAlignment="Right">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
-            </StackPanel>
-            <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,1,0,0" Visibility="{Binding Result.Rate.ShowMax, Converter={StaticResource bool2VisibilityConverter}}" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top" Cursor="Hand">
-                <TextBlock Margin="0,1,6,0" d:Text="10" Text="{Binding Result.Rate.MaxAmount}" Cursor="Hand" FontWeight="Bold" FontSize="16" Panel.ZIndex="2" FontFamily="Consolas" TextAlignment="Right">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
-                <TextBlock Margin="0,1,2,0" Text="{Binding Result.Rate.MaxCurrency}" Cursor="Hand" FontWeight="Bold" FontSize="16" Panel.ZIndex="2" FontFamily="Consolas" TextAlignment="Right" Visibility="{Binding Result.Rate.MaxImage, Converter={StaticResource notnull2CollapseConverter}}">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
-                <Image Margin="0,0,2,0" Height="22" Width="22" Cursor="Hand" d:Source="{StaticResource ImgDivinePoe2}" Source="{Binding Result.Rate.MaxImage, Converter={StaticResource imageSourceConverter}}" ToolTip="{Binding Result.Rate.MaxCurrency}" Visibility="{Binding Result.Rate.MaxImage, Converter={StaticResource null2CollapseConverter}}"/>
-            </StackPanel>
-            <StackPanel Grid.Row="1" Grid.Column="1" Cursor="Hand" d:Visibility="Collapsed" Visibility="{Binding Result.Rate.ShowMax, Converter={StaticResource inverseBool2VisibilityConverter}}" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
-                <TextBlock Margin="0,0,4,0" Text="{ext:Localization Main141_ResultsSingle}" Cursor="Hand" Panel.ZIndex="2" TextAlignment="Right" Opacity="0.5" FontSize="18" LineHeight="14">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource TextBlockResult}"/>
-                    </TextBlock.Style>
-                </TextBlock>
-            </StackPanel>
-        </Grid>
+        </StackPanel>
     </Grid>
 </UserControl>

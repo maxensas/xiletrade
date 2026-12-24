@@ -163,8 +163,8 @@ public class NetService : INetService
     /// <summary>
     /// Send Json request using GET method, the body is returned as UTF-8 bytes.
     /// </summary>
-    public virtual Task<byte[]> SendHTTPBytes(string urlString, Client idClient)
-        => SendHTTPBytes(ReadOnlyMemory<byte>.Empty, urlString, idClient);
+    public virtual Task<byte[]> SendHTTPBytes(string urlString, Client idClient, CancellationToken token = default)
+        => SendHTTPBytes(ReadOnlyMemory<byte>.Empty, urlString, idClient, token: token);
 
     /// <summary>
     /// Send Json request using POST method (GET when <paramref name="json"/> is empty), the body is returned as UTF-8 bytes.
@@ -175,13 +175,15 @@ public class NetService : INetService
     /// <param name="isXml"></param>
     /// <param name="referer">Page of the trade site the request comes from, some tokens are checked with it (hideout).</param>
     /// <returns></returns>
-    public virtual async Task<byte[]> SendHTTPBytes(ReadOnlyMemory<byte> json, string urlString, Client idClient, bool isXml = false, string referer = null)
+    /// <param name="token">Cancels the request : <see cref="OperationCanceledException"/> thrown.</param>
+    public virtual async Task<byte[]> SendHTTPBytes(ReadOnlyMemory<byte> json, string urlString, Client idClient, bool isXml = false, string referer = null,
+        CancellationToken token = default)
     {
         var result = Array.Empty<byte>();
         var client = GetClient(idClient);
         var isTrade = client == Trade;
 
-        await _throttle.WaitAsync();
+        await _throttle.WaitAsync(token);
         try
         {
             using var request = new HttpRequestMessage()
@@ -210,23 +212,23 @@ public class NetService : INetService
             {
                 request.Headers.Referrer = new Uri(referer);
             }
-            if (idClient is Client.Xiletrade && _token.TryGetToken(out var token))
+            if (idClient is Client.Xiletrade && _token.TryGetToken(out var bearer))
             {
-                request.Headers.Authorization = new("Bearer", token);
+                request.Headers.Authorization = new("Bearer", bearer);
             }
             if (isTrade && IsFetchRequest(urlString))
             {
                 _fetchLimit.OnSent(); // counted at once : the requests waiting for their response included
             }
 
-            using var response = await client.SendAsync(request).ConfigureAwait(false);
+            using var response = await client.SendAsync(request, token).ConfigureAwait(false);
             if (isTrade)
             {
                 UpdateRateLimit(response);
             }
             if (response.Content is not null)
             {
-                result = await response.Content.ReadAsByteArrayAsync().ConfigureAwait(false);
+                result = await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
             }
             response.EnsureSuccessStatusCode(); // throw HttpRequestException if response failed.
         }
@@ -242,6 +244,10 @@ public class NetService : INetService
                 }
             }
             throw;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            throw; // cancelled by the caller, not a timeout
         }
         catch (TaskCanceledException ex)
         {

@@ -9,11 +9,11 @@
              xmlns:uc="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              xmlns:local="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
              mc:Ignorable="d" 
-             d:DesignHeight="476" d:DesignWidth="520"
+             d:DesignHeight="501" d:DesignWidth="520"
              d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
     <Grid Margin="2,0,-2,0">
         <TextBlock Text="{ext:Localization Main102_lblGP}" HorizontalAlignment="Left" Margin="27,0,0,0" VerticalAlignment="Top" FontSize="12" Style="{StaticResource TextBlockTitle}" Visibility="Visible" Width="412"/>
-        <Grid x:Name="gridPriceLayoutShop" Margin="0,16,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="505" Height="240">
+        <Grid x:Name="gridPriceLayoutShop" Margin="0,16,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="505" Height="265">
             <Grid.RowDefinitions>
                 <RowDefinition Height="1*"/>
             </Grid.RowDefinitions>
@@ -93,7 +93,7 @@
             </ListBox>
             <ListBox x:Name="liWhisperShop" Visibility="Hidden" ItemsSource="{Binding Path=Result.ShopList}"/>
         </Grid>
-        <Grid x:Name="gridShop" Margin="0,256,0,0" VerticalAlignment="Top" Height="122">
+        <Grid x:Name="gridShop" Margin="0,281,0,0" VerticalAlignment="Top" Height="122">
             <TextBlock x:Name="lbAddToList" Text="{ext:Localization Main202_AddList}"  Margin="216,6,223,104" FontFamily="{StaticResource FontinSmallCaps}" FontSize="10" Foreground="{StaticResource GrayForegoundBrush}" TextAlignment="Center"/>
             <Button x:Name="btnGetList" Content="{ext:Localization Main092_lbGet}"  HorizontalAlignment="Left" Height="20" Margin="216,19,0,0" VerticalAlignment="Top" Width="71" FontSize="12" Command="{Binding Form.ItemExchange.Shop.AddShopListCommand}" CommandParameter="get" />
             <Button x:Name="btnPayList" Content="{ext:Localization Main093_lbPay}" HorizontalAlignment="Left" Height="20" Margin="216,41,0,0" VerticalAlignment="Top" Width="71" FontSize="12" Command="{Binding Form.ItemExchange.Shop.AddShopListCommand}" CommandParameter="pay" />
@@ -345,39 +345,53 @@
             </Image>
         </Grid>
 
-        <Border x:Name="bdRect4" Margin="0,383,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="506" Height="52" Visibility="Visible" BorderThickness="1" Grid.Row="0" CornerRadius="3" IsEnabled="{Binding Path=Form.Freeze, Converter={StaticResource inverseBooleanConverter}}">
+        <!-- result bar anchored : over the padding of the TabControl, against its border and the tabs (bottom at 470 = content 466 + padding 4) (root grid shifted of 2) -->
+        <Border x:Name="bdRect4" Margin="-6,414,-2,0" Cursor="Hand">
             <Border.Style>
-                <Style TargetType="{x:Type Border}" BasedOn="{StaticResource BorderResult}"/>
+                <Style TargetType="{x:Type Border}" BasedOn="{StaticResource BorderResultDocked}"/>
             </Border.Style>
             <Border.InputBindings>
                 <MouseBinding Command="{Binding Form.ItemExchange.Shop.RefreshShopCommand}" MouseAction="LeftClick"/>
                 <MouseBinding Command="{Binding Form.Tab.SwitchTabCommand}" CommandParameter="shop" MouseAction="RightClick"/>
             </Border.InputBindings>
             <Grid Margin="0,0,0,0" Cursor="Hand">
-                <TextBlock x:Name="tkPriceBulkBisShop" d:Text="" Cursor="Hand" Height="43" Width="250" HorizontalAlignment="Left" VerticalAlignment="Top" Panel.ZIndex="2" Margin="8,5,0,0" Text="{Binding Result.Shop.LeftString}" Opacity="0.5" FontSize="12" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}">
-                            <Setter Property="Foreground" Value="LightGray"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsMouseOver, ElementName=bdRect4}" Value="True">
-                                    <Setter Property="Foreground" Value="White"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
-                <TextBlock x:Name="tkPriceBulkShop" d:Text="{ext:Localization Main001_PriceSelect}" Cursor="Hand" FontWeight="Bold" Height="43" Width="250" HorizontalAlignment="Right" VerticalAlignment="Top" Panel.ZIndex="2" TextAlignment="Right" Margin="0,5,7,0" Text="{Binding Result.Shop.RightString}" FontSize="12" LineHeight="14" LineStackingStrategy="BlockLineHeight">
-                    <TextBlock.Style>
-                        <Style TargetType="{x:Type TextBlock}">
-                            <Setter Property="Foreground" Value="LightGray"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsMouseOver, ElementName=bdRect4}" Value="True">
-                                    <Setter Property="Foreground" Value="White"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-                    </TextBlock.Style>
-                </TextBlock>
+                <!-- message centered (select currencies, results loaded, error...) and the line under it, as quick and detail -->
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Cursor="Hand" Panel.ZIndex="2"
+                            Visibility="{Binding Result.Shop.ShowFetching, Converter={StaticResource inverseBool2VisibilityConverter}}">
+                    <TextBlock Cursor="Hand" FontSize="18" TextAlignment="Center" HorizontalAlignment="Center" d:Text="Select currencies"
+                               Text="{Binding Result.Shop.FirstLine}" Style="{StaticResource TextBlockNoResult}"/>
+                    <Grid Height="15" Margin="0,2,0,0" HorizontalAlignment="Center" d:Visibility="Visible">
+                        <Grid.Style>
+                            <Style TargetType="{x:Type Grid}">
+                                <Style.Triggers>
+                                    <!-- no line when there is nothing to display : the message alone is centered -->
+                                    <DataTrigger Binding="{Binding Result.Shop.SecondLine}" Value="">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <!-- one line, two when too long (the second one goes down, the message does not move) -->
+                        <Canvas Width="490" Height="15" HorizontalAlignment="Center">
+                            <TextBlock Width="490" MaxHeight="24" TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                       FontSize="11" LineHeight="12" LineStackingStrategy="BlockLineHeight" Opacity="0.5" Cursor="Hand"
+                                       d:Text="GET and PAY" Text="{Binding Result.Shop.SecondLine}">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}">
+                                        <Setter Property="Foreground" Value="LightGray"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsMouseOver, ElementName=bdRect4}" Value="True">
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Canvas>
+                    </Grid>
+                </StackPanel>
+                <uc:ResultFetching Panel.ZIndex="3" d:Visibility="Collapsed" Bar="{Binding Result.Shop}"
+                                   Visibility="{Binding Result.Shop.ShowFetching, Converter={StaticResource bool2VisibilityConverter}, FallbackValue=Collapsed}"/>
             </Grid>
         </Border>
     </Grid>

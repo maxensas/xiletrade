@@ -1730,13 +1730,13 @@ POE 게임 창이 활성화된 경우에만 작동합니다.</value>
     <value>검색 ...</value>
   </data>
   <data name="Main006_PriceCheck" xml:space="preserve">
-    <value>가격 확인 ...</value>
+    <value>시세 확인 중</value>
   </data>
   <data name="Main007_PriceWaiting" xml:space="preserve">
     <value>결과를 기다리는 중 ...</value>
   </data>
   <data name="Main008_PriceNoResult" xml:space="preserve">
-    <value>결과가 없습니다.</value>
+    <value>결과가 없습니다</value>
   </data>
   <data name="Main009_PriceBulk" xml:space="preserve">
     <value>벌크 탭 확인</value>
@@ -2680,6 +2680,9 @@ POE 게임 창이 활성화된 경우에만 작동합니다.</value>
   </data>
   <data name="Main324_btnSearchNewTip" xml:space="preserve">
     <value>실험적: 새 PoE2 거래 사이트(pathofexile2.com)에서 검색을 엽니다.</value>
+  </data>
+  <data name="Main325_PriceCancelled" xml:space="preserve">
+    <value>검색 취소됨</value>
   </data>
   <data name="Start001_lblWelcome" xml:space="preserve">
     <value>Xiletrade 에 오신 것을 환영합니다</value>

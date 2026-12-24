@@ -92,7 +92,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type TabItem}">
-                    <Grid x:Name="Container">
+                    <!-- hand on the header only, as the buttons : set on the TabItem, it applies to the content of the tab too -->
+                    <Grid x:Name="Container" Cursor="Hand">
                         <Grid x:Name="Grid" SnapsToDevicePixels="true" Margin="1,0,-12,0">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>

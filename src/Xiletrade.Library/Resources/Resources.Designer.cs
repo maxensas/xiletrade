@@ -4980,7 +4980,7 @@ namespace Xiletrade.Library.Resources {
         }
         
         /// <summary>
-        ///   Localized string similar to => Price checking ....
+        ///   Localized string similar to => Checking market.
         /// </summary>
         public static string Main006_PriceCheck {
             get {
@@ -4998,7 +4998,7 @@ namespace Xiletrade.Library.Resources {
         }
         
         /// <summary>
-        ///   Localized string similar to => There is no results..
+        ///   Localized string similar to => No matches found.
         /// </summary>
         public static string Main008_PriceNoResult {
             get {
@@ -7968,6 +7968,15 @@ namespace Xiletrade.Library.Resources {
         public static string Main324_btnSearchNewTip {
             get {
                 return ResourceManager.GetString("Main324_btnSearchNewTip", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Localized string similar to => Search cancelled.
+        /// </summary>
+        public static string Main325_PriceCancelled {
+            get {
+                return ResourceManager.GetString("Main325_PriceCancelled", resourceCulture);
             }
         }
 

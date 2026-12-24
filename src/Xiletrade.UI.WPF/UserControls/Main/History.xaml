@@ -10,7 +10,7 @@
              xmlns:oxyshared="clr-namespace:OxyPlot.Wpf;assembly=OxyPlot.Wpf.Shared"
              xmlns:local="clr-namespace:Xiletrade.UI.WPF.UserControls.Main" 
              mc:Ignorable="d" 
-             d:DesignHeight="476" d:DesignWidth="520"
+             d:DesignHeight="501" d:DesignWidth="520"
              d:DataContext="{d:DesignInstance Type=t:MainViewModel}">
     <!-- xmlns:oxy="http://oxyplot.org/wpf"-->
     <UserControl.Resources>
@@ -76,7 +76,7 @@
         <TextBlock Margin="0,3,0,0" Text="{ext:Localization General212_ChartNavigate}" Foreground="{StaticResource GrayForegoundBrush}" HorizontalAlignment="Center" VerticalAlignment="Top"
                    Visibility="{Binding Ninja.HistoryLoaded, Converter={StaticResource bool2VisibilityConverter}}"/>
         <StackPanel>
-            <ListBox FontFamily="Consolas" BorderThickness="1" Height="436"
+            <ListBox FontFamily="Consolas" BorderThickness="1" Height="461"
                      ItemsSource="{Binding Path=Ninja.Detail.Pairs}" d:ItemsSource="{d:SampleData ItemCount=3}"
                      VirtualizingStackPanel.IsVirtualizing="True"
                      VirtualizingStackPanel.VirtualizationMode="Recycling"
@@ -105,9 +105,10 @@
                         </Setter>
                     </Style>
                 </ListBox.ItemContainerStyle>
+                <!-- a chart : 20 + 190, space of 20 under it : 2 charts in the 459 px of the list (230 each), the third one not visible -->
                 <ListBox.ItemTemplate>
                     <DataTemplate>
-                        <Grid>
+                        <Grid Margin="0,0,0,20">
                             <TextBlock Text="{ext:Localization General211_NotEnoughData}" FontSize="18" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="{Binding Converter={StaticResource inverseNinjaPairToVisibilityConverter}}"/>
                             <oxy:PlotView Margin="0,20,0,0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Height="190" Width="450" Background="Transparent" d:BorderBrush="Blue" d:BorderThickness="2"
                                           Model="{Binding Converter={StaticResource ninjaPairToOxyPlotConverter}}"/>

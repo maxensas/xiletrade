@@ -6,11 +6,11 @@
              xmlns:live="clr-namespace:Xiletrade.Library.ViewModels.Live;assembly=Xiletrade.Library"
              xmlns:ext="clr-namespace:Xiletrade.UI.WPF.Util.Extensions"
              xmlns:uc="clr-namespace:Xiletrade.UI.WPF.UserControls.Main"
-             mc:Ignorable="d" d:DesignHeight="440" d:DesignWidth="505"
+             mc:Ignorable="d" d:DesignHeight="465" d:DesignWidth="505"
              d:DataContext="{d:DesignInstance Type=live:LiveTabViewModel}">
     <!-- tab of a live search (LiveTabViewModel) : its controls above its last results, listed as the results of a price check
          with the time they appeared instead of their age -->
-    <Grid Margin="2,0,-2,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="505" Height="433">
+    <Grid Margin="2,0,-2,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="505" Height="458">
         <Grid.RowDefinitions>
             <RowDefinition Height="26"/>
             <RowDefinition Height="Auto"/>

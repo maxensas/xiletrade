@@ -27,12 +27,15 @@ public interface INetService
     TimeSpan GetFetchWait(int count, double maxUsage);
 
     /// <summary>Sends a GET request and returns the UTF-8 body as it is received (no string conversion).</summary>
-    Task<byte[]> SendHTTPBytes(string urlString, Client idClient);
+    /// <param name="token">Cancels the request (price check cancelled by the user).</param>
+    Task<byte[]> SendHTTPBytes(string urlString, Client idClient, CancellationToken token = default);
 
     /// <summary>Sends a request (POST when <paramref name="json"/> is not empty) and returns the UTF-8 body as it is received.</summary>
     /// <param name="json">Json body, in UTF-8.</param>
     /// <param name="referer">Page of the trade site the request comes from, some tokens are checked with it (hideout).</param>
-    Task<byte[]> SendHTTPBytes(ReadOnlyMemory<byte> json, string urlString, Client idClient, bool isXml = false, string referer = null);
+    /// <param name="token">Cancels the request (price check cancelled by the user).</param>
+    Task<byte[]> SendHTTPBytes(ReadOnlyMemory<byte> json, string urlString, Client idClient, bool isXml = false, string referer = null,
+        CancellationToken token = default);
 
     /// <summary>
     /// Opens a websocket of the trade site (live search) : same session cookie and user agent as the trade requests.

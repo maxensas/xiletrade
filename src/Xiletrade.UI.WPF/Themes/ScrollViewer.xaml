@@ -165,6 +165,8 @@
     </Style>
     
     <Style x:Key="VerticalScrollBarStyle" TargetType="{x:Type ScrollBar}">
+        <!-- hand on the scroll bar (arrows, thumb, track), as the buttons -->
+        <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Background" Value="{DynamicResource DarkBackgroundBrush}"/>
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false"/>
         <Setter Property="Stylus.IsFlicksEnabled" Value="false"/>
@@ -249,6 +251,8 @@
     </Style>
     
     <Style x:Key="HorizontalScrollBarStyle" TargetType="{x:Type ScrollBar}">
+        <!-- hand on the scroll bar (arrows, thumb, track), as the buttons -->
+        <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="Background" Value="{DynamicResource DarkBackgroundBrush}"/>
         <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false"/>
         <Setter Property="Stylus.IsFlicksEnabled" Value="false"/>

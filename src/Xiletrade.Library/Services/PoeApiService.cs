@@ -122,7 +122,7 @@ public sealed class PoeApiService
             // before the search : the pages of results it will fetch
             CheckFetchLimit(Math.Max(1, (pricingInfo.MaximumFetch + FetchPageSize - 1) / FetchPageSize));
 
-            var sResult = await _net.SendHTTPBytes(json, urlApi + pricingInfo.League, Client.Trade); // use cooldown
+            var sResult = await _net.SendHTTPBytes(json, urlApi + pricingInfo.League, Client.Trade, token: token); // use cooldown
 
             token.ThrowIfCancellationRequested();
             if (sResult.Length > 0)
@@ -302,7 +302,7 @@ public sealed class PoeApiService
         var requests = new Task<byte[]>[count];
         for (int i = 0; i < count; i++)
         {
-            requests[i] = _net.SendHTTPBytes(pages[i].Url, Client.Trade); // use cooldown
+            requests[i] = _net.SendHTTPBytes(pages[i].Url, Client.Trade, token); // use cooldown
         }
         try
         {
@@ -321,7 +321,7 @@ public sealed class PoeApiService
 
         async Task FetchPageAsync(string url)
         {
-            var sResult = await _net.SendHTTPBytes(url, Client.Trade); // use cooldown
+            var sResult = await _net.SendHTTPBytes(url, Client.Trade, token); // use cooldown
 #if DEBUG
             _logger.LogInformation("Recovered result from Fetch API..");
 #endif
